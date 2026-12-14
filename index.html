@@ -3,10 +3,22 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#0B0E14" />
+  <meta name="theme-color" content="#0B0E14" id="metaThemeColor" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="铁律GymRig" />
+  <script>
+    (function () {
+      try {
+        var pref = localStorage.getItem('gymrig_theme') || 'auto';
+        var isLight = pref === 'light' || (pref === 'auto' && window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches);
+        document.documentElement.setAttribute('data-theme', isLight ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme-pref', pref);
+        var meta = document.getElementById('metaThemeColor');
+        if (meta) meta.setAttribute('content', isLight ? '#F3F6FA' : '#0B0E14');
+      } catch (e) {}
+    })();
+  </script>
   <meta name="description" content="铁律 GymRig：健身房器材调机指南、60fps生物力学正误演示动画、谭指×凯圣王三分化训练与上游归因防伤工作台" />
   <title>铁律 · GymRig — 健身器材动画与谭指三分化训练</title>
   <link rel="manifest" href="./manifest.json" />
@@ -47,10 +59,125 @@
   --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.35);
   --shadow-float: 0 18px 48px rgba(0, 0, 0, 0.6);
 
+  --sidebar-bg: linear-gradient(180deg, #101520 0%, #0B0E14 100%);
+  --mobile-bar-bg: rgba(11, 14, 20, 0.92);
+  --mobile-nav-bg: rgba(14, 19, 28, 0.96);
+  --modal-bg: #0F141F;
+  --modal-header-bg: #131A27;
+  --floating-bg: #141C2B;
+  --toast-bg: #1A2334;
+  --pill-hover-bg: rgba(255, 255, 255, 0.05);
+  --btn-ghost-bg: rgba(255, 255, 255, 0.06);
+  --btn-ghost-hover: rgba(255, 255, 255, 0.12);
+  --track-ring: rgba(255, 255, 255, 0.08);
+  --body-shell: #1C2536;
+  --body-shell-stroke: #364766;
+  --muscle-idle: #26344B;
+  --muscle-stroke: rgba(11, 14, 20, 0.85);
+  --muscle-divider: #0B0E14;
+
   --sidebar-w: 248px;
   --mobile-nav-h: 64px;
   --font-sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", "Segoe UI", Roboto, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, "JetBrains Mono", Consolas, monospace;
+}
+
+/* ==========================================================================
+   浅色白天模式（高定运动云白 + 清晰暖橙 + 深海生物力学青）
+   ========================================================================== */
+:root[data-theme="light"] {
+  --bg-base: #F3F6FA;
+  --bg-surface: #FFFFFF;
+  --bg-elevated: #EDF2F8;
+  --bg-hover: #E2E9F2;
+  --border-subtle: rgba(15, 23, 42, 0.09);
+  --border-strong: rgba(15, 23, 42, 0.18);
+
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --text-muted: #64748B;
+
+  --accent-orange: #EA580C;
+  --accent-orange-glow: rgba(234, 88, 12, 0.13);
+  --accent-cyan: #0D9488;
+  --accent-cyan-glow: rgba(13, 148, 136, 0.14);
+  --accent-red: #E11D48;
+  --accent-red-glow: rgba(225, 29, 72, 0.12);
+  --accent-amber: #D97706;
+  --accent-green: #16A34A;
+
+  --shadow-card: 0 8px 24px rgba(15, 23, 42, 0.06);
+  --shadow-float: 0 18px 44px rgba(15, 23, 42, 0.16);
+
+  --sidebar-bg: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+  --mobile-bar-bg: rgba(255, 255, 255, 0.92);
+  --mobile-nav-bg: rgba(255, 255, 255, 0.96);
+  --modal-bg: #F8FAFC;
+  --modal-header-bg: #FFFFFF;
+  --floating-bg: #FFFFFF;
+  --toast-bg: #FFFFFF;
+  --pill-hover-bg: rgba(15, 23, 42, 0.05);
+  --btn-ghost-bg: rgba(15, 23, 42, 0.05);
+  --btn-ghost-hover: rgba(15, 23, 42, 0.1);
+  --track-ring: rgba(15, 23, 42, 0.14);
+  --body-shell: #DCE4F0;
+  --body-shell-stroke: #94A3B8;
+  --muscle-idle: #CBD5E1;
+  --muscle-stroke: rgba(255, 255, 255, 0.92);
+  --muscle-divider: #FFFFFF;
+}
+
+:root[data-theme="light"] .tag-orange { color: #C2410C; }
+:root[data-theme="light"] .tag-red { color: #BE123C; }
+:root[data-theme="light"] .tag-green { color: #15803D; background: rgba(22, 163, 74, 0.14); }
+:root[data-theme="light"] .tag-muted { background: rgba(15, 23, 42, 0.06); color: #475569; }
+:root[data-theme="light"] .btn-chip { background: rgba(15, 23, 42, 0.07); color: var(--text-primary); }
+:root[data-theme="light"] .btn-chip:hover { background: rgba(15, 23, 42, 0.14); }
+:root[data-theme="light"] .btn-chip.danger { background: rgba(225, 29, 72, 0.12); color: #BE123C; }
+:root[data-theme="light"] .heat-cell { background: rgba(15, 23, 42, 0.06); border-color: rgba(15, 23, 42, 0.05); }
+:root[data-theme="light"] .modal-backdrop { background: rgba(15, 23, 42, 0.45); }
+:root[data-theme="light"] .anim-stage-card { border-color: var(--border-strong); color: #EEF2F8; }
+:root[data-theme="light"] .anim-stage-card .tempo-cell { background: #151C2B; border-color: rgba(255,255,255,0.08); color: #98A6BD; }
+:root[data-theme="light"] .anim-stage-card .tempo-cell strong { color: #EEF2F8; }
+:root[data-theme="light"] .anim-stage-card .btn-ghost { background: rgba(255,255,255,0.09); color: #EEF2F8; border-color: rgba(255,255,255,0.14); }
+:root[data-theme="light"] .anim-stage-card .btn-chip { background: rgba(255,255,255,0.1); color: #EEF2F8; }
+:root[data-theme="light"] .breath-phase-pill.active { color: #0F172A; }
+:root[data-theme="light"] .breath-center-copy .breath-num,
+:root[data-theme="light"] .breath-center-copy .breath-phase-txt { text-shadow: 0 2px 10px rgba(15, 23, 42, 0.45); }
+:root[data-theme="light"] .icon-btn { background: rgba(15, 23, 42, 0.06); }
+:root[data-theme="light"] .close-btn { background: rgba(15, 23, 42, 0.07); }
+:root[data-theme="light"] .close-btn:hover { background: rgba(15, 23, 42, 0.14); }
+:root[data-theme="light"] .brand-logo rect:first-child { fill: #0F172A; }
+
+/* 侧边栏主题三段切换器 */
+.theme-switcher {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  padding: 4px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+}
+
+.theme-opt {
+  padding: 7px 4px;
+  border-radius: 9px;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--text-secondary);
+  transition: all 0.16s ease;
+  white-space: nowrap;
+}
+
+.theme-opt:hover {
+  color: var(--text-primary);
+}
+
+.theme-opt.active {
+  background: var(--bg-surface);
+  color: var(--accent-orange);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
 }
 
 *, *::before, *::after {
@@ -100,7 +227,7 @@ button {
 .sidebar {
   width: var(--sidebar-w);
   flex-shrink: 0;
-  background: linear-gradient(180deg, #101520 0%, #0B0E14 100%);
+  background: var(--sidebar-bg);
   border-right: 1px solid var(--border-subtle);
   padding: 22px 16px;
   display: flex;
@@ -155,7 +282,7 @@ button {
 }
 
 .nav-item:hover {
-  background: rgba(255, 255, 255, 0.05);
+  background: var(--pill-hover-bg);
   color: var(--text-primary);
 }
 
@@ -437,13 +564,13 @@ h3 {
 }
 
 .btn-ghost {
-  background: rgba(255, 255, 255, 0.06);
+  background: var(--btn-ghost-bg);
   border: 1px solid var(--border-subtle);
   color: var(--text-primary);
 }
 
 .btn-ghost:hover {
-  background: rgba(255, 255, 255, 0.12);
+  background: var(--btn-ghost-hover);
 }
 
 .btn-danger {
@@ -651,7 +778,7 @@ h3 {
   width: 100%;
   max-width: 1060px;
   max-height: 92vh;
-  background: #0F141F;
+  background: var(--modal-bg);
   border: 1px solid var(--border-strong);
   border-radius: 22px;
   display: flex;
@@ -667,7 +794,7 @@ h3 {
   gap: 16px;
   padding: 18px 24px;
   border-bottom: 1px solid var(--border-subtle);
-  background: #131A27;
+  background: var(--modal-header-bg);
 }
 
 .modal-badges {
@@ -1039,7 +1166,7 @@ h3 {
 .muscle-region {
   cursor: pointer;
   transition: fill 0.18s ease, filter 0.18s ease, stroke 0.18s ease;
-  stroke: rgba(11, 14, 20, 0.85);
+  stroke: var(--muscle-stroke);
   stroke-width: 1.5;
 }
 
@@ -1539,7 +1666,7 @@ h3 {
 
 .breath-track {
   fill: none;
-  stroke: rgba(255, 255, 255, 0.07);
+  stroke: var(--track-ring);
   stroke-width: 3;
   stroke-dasharray: 4 6;
 }
@@ -1696,7 +1823,7 @@ h3 {
   position: fixed;
   bottom: 20px;
   right: 24px;
-  background: #141C2B;
+  background: var(--floating-bg);
   border: 1px solid rgba(20, 216, 196, 0.45);
   border-radius: 16px;
   padding: 10px 16px;
@@ -1772,7 +1899,7 @@ h3 {
 }
 
 .toast {
-  background: #1A2334;
+  background: var(--toast-bg);
   border: 1px solid var(--border-strong);
   border-left: 4px solid var(--accent-cyan);
   padding: 11px 16px;
@@ -1816,7 +1943,7 @@ h3 {
     right: 0;
     height: 54px;
     padding: 0 14px;
-    background: rgba(11, 14, 20, 0.92);
+    background: var(--mobile-bar-bg);
     backdrop-filter: blur(12px);
     border-bottom: 1px solid var(--border-subtle);
     z-index: 60;
@@ -1861,7 +1988,7 @@ h3 {
     bottom: 0;
     height: var(--mobile-nav-h);
     padding-bottom: env(safe-area-inset-bottom, 0px);
-    background: rgba(14, 19, 28, 0.96);
+    background: var(--mobile-nav-bg);
     backdrop-filter: blur(14px);
     border-top: 1px solid var(--border-subtle);
     z-index: 70;
@@ -1975,6 +2102,11 @@ h3 {
       </nav>
 
       <div class="sidebar-footer">
+        <div class="theme-switcher" id="desktopThemeSwitch" role="group" aria-label="界面主题切换">
+          <button class="theme-opt" data-set-theme="light" title="浅色白天模式">☀️ 白天</button>
+          <button class="theme-opt" data-set-theme="dark" title="深色夜晚模式">🌙 夜晚</button>
+          <button class="theme-opt active" data-set-theme="auto" title="跟随系统自动切换">◐ 自动</button>
+        </div>
         <div class="tan-motto-card">
           <div class="motto-tag">谭指铁律 · T3</div>
           <p id="sidebarMotto">「100kg 糊弄推，不如 60kg 精准推。」</p>
@@ -1996,6 +2128,7 @@ h3 {
         </div>
         <div class="mobile-header-actions">
           <span class="chip-week" id="mobileWeekBadge">第 1 周 · 肌肥大</span>
+          <button class="icon-btn" id="mobileThemeBtn" title="切换白天/夜晚/自动主题">◐</button>
           <button class="icon-btn" id="quickSearchBtn" title="搜索器械">🔍</button>
         </div>
       </header>
@@ -4606,7 +4739,7 @@ function muscleColor(muscleId, { mode, selectedMuscle, recoveryMap, highlightSet
   }
   if (selectedMuscle === muscleId) return '#FF6B2C';
   if (highlightSet && highlightSet.has(muscleId)) return 'rgba(255, 107, 44, 0.45)';
-  return '#26344B';
+  return 'var(--muscle-idle)';
 }
 
 function regionAttrs(muscleId, opts) {
@@ -4619,12 +4752,12 @@ function renderFrontBodySVG(opts = {}) {
   return `
     <svg class="anatomy-svg" viewBox="0 0 220 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="人体正面肌肉图">
       <!-- 轮廓底影（头、颈、手、脚） -->
-      <circle cx="110" cy="34" r="19" fill="#1C2536" stroke="#364766" stroke-width="1.5"/>
-      <rect x="102" y="52" width="16" height="16" rx="4" fill="#1C2536"/>
-      <path d="M52,196 L44,232 L54,234 L64,198 Z" fill="#1C2536" stroke="#2F3F5C"/>
-      <path d="M168,196 L176,232 L166,234 L156,198 Z" fill="#1C2536" stroke="#2F3F5C"/>
-      <ellipse cx="86" cy="404" rx="14" ry="7" fill="#1C2536" stroke="#2F3F5C"/>
-      <ellipse cx="134" cy="404" rx="14" ry="7" fill="#1C2536" stroke="#2F3F5C"/>
+      <circle cx="110" cy="34" r="19" fill="var(--body-shell)" stroke="var(--body-shell-stroke)" stroke-width="1.5"/>
+      <rect x="102" y="52" width="16" height="16" rx="4" fill="var(--body-shell)"/>
+      <path d="M52,196 L44,232 L54,234 L64,198 Z" fill="var(--body-shell)" stroke="var(--body-shell-stroke)"/>
+      <path d="M168,196 L176,232 L166,234 L156,198 Z" fill="var(--body-shell)" stroke="var(--body-shell-stroke)"/>
+      <ellipse cx="86" cy="404" rx="14" ry="7" fill="var(--body-shell)" stroke="var(--body-shell-stroke)"/>
+      <ellipse cx="134" cy="404" rx="14" ry="7" fill="var(--body-shell)" stroke="var(--body-shell-stroke)"/>
 
       <!-- 斜方肌上缘（正面可见） -->
       <path ${r('traps')} d="M98,64 L74,76 L92,82 L106,70 Z M122,64 L146,76 L128,82 L114,70 Z"/>
@@ -4640,21 +4773,21 @@ function renderFrontBodySVG(opts = {}) {
       <!-- 肱二头肌 -->
       <path ${r('biceps')} d="M54,116 L70,114 L67,160 L51,158 Z M166,116 L150,114 L153,160 L169,158 Z"/>
       <!-- 前臂轮廓 -->
-      <path d="M51,162 L66,163 L60,198 L49,196 Z M169,162 L154,163 L160,198 L171,196 Z" fill="#1E283B" stroke="#2E3D58"/>
+      <path d="M51,162 L66,163 L60,198 L49,196 Z M169,162 L154,163 L160,198 L171,196 Z" fill="var(--body-shell)" stroke="var(--body-shell-stroke)"/>
 
       <!-- 核心腹肌（6块腹直肌 + 腹斜肌） -->
       <path ${r('core')} d="M84,130 L136,130 L132,204 L110,214 L88,204 Z"/>
-      <line x1="110" y1="130" x2="110" y2="210" stroke="#0B0E14" stroke-width="2" pointer-events="none"/>
-      <line x1="87" y1="154" x2="133" y2="154" stroke="#0B0E14" stroke-width="1.6" pointer-events="none"/>
-      <line x1="88" y1="178" x2="132" y2="178" stroke="#0B0E14" stroke-width="1.6" pointer-events="none"/>
+      <line x1="110" y1="130" x2="110" y2="210" stroke="var(--muscle-divider)" stroke-width="2" pointer-events="none"/>
+      <line x1="87" y1="154" x2="133" y2="154" stroke="var(--muscle-divider)" stroke-width="1.6" pointer-events="none"/>
+      <line x1="88" y1="178" x2="132" y2="178" stroke="var(--muscle-divider)" stroke-width="1.6" pointer-events="none"/>
 
       <!-- 股四头肌（大腿前侧） -->
       <path ${r('quads')} d="M80,210 L108,218 L104,312 L78,312 C72,276 72,240 80,210 Z"/>
       <path ${r('quads')} d="M140,210 L112,218 L116,312 L142,312 C148,276 148,240 140,210 Z"/>
 
       <!-- 膝盖关节示意 -->
-      <ellipse cx="91" cy="320" rx="11" ry="8" fill="#1B2435" stroke="#31415E"/>
-      <ellipse cx="129" cy="320" rx="11" ry="8" fill="#1B2435" stroke="#31415E"/>
+      <ellipse cx="91" cy="320" rx="11" ry="8" fill="var(--body-shell)" stroke="var(--body-shell-stroke)"/>
+      <ellipse cx="129" cy="320" rx="11" ry="8" fill="var(--body-shell)" stroke="var(--body-shell-stroke)"/>
 
       <!-- 小腿 / 踝稳定 -->
       <path ${r('calves')} d="M79,330 L102,330 L96,396 L82,396 C75,374 75,350 79,330 Z"/>
@@ -4667,11 +4800,11 @@ function renderBackBodySVG(opts = {}) {
   return `
     <svg class="anatomy-svg" viewBox="0 0 220 420" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="人体背面肌肉图">
       <!-- 轮廓底影 -->
-      <circle cx="110" cy="34" r="19" fill="#1C2536" stroke="#364766" stroke-width="1.5"/>
-      <rect x="102" y="52" width="16" height="14" rx="4" fill="#1C2536"/>
-      <path d="M51,162 L66,163 L60,204 L48,202 Z M169,162 L154,163 L160,204 L172,202 Z" fill="#1E283B" stroke="#2E3D58"/>
-      <ellipse cx="86" cy="404" rx="14" ry="7" fill="#1C2536" stroke="#2F3F5C"/>
-      <ellipse cx="134" cy="404" rx="14" ry="7" fill="#1C2536" stroke="#2F3F5C"/>
+      <circle cx="110" cy="34" r="19" fill="var(--body-shell)" stroke="var(--body-shell-stroke)" stroke-width="1.5"/>
+      <rect x="102" y="52" width="16" height="14" rx="4" fill="var(--body-shell)"/>
+      <path d="M51,162 L66,163 L60,204 L48,202 Z M169,162 L154,163 L160,204 L172,202 Z" fill="var(--body-shell)" stroke="var(--body-shell-stroke)"/>
+      <ellipse cx="86" cy="404" rx="14" ry="7" fill="var(--body-shell)" stroke="var(--body-shell-stroke)"/>
+      <ellipse cx="134" cy="404" rx="14" ry="7" fill="var(--body-shell)" stroke="var(--body-shell-stroke)"/>
 
       <!-- 斜方肌 / 菱形肌（钻石菱形中上背） -->
       <path ${r('traps')} d="M110,60 L144,76 L128,136 L110,154 L92,136 L76,76 Z"/>
@@ -6593,6 +6726,82 @@ function startBreathingLoop(mode) {
   breathRafId = requestAnimationFrame(frame);
 }
 
+const THEME_KEY = 'gymrig_theme';
+const THEME_META = {
+  light: { icon: '☀️', label: '白天浅色模式' },
+  dark:  { icon: '🌙', label: '夜晚深色模式' },
+  auto:  { icon: '◐',  label: '跟随系统自动切换' }
+};
+
+function getThemePref() {
+  try {
+    const saved = localStorage.getItem(THEME_KEY);
+    if (saved === 'light' || saved === 'dark' || saved === 'auto') return saved;
+  } catch {}
+  return 'auto';
+}
+
+function applyTheme(pref, showNotice = false) {
+  const mode = pref === 'light' || pref === 'dark' || pref === 'auto' ? pref : 'auto';
+  try {
+    localStorage.setItem(THEME_KEY, mode);
+  } catch {}
+
+  const systemLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+  const resolved = mode === 'auto' ? (systemLight ? 'light' : 'dark') : mode;
+
+  document.documentElement.setAttribute('data-theme', resolved);
+  document.documentElement.setAttribute('data-theme-pref', mode);
+
+  const meta = $('#metaThemeColor');
+  if (meta) meta.setAttribute('content', resolved === 'light' ? '#F3F6FA' : '#0B0E14');
+
+  $$('#desktopThemeSwitch .theme-opt').forEach((btn) => {
+    btn.classList.toggle('active', btn.dataset.setTheme === mode);
+  });
+
+  const mBtn = $('#mobileThemeBtn');
+  if (mBtn) {
+    mBtn.textContent = THEME_META[mode].icon;
+    mBtn.title = `当前：${THEME_META[mode].label}（点击切换）`;
+  }
+
+  if (showNotice) {
+    const extra = mode === 'auto' ? `（当前系统为${resolved === 'light' ? '白天' : '夜晚'}）` : '';
+    toast(`${THEME_META[mode].icon} 已切换为${THEME_META[mode].label}${extra}`);
+  }
+}
+
+function initThemeSystem() {
+  applyTheme(getThemePref(), false);
+
+  // 桌面三段切换
+  $$('#desktopThemeSwitch .theme-opt').forEach((btn) => {
+    btn.addEventListener('click', () => applyTheme(btn.dataset.setTheme, true));
+  });
+
+  // 手机顶栏一键循环切换：自动 -> 白天 -> 夜晚 -> 自动
+  const mBtn = $('#mobileThemeBtn');
+  if (mBtn) {
+    mBtn.addEventListener('click', () => {
+      const order = ['auto', 'light', 'dark'];
+      const cur = getThemePref();
+      const next = order[(order.indexOf(cur) + 1) % order.length];
+      applyTheme(next, true);
+    });
+  }
+
+  // 跟随系统日夜变化实时联动
+  if (window.matchMedia) {
+    const mq = window.matchMedia('(prefers-color-scheme: light)');
+    const onSysChange = () => {
+      if (getThemePref() === 'auto') applyTheme('auto', false);
+    };
+    if (mq.addEventListener) mq.addEventListener('change', onSysChange);
+    else if (mq.addListener) mq.addListener(onSysChange);
+  }
+}
+
 // ==================== 全局事件初始化 ====================
 function initEvents() {
   // 桌面 & 移动导航
@@ -6694,6 +6903,7 @@ function initEvents() {
 
 // ==================== 启动应用 ====================
 function bootstrap() {
+  initThemeSystem();
   initEvents();
   syncGlobalBadges();
   renderMachineGrid();
