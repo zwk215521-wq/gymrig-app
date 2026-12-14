@@ -1,0 +1,25 @@
+{
+  "name": "铁律 · GymRig 健身器材与三分化训练",
+  "short_name": "铁律GymRig",
+  "description": "离线可用的健身房器材调机指南、60fps生物力学正误演示动画、谭指×凯圣王三分化训练与冥想呼吸引导",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0B0E14",
+  "theme_color": "#0B0E14",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
