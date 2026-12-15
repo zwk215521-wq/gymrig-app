@@ -2336,6 +2336,350 @@ h3 {
   color: var(--text-primary);
 }
 
+/* AI 扫描光束加载动效（拍照/传图识别中反馈） */
+.scan-beam-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  background: rgba(8, 13, 22, 0.42);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.scan-beam-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, transparent, #14D8C4, #66FFF0, #14D8C4, transparent);
+  box-shadow: 0 0 18px #14D8C4, 0 0 36px rgba(20, 216, 196, 0.55);
+  animation: scanSweep 1.6s ease-in-out infinite;
+}
+
+@keyframes scanSweep {
+  0% { top: 6%; opacity: 0.4; }
+  50% { top: 92%; opacity: 1; }
+  100% { top: 6%; opacity: 0.4; }
+}
+
+.scan-beam-pill {
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(11, 14, 20, 0.88);
+  border: 1px solid rgba(20, 216, 196, 0.6);
+  color: #5CFCEB;
+  font-size: 13px;
+  font-weight: 800;
+}
+
+/* ==========================================================================
+   全屏沉浸式实时交互取景器（100vw × 100dvh）
+   ========================================================================== */
+.cam-fullscreen {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100dvh;
+  background: #05080F;
+  z-index: 160;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  user-select: none;
+}
+
+.cam-fs-viewport {
+  position: absolute;
+  inset: 0;
+  background: #05080F;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cam-fs-viewport video,
+.cam-fs-viewport canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cam-fs-viewport video.mirrored {
+  transform: scaleX(-1);
+}
+
+#fsPoseCanvas {
+  pointer-events: none;
+  z-index: 3;
+}
+
+.cam-fs-silhouette {
+  position: absolute;
+  inset: 58px 10px 185px;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 4;
+}
+
+.cam-fs-silhouette svg {
+  width: 100%;
+  height: 100%;
+  max-width: 440px;
+}
+
+.cam-fs-captured-toast {
+  position: absolute;
+  top: 42%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 12;
+  padding: 12px 26px;
+  border-radius: 999px;
+  background: rgba(20, 216, 196, 0.92);
+  color: #061816;
+  font-size: 18px;
+  font-weight: 900;
+  box-shadow: 0 12px 36px rgba(20, 216, 196, 0.55);
+  animation: fadeUp 0.18s ease;
+}
+
+.cam-fs-topbar {
+  position: relative;
+  z-index: 8;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: max(12px, env(safe-area-inset-top, 12px)) 14px 10px;
+  background: linear-gradient(180deg, rgba(5, 8, 15, 0.85) 0%, rgba(5, 8, 15, 0) 100%);
+}
+
+.cam-fs-top-left,
+.cam-fs-top-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.cam-fs-pill-btn {
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: rgba(18, 24, 38, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #EEF2F8;
+  font-size: 12px;
+  font-weight: 700;
+  backdrop-filter: blur(8px);
+}
+
+.cam-fs-pill-btn.active {
+  border-color: #14D8C4;
+  color: #5CFCEB;
+  background: rgba(20, 216, 196, 0.2);
+}
+
+.cam-fs-level-pill {
+  padding: 5px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 800;
+  font-family: var(--font-mono);
+  backdrop-filter: blur(8px);
+}
+
+.cam-fs-level-pill.ok {
+  background: rgba(46, 204, 113, 0.24);
+  border: 1px solid rgba(46, 204, 113, 0.6);
+  color: #69F0AE;
+}
+
+.cam-fs-level-pill.tilt {
+  background: rgba(255, 107, 44, 0.28);
+  border: 1px solid #FF6B2C;
+  color: #FFD0B8;
+}
+
+.cam-fs-center-hud {
+  position: relative;
+  z-index: 7;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  pointer-events: none;
+  padding: 0 16px;
+}
+
+.cam-fs-framing-pill {
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(11, 14, 20, 0.78);
+  border: 1px solid rgba(20, 216, 196, 0.55);
+  color: #E6FFF9;
+  font-size: 13px;
+  font-weight: 800;
+  text-align: center;
+  backdrop-filter: blur(6px);
+}
+
+.cam-fs-framing-pill.ready {
+  background: rgba(22, 163, 74, 0.34);
+  border-color: #4ADE80;
+  color: #DCFCE7;
+}
+
+.cam-fs-framing-pill.warn {
+  background: rgba(234, 88, 12, 0.34);
+  border-color: #FF8E5C;
+  color: #FFEDD5;
+}
+
+.cam-fs-big-num {
+  font-size: 86px;
+  font-weight: 900;
+  line-height: 1;
+  color: #FFFFFF;
+  font-family: var(--font-mono);
+  text-shadow: 0 6px 32px rgba(0, 0, 0, 0.88), 0 0 26px rgba(20, 216, 196, 0.7);
+}
+
+.cam-fs-big-num.hold {
+  color: #FFB074;
+  text-shadow: 0 6px 32px rgba(0, 0, 0, 0.9), 0 0 28px rgba(255, 107, 44, 0.85);
+}
+
+.cam-fs-big-num.paused {
+  font-size: 36px;
+  color: #F5B041;
+}
+
+.cam-fs-bottombar {
+  position: relative;
+  z-index: 8;
+  padding: 12px 14px max(18px, env(safe-area-inset-bottom, 18px));
+  background: linear-gradient(0deg, rgba(5, 8, 15, 0.94) 0%, rgba(5, 8, 15, 0.72) 72%, rgba(5, 8, 15, 0) 100%);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cam-fs-progress-wrap {
+  max-width: 560px;
+  width: 100%;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cam-fs-thumbs {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.fs-mini-thumb {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 9px 4px 4px;
+  border-radius: 10px;
+  background: rgba(20, 27, 42, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #D0DCEF;
+  font-size: 11.5px;
+  font-weight: 700;
+}
+
+.fs-mini-thumb.active {
+  border-color: #FF6B2C;
+}
+
+.fs-mini-thumb.done {
+  border-color: #14D8C4;
+  color: #5CFCEB;
+}
+
+.fs-mini-thumb .thumb-box {
+  width: 28px;
+  height: 36px;
+  border-radius: 6px;
+  background: #0D131F;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+}
+
+.fs-mini-thumb .thumb-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.cam-fs-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  max-width: 560px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.cam-fs-action-btn {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #FFFFFF;
+  font-size: 12.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.cam-fs-action-btn.primary {
+  background: linear-gradient(135deg, #14D8C4, #0D9488);
+  border-color: #5CFCEB;
+  color: #051A18;
+}
+
+.cam-fs-shutter-btn {
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  border: 4px solid #FFFFFF;
+  background: rgba(255, 255, 255, 0.16);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform 0.12s ease;
+}
+
+.cam-fs-shutter-btn:active {
+  transform: scale(0.92);
+}
+
+.cam-fs-shutter-btn span {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #FF7B3D, #F2541B);
+  box-shadow: 0 0 18px rgba(255, 107, 44, 0.65);
+}
+
 @media (max-width: 980px) {
   .posture-layout {
     grid-template-columns: 1fr;
@@ -2791,6 +3135,64 @@ h3 {
       </div>
       <div class="modal-body" id="modalBody">
         <!-- JS 动态渲染动画舞台 + 座线距 + 谭指秘诀 + 常见错误 + 退阶跳转 -->
+      </div>
+    </div>
+  </div>
+
+  <!-- 全屏沉浸式实时交互取景器（占满手机整屏 100dvh，2.5 米外清晰可见） -->
+  <div class="cam-fullscreen hidden" id="cameraFullscreenModal" role="dialog" aria-modal="true" aria-label="全屏实时体态取景器">
+    <div class="cam-fs-viewport">
+      <video id="fsLiveVideo" playsinline autoplay muted></video>
+      <canvas id="fsDemoCanvas" class="hidden"></canvas>
+      <canvas id="fsPoseCanvas"></canvas>
+      <div class="cam-fs-silhouette" id="fsSilhouetteLayer"></div>
+      <div class="shutter-flash" id="fsShutterFlash"></div>
+      <div class="cam-fs-captured-toast hidden" id="fsCapturedToast">✓ 正面已抓拍</div>
+    </div>
+
+    <div class="cam-fs-topbar">
+      <div class="cam-fs-top-left">
+        <button class="cam-fs-pill-btn" id="fsCloseBtn">✕ 退出</button>
+        <span class="cam-fs-level-pill ok" id="fsLevelBadge">✓ 镜头已水平</span>
+      </div>
+      <div class="guided-steps-pills" id="fsStepPills">
+        <span class="g-step-pill" data-fsstep="front">1. 正面</span>
+        <span class="g-step-pill" data-fsstep="side">2. 侧面</span>
+        <span class="g-step-pill" data-fsstep="back">3. 背面</span>
+      </div>
+      <div class="cam-fs-top-right">
+        <button class="cam-fs-pill-btn" id="fsFlipBtn" title="切换前后镜头">🔄 镜头</button>
+        <button class="cam-fs-pill-btn active" id="fsSkeletonBtn" title="开关实时骨骼线预览">🦴 骨骼</button>
+        <button class="cam-fs-pill-btn active" id="fsVoiceBtn" title="开关语音提示">🔊 语音</button>
+      </div>
+    </div>
+
+    <div class="cam-fs-center-hud">
+      <div class="cam-fs-framing-pill" id="fsFramingBadge">请将头顶与脚底对齐青色虚线轮廓</div>
+      <div class="guided-pose-badge" id="fsPoseBadge">准备站位</div>
+      <div class="cam-fs-big-num" id="fsBigNum">5</div>
+    </div>
+
+    <div class="cam-fs-bottombar">
+      <div class="cam-fs-progress-wrap">
+        <div class="guided-instruction-line" id="fsInstructionLine">请退后至全身入镜，自然面对镜头站直</div>
+        <div class="guided-progress-track">
+          <div class="guided-progress-fill" id="fsProgressFill"></div>
+        </div>
+      </div>
+
+      <!-- 实时已拍三面缩略图确认条（点任意张可当场重拍） -->
+      <div class="cam-fs-thumbs" id="fsMiniThumbs"></div>
+
+      <!-- 底部大号单手交互按钮区 -->
+      <div class="cam-fs-controls">
+        <button class="cam-fs-action-btn" id="fsPauseBtn">⏸ 暂停</button>
+        <button class="cam-fs-action-btn" id="fsRedoBtn">↺ 重拍本面</button>
+        <button class="cam-fs-shutter-btn" id="fsSnapNowBtn" title="立即手动抓拍当前面">
+          <span></span>
+        </button>
+        <button class="cam-fs-action-btn" id="fsSkipBtn">⏭ 下一面</button>
+        <button class="cam-fs-action-btn primary" id="fsFinishBtn">✓ 看报告</button>
       </div>
     </div>
   </div>
@@ -6313,10 +6715,13 @@ function renderDemoPostureCanvas(canvas, sceneId = 'side') {
 
 /**
  * 端侧 MediaPipe Pose Landmarker 按需加载（100% 浏览器本地推理，照片视频不上传云端）
- * 离线或网络受限时安全降级返回 null，无缝切入手指微调标点模式
+ * 支持 IMAGE 单帧精准识别与 VIDEO 实时取景流轻量追踪
  */
 let _poseLandmarker = null;
 let _poseLoadAttempted = false;
+let _poseVideoLandmarker = null;
+let _poseVideoLoadAttempted = false;
+let _lastVideoTs = -1;
 
 async function ensurePoseLandmarker() {
   if (_poseLandmarker) return _poseLandmarker;
@@ -6344,6 +6749,154 @@ async function ensurePoseLandmarker() {
   } catch {
     return null;
   }
+}
+
+async function ensureVideoPoseLandmarker() {
+  if (_poseVideoLandmarker) return _poseVideoLandmarker;
+  if (_poseVideoLoadAttempted) return null;
+  _poseVideoLoadAttempted = true;
+
+  try {
+    const mod = await Promise.race([
+      import('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/+esm'),
+      new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 10000))
+    ]);
+    const { FilesetResolver, PoseLandmarker } = mod;
+    const vision = await FilesetResolver.forVisionTasks(
+      'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm'
+    );
+    _poseVideoLandmarker = await PoseLandmarker.createFromOptions(vision, {
+      baseOptions: {
+        modelAssetPath:
+          'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task'
+      },
+      runningMode: 'VIDEO',
+      numPoses: 1
+    });
+    return _poseVideoLandmarker;
+  } catch {
+    return null;
+  }
+}
+
+/** 评估实时骨骼关键点是否全身完整入镜并居中，输出人类直白引导文案 */
+function assessLiveFraming(lm) {
+  if (!lm || lm.length < 29) {
+    return { status: 'no_person', ok: false, message: '请退后站入中央虚线人体框内' };
+  }
+  const nose = lm[0];
+  const shL = lm[11], shR = lm[12];
+  const ankleL = lm[27], ankleR = lm[28];
+  const headOk = (nose.visibility ?? 1) > 0.45 && nose.y > 0.06;
+  const anklesVis = Math.max(ankleL.visibility ?? 0, ankleR.visibility ?? 0) > 0.35;
+  const ankleY = Math.max(ankleL.y, ankleR.y);
+  const feetOk = anklesVis && ankleY < 0.96;
+
+  if (!headOk) {
+    return { status: 'too_close', ok: false, message: '⚠ 头顶快切边了，请微调镜头或退后半步' };
+  }
+  if (!feetOk) {
+    return { status: 'too_close', ok: false, message: '⚠ 请再退后半步，露出完整脚踝' };
+  }
+  const midX = (shL.x + shR.x) / 2;
+  if (midX < 0.32) {
+    return { status: 'off_center', ok: false, message: '👉 请向画面中央微微移动' };
+  }
+  if (midX > 0.68) {
+    return { status: 'off_center', ok: false, message: '👈 请向画面中央微微移动' };
+  }
+  const heightSpan = ankleY - nose.y;
+  if (heightSpan < 0.42) {
+    return { status: 'too_far', ok: false, message: '🚶 站得稍远，可向前迈一小步让评估更精准' };
+  }
+  return { status: 'ready', ok: true, message: '✓ 全身已完美入镜 · 请保持自然站姿' };
+}
+
+/** 对实时摄像头 <video> 帧执行端侧骨骼追踪与入镜状态评估 */
+async function detectPoseRealtime(videoEl, sceneId) {
+  if (!videoEl || videoEl.readyState < 2 || !videoEl.videoWidth) {
+    return { ok: false, available: true, framing: { status: 'idle', ok: false, message: '等待画面就绪...' }, points: null };
+  }
+  const detector = await ensureVideoPoseLandmarker();
+  if (!detector) {
+    return {
+      ok: false,
+      available: false,
+      framing: { status: 'offline', ok: true, message: '请将头顶与脚底对齐青色虚线轮廓' },
+      points: null
+    };
+  }
+  try {
+    const now = performance.now();
+    const ts = now > _lastVideoTs ? now : _lastVideoTs + 1;
+    _lastVideoTs = ts;
+    const res = detector.detectForVideo(videoEl, ts);
+    const lm = res?.landmarks?.[0];
+    const framing = assessLiveFraming(lm);
+    return {
+      ok: Boolean(lm),
+      available: true,
+      framing,
+      points: lm ? mapMediaPipeLandmarks(lm, sceneId) : null
+    };
+  } catch {
+    return {
+      ok: false,
+      available: true,
+      framing: { status: 'offline', ok: true, message: '请对齐中央虚线人体轮廓站稳' },
+      points: null
+    };
+  }
+}
+
+/** 生成全屏实时取景器专用的半透明人体站位对齐引导 SVG（正面 / 侧面 / 背面 / 深蹲） */
+function renderGuideSilhouetteSVG(sceneId = 'front', isReady = false) {
+  const stroke = isReady ? '#2ECC71' : '#14D8C4';
+  const fill = isReady ? 'rgba(46, 204, 113, 0.08)' : 'rgba(20, 216, 196, 0.07)';
+
+  let bodyPath = '';
+  if (sceneId === 'side') {
+    bodyPath = `
+      <circle cx="206" cy="112" r="34" fill="${fill}" stroke="${stroke}" stroke-width="2.5" stroke-dasharray="7 5"/>
+      <path d="M188,150 C214,154 228,176 226,225 L224,335 C226,375 218,455 216,520 L214,615 L248,622 L248,638 L178,638 L178,520 L172,345 C166,280 168,185 188,150 Z"
+        fill="${fill}" stroke="${stroke}" stroke-width="2.5" stroke-dasharray="8 6"/>
+      <line x1="200" y1="68" x2="200" y2="652" stroke="${stroke}" stroke-width="1.6" stroke-dasharray="6 6" opacity="0.55"/>
+    `;
+  } else if (sceneId === 'squat_side') {
+    bodyPath = `
+      <circle cx="238" cy="212" r="30" fill="${fill}" stroke="${stroke}" stroke-width="2.5" stroke-dasharray="7 5"/>
+      <path d="M214,244 L148,368 L236,392 L202,626 L246,634 L246,646 L176,646 L192,438 L112,394 C104,376 112,350 132,326 L192,240 Z"
+        fill="${fill}" stroke="${stroke}" stroke-width="2.5" stroke-dasharray="8 6"/>
+      <line x1="70" y1="408" x2="330" y2="408" stroke="#F5B041" stroke-width="2" stroke-dasharray="6 6" opacity="0.7"/>
+      <text x="82" y="398" fill="#F5B041" font-size="14" font-weight="700">下蹲平行参考线</text>
+    `;
+  } else {
+    // 正面或背面通用对称全身站位轮廓（背面多画一条脊柱虚线）
+    const backExtra = sceneId === 'back'
+      ? `<line x1="200" y1="158" x2="200" y2="368" stroke="#F5B041" stroke-width="2" stroke-dasharray="6 5" opacity="0.7"/>`
+      : '';
+    bodyPath = `
+      <circle cx="200" cy="112" r="34" fill="${fill}" stroke="${stroke}" stroke-width="2.5" stroke-dasharray="7 5"/>
+      <path d="M150,158 C166,148 234,148 250,158 L272,334 L250,338 L238,218 L234,358 L244,634 L214,634 L204,404 L196,404 L186,634 L156,634 L166,358 L162,218 L150,338 L128,334 Z"
+        fill="${fill}" stroke="${stroke}" stroke-width="2.5" stroke-dasharray="8 6"/>
+      ${backExtra}
+      <line x1="200" y1="68" x2="200" y2="652" stroke="${stroke}" stroke-width="1.5" stroke-dasharray="6 6" opacity="0.45"/>
+    `;
+  }
+
+  return `
+    <svg viewBox="0 0 400 700" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <!-- 头顶对齐线与脚底对齐线 -->
+      <line x1="48" y1="74" x2="352" y2="74" stroke="${stroke}" stroke-width="2" stroke-dasharray="10 6" opacity="0.75"/>
+      <text x="54" y="64" fill="${stroke}" font-size="13" font-weight="800">▲ 头顶对齐线</text>
+      <line x1="48" y1="640" x2="352" y2="640" stroke="${stroke}" stroke-width="2" stroke-dasharray="10 6" opacity="0.75"/>
+      <text x="54" y="660" fill="${stroke}" font-size="13" font-weight="800">▼ 双脚踩实对齐线（露出脚踝）</text>
+      <!-- 四角取景框标角 -->
+      <path d="M26,56 L26,28 L54,28 M346,28 L374,28 L374,56 M26,644 L26,672 L54,672 M346,672 L374,672 L374,644"
+        fill="none" stroke="${stroke}" stroke-width="3.5" stroke-linecap="round" opacity="0.85"/>
+      ${bodyPath}
+    </svg>
+  `;
 }
 
 /** 将 MediaPipe 33 骨骼点映射为我们指定场景的精确关节字典 */
@@ -6557,6 +7110,14 @@ const postureState = {
   cameraError: null,
   guidedRunning: false,
   guidedCancelToken: 0,
+  showLiveSkeleton: true,
+  fsPaused: false,
+  fsSignal: null,         // 'snap' | 'redo' | 'skip' | 'finish' | 'jump:<scene>'
+  fsMode: 'guided',       // 'guided' | 'single'
+  fsSimulate: false,
+  fsCurrentTarget: 'front',
+  fsOrientationHandler: null,
+  fsPoseTimer: null,
   recording: false,
   mediaRecorder: null,
   videoUrl: null,
@@ -7830,12 +8391,24 @@ function speakPostureCue(text) {
 
 function stopGuidedScan() {
   postureState.guidedRunning = false;
+  postureState.fsPaused = false;
+  postureState.fsSignal = null;
   postureState.guidedCancelToken += 1;
+  if (postureState.fsPoseTimer) {
+    clearTimeout(postureState.fsPoseTimer);
+    postureState.fsPoseTimer = null;
+  }
+  if (postureState.fsOrientationHandler) {
+    window.removeEventListener('deviceorientation', postureState.fsOrientationHandler);
+    postureState.fsOrientationHandler = null;
+  }
   try {
     if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
       window.speechSynthesis.cancel();
     }
   } catch {}
+  $('#cameraFullscreenModal')?.classList.add('hidden');
+  document.body.style.overflow = '';
   const hud = $('#guidedHudOverlay');
   if (hud) hud.classList.add('hidden');
 }
@@ -7983,8 +8556,8 @@ function renderCameraPermHelpHtml(err) {
         <strong>方式 B（免实时权限也能一次完成！）：</strong>直接点下方按钮调用手机原相机拍一段 <strong>15 秒原地转身视频</strong> 或一次多选 <strong>3 张相册照片（正/侧/背）</strong>！
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <button class="btn btn-sm btn-primary" id="btnRetryGuidedCam">🔄 已开启权限，重试扫描</button>
-        <button class="btn btn-sm btn-cyan" id="btnSimGuidedDemo">🧪 免摄像头体验23秒引导流程</button>
+        <button class="btn btn-sm btn-primary" id="btnRetryGuidedCam">🔄 已开启权限，重试全屏扫描</button>
+        <button class="btn btn-sm btn-cyan" id="btnSimGuidedDemo">🧪 全屏演练实时取景与交互引导</button>
       </div>
     </div>
   `;
@@ -8123,6 +8696,10 @@ function renderPostureView() {
           <video id="postureLiveVideo" playsinline autoplay muted class="hidden"></video>
           <canvas id="postureCanvas"></canvas>
           <svg id="postureOverlaySvg" class="posture-overlay-svg" aria-label="骨骼关键点拖拽标注层"></svg>
+          <div class="scan-beam-overlay hidden" id="postureScanBeam">
+            <div class="scan-beam-line"></div>
+            <div class="scan-beam-pill">🤖 端侧 AI 正在定位全身关键点...</div>
+          </div>
 
           <!-- 一站式引导超大倒计时与保持进度 HUD -->
           <div class="guided-hud-overlay hidden" id="guidedHudOverlay">
@@ -8527,9 +9104,14 @@ function renderPostureHistory() {
 
 async function runPostureAiOnCanvas(canvasEl, sceneId, silent = false) {
   const statusEl = $('#postureAiStatus');
+  const beam = $('#postureScanBeam');
   if (!canvasEl) return null;
-  if (!silent && statusEl) statusEl.textContent = '🤖 正在端侧识别人体骨骼关键点（照片不离开本机）...';
+  if (!silent) {
+    if (statusEl) statusEl.textContent = '🤖 正在端侧识别人体骨骼关键点（照片不离开本机）...';
+    if (beam) beam.classList.remove('hidden');
+  }
   const res = await detectPoseOnCanvas(canvasEl, sceneId);
+  if (!silent && beam) beam.classList.add('hidden');
   if (res.ok && res.points) {
     if (postureState.captures[sceneId]) {
       postureState.captures[sceneId].points = res.points;
@@ -8577,160 +9159,559 @@ function drawImageToSlotAndMain(sceneId, imgSource, srcWidth, srcHeight, label) 
   return canvas;
 }
 
-function triggerShutterFlash() {
-  const flash = $('#shutterFlash');
+function triggerShutterFlash(fullscreen = false) {
+  const flash = $(fullscreen ? '#fsShutterFlash' : '#shutterFlash');
   if (!flash) return;
   flash.classList.add('active');
-  setTimeout(() => flash.classList.remove('active'), 90);
+  setTimeout(() => flash.classList.remove('active'), 95);
+}
+
+function showFsCapturedFeedback(label) {
+  const el = $('#fsCapturedToast');
+  if (!el) return;
+  el.textContent = `✓ ${label}已抓拍`;
+  el.classList.remove('hidden');
+  setTimeout(() => el.classList.add('hidden'), 1100);
+}
+
+function renderFsMiniThumbs(capturedSet) {
+  const mount = $('#fsMiniThumbs');
+  if (!mount) return;
+  const views = [
+    { id: 'front', name: '正面' },
+    { id: 'side',  name: '侧面' },
+    { id: 'back',  name: '背面' }
+  ];
+  mount.innerHTML = views
+    .map((v) => {
+      const cap = postureState.captures[v.id];
+      const isDone = capturedSet.has(v.id);
+      const isActive = postureState.fsCurrentTarget === v.id;
+      return `
+        <button class="fs-mini-thumb${isActive ? ' active' : ''}${isDone ? ' done' : ''}" data-fs-redo-view="${v.id}" title="点击重拍${v.name}">
+          <div class="thumb-box">${cap?.dataUrl && isDone ? `<img src="${cap.dataUrl}" alt="${v.name}" />` : isDone ? '✓' : '·'}</div>
+          <span>${isDone ? `✓ ${v.name}` : v.name}</span>
+        </button>
+      `;
+    })
+    .join('');
+
+  $$('[data-fs-redo-view]', mount).forEach((b) => {
+    b.addEventListener('click', () => {
+      postureState.fsPaused = false;
+      postureState.fsSignal = `jump:${b.dataset.fsRedoView}`;
+      toast(`↺ 即将重新拍摄「${POSTURE_SCENES[b.dataset.fsRedoView]?.shortName}」`);
+    });
+  });
+}
+
+function updateFsSilhouette(sceneId, isReady = false) {
+  const layer = $('#fsSilhouetteLayer');
+  if (!layer) return;
+  layer.innerHTML = renderGuideSilhouetteSVG(sceneId, isReady);
+}
+
+function drawFsSkeletonOverlay(points, sceneId, mirrored) {
+  const canvas = $('#fsPoseCanvas');
+  const video = $('#fsLiveVideo');
+  if (!canvas) return;
+  const rect = canvas.getBoundingClientRect();
+  if (!rect.width || !rect.height) return;
+  if (canvas.width !== Math.round(rect.width) || canvas.height !== Math.round(rect.height)) {
+    canvas.width = Math.round(rect.width);
+    canvas.height = Math.round(rect.height);
+  }
+  const ctx = canvas.getContext('2d');
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  if (!points || !postureState.showLiveSkeleton) return;
+
+  const scene = POSTURE_SCENES[sceneId] || POSTURE_SCENES.front;
+  // 匹配 object-fit: cover 映射，保证骨骼严丝合缝贴合视频中人体像素
+  let drawW = canvas.width, drawH = canvas.height, offX = 0, offY = 0;
+  if (video && video.videoWidth && video.videoHeight) {
+    const vRatio = video.videoWidth / video.videoHeight;
+    const cRatio = canvas.width / canvas.height;
+    if (vRatio > cRatio) {
+      drawH = canvas.height;
+      drawW = drawH * vRatio;
+      offX = (canvas.width - drawW) / 2;
+    } else {
+      drawW = canvas.width;
+      drawH = drawW / vRatio;
+      offY = (canvas.height - drawH) / 2;
+    }
+  }
+
+  const mapPt = (p) => {
+    const nx = mirrored ? 1 - p.x : p.x;
+    return { x: offX + nx * drawW, y: offY + p.y * drawH };
+  };
+
+  ctx.strokeStyle = '#14D8C4';
+  ctx.lineWidth = 4;
+  ctx.lineCap = 'round';
+  scene.bones.forEach(([a, b]) => {
+    if (!points[a] || !points[b]) return;
+    const pa = mapPt(points[a]);
+    const pb = mapPt(points[b]);
+    ctx.beginPath();
+    ctx.moveTo(pa.x, pa.y);
+    ctx.lineTo(pb.x, pb.y);
+    ctx.stroke();
+  });
+
+  Object.values(points).forEach((p) => {
+    const mp = mapPt(p);
+    ctx.fillStyle = '#FF6B2C';
+    ctx.strokeStyle = '#FFFFFF';
+    ctx.lineWidth = 2.5;
+    ctx.beginPath();
+    ctx.arc(mp.x, mp.y, 7, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+  });
+}
+
+function startFsLevelSensor() {
+  if (postureState.fsOrientationHandler) {
+    window.removeEventListener('deviceorientation', postureState.fsOrientationHandler);
+  }
+  const badge = $('#fsLevelBadge');
+  if (badge) {
+    badge.className = 'cam-fs-level-pill ok';
+    badge.textContent = '✓ 镜头已水平';
+  }
+  const handler = (ev) => {
+    if (typeof ev.gamma !== 'number' || !badge) return;
+    // 竖屏左右侧倾角（过滤倒置极端值）
+    const tilt = Math.abs(Math.round(ev.gamma));
+    if (tilt > 4 && tilt < 45) {
+      badge.className = 'cam-fs-level-pill tilt';
+      badge.textContent = `📱 倾角 ${tilt}° 请摆正`;
+    } else {
+      badge.className = 'cam-fs-level-pill ok';
+      badge.textContent = '✓ 镜头已水平';
+    }
+  };
+  postureState.fsOrientationHandler = handler;
+  window.addEventListener('deviceorientation', handler, true);
+}
+
+function startFsRealtimePoseLoop(myToken) {
+  const video = $('#fsLiveVideo');
+  const framingBadge = $('#fsFramingBadge');
+  const tick = async () => {
+    if (!postureState.guidedRunning || postureState.guidedCancelToken !== myToken) return;
+    if (!postureState.fsSimulate && video && video.readyState >= 2 && postureState.showLiveSkeleton) {
+      const det = await detectPoseRealtime(video, postureState.fsCurrentTarget);
+      if (!postureState.guidedRunning || postureState.guidedCancelToken !== myToken) return;
+      const mirrored = postureState.facingMode === 'user';
+      drawFsSkeletonOverlay(det.points, postureState.fsCurrentTarget, mirrored);
+      if (framingBadge && det.framing) {
+        framingBadge.textContent = det.framing.message;
+        framingBadge.classList.toggle('ready', det.framing.status === 'ready');
+        framingBadge.classList.toggle('warn', !det.framing.ok && det.framing.status !== 'idle');
+      }
+      updateFsSilhouette(postureState.fsCurrentTarget, det.framing?.status === 'ready');
+    } else {
+      drawFsSkeletonOverlay(null, postureState.fsCurrentTarget, false);
+    }
+    postureState.fsPoseTimer = setTimeout(tick, 220);
+  };
+  postureState.fsPoseTimer = setTimeout(tick, 350);
+}
+
+function captureFsFrameToSlot(targetSceneId, simulateMode) {
+  const videoEl = $('#fsLiveVideo');
+  const snapCanvas = document.createElement('canvas');
+  if (!simulateMode && videoEl && videoEl.videoWidth > 0) {
+    const maxW = 840;
+    const sc = Math.min(1, maxW / videoEl.videoWidth);
+    snapCanvas.width = Math.round(videoEl.videoWidth * sc);
+    snapCanvas.height = Math.round(videoEl.videoHeight * sc);
+    // 始终抓取真实未镜像像素，保证左右高低肩诊断严格准确
+    snapCanvas.getContext('2d').drawImage(videoEl, 0, 0, snapCanvas.width, snapCanvas.height);
+    saveCanvasToSlot(targetSceneId, snapCanvas, getDefaultScenePoints(targetSceneId), `实时抓拍（${POSTURE_SCENES[targetSceneId].shortName}）`, false);
+    runPostureAiOnCanvas(snapCanvas, targetSceneId, true);
+  } else {
+    const pts = renderDemoPostureCanvas(snapCanvas, targetSceneId);
+    saveCanvasToSlot(targetSceneId, snapCanvas, pts, `全屏演练抓拍（${POSTURE_SCENES[targetSceneId].shortName}）`, false);
+  }
 }
 
 /**
- * 一站式连续全身扫描状态机：准备 → 正面保持 → 转身 → 侧面保持 → 转身 → 背面保持
- * 支持真实摄像头流（simulateMode=false）与无摄像头模拟演练（simulateMode=true）
+ * 打开全屏沉浸式实时交互取景器（支持一站式三面自动引导 / 单面随时抓拍 / 无摄像头模拟演练）
  */
-async function runGuidedThreeViewSequence(simulateMode = false) {
-  const videoEl = $('#postureLiveVideo');
-  const hud = $('#guidedHudOverlay');
-  const bigNum = $('#guidedBigNum');
-  const poseBadge = $('#guidedPoseBadge');
-  const instrLine = $('#guidedInstructionLine');
-  const progressFill = $('#guidedProgressFill');
-  if (!hud) return;
+async function openFullscreenCameraFlow({ mode = 'guided', simulate = false } = {}) {
+  stopPostureCamera();
+  postureState.cameraError = null;
+  const helpMount = $('#cameraPermHelpMount');
+  if (helpMount) helpMount.innerHTML = '';
 
-  stopGuidedScan();
+  const modal = $('#cameraFullscreenModal');
+  const fsVideo = $('#fsLiveVideo');
+  const fsDemoCanvas = $('#fsDemoCanvas');
+  if (!modal || !fsVideo) return;
+
+  if (!simulate) {
+    try {
+      const stream = await requestCameraStreamProgressive(postureState.facingMode);
+      postureState.cameraStream = stream;
+      fsVideo.srcObject = stream;
+      fsVideo.classList.remove('hidden');
+      fsVideo.classList.toggle('mirrored', postureState.facingMode === 'user');
+      fsDemoCanvas.classList.add('hidden');
+      await fsVideo.play();
+    } catch (err) {
+      postureState.cameraError = err;
+      if (helpMount) {
+        helpMount.innerHTML = renderCameraPermHelpHtml(err);
+        $('#btnRetryGuidedCam')?.addEventListener('click', () => openFullscreenCameraFlow({ mode, simulate: false }));
+        $('#btnSimGuidedDemo')?.addEventListener('click', () => {
+          helpMount.innerHTML = '';
+          openFullscreenCameraFlow({ mode: 'guided', simulate: true });
+        });
+      }
+      toast('未获取到实时摄像头权限，请查看下方开启指引或使用免权限替代方案！', 'warn');
+      return;
+    }
+  } else {
+    fsVideo.srcObject = null;
+    fsVideo.classList.add('hidden');
+    fsDemoCanvas.classList.remove('hidden');
+  }
+
   postureState.guidedRunning = true;
+  postureState.fsMode = mode;
+  postureState.fsSimulate = simulate;
+  postureState.fsPaused = false;
+  postureState.fsSignal = null;
   const myToken = postureState.guidedCancelToken;
 
-  hud.classList.remove('hidden');
-  $('#postureOverlaySvg')?.classList.add('hidden');
+  modal.classList.remove('hidden');
+  document.body.style.overflow = 'hidden';
+
+  // 同步顶部按钮状态
+  $('#fsSkeletonBtn')?.classList.toggle('active', postureState.showLiveSkeleton);
+  $('#fsVoiceBtn')?.classList.toggle('active', postureState.voiceGuide);
+  const pauseBtn = $('#fsPauseBtn');
+  if (pauseBtn) pauseBtn.textContent = '⏸ 暂停';
+
+  startFsLevelSensor();
+  if (!simulate) startFsRealtimePoseLoop(myToken);
+
+  if (mode === 'single') {
+    await runFullscreenSingleMode(myToken, simulate);
+  } else {
+    await runFullscreenGuidedLoop(myToken, simulate);
+  }
+}
+
+async function runFullscreenSingleMode(myToken, simulate) {
+  const target = postureState.sceneId;
+  postureState.fsCurrentTarget = target;
+  const fsDemoCanvas = $('#fsDemoCanvas');
+  if (simulate && fsDemoCanvas) renderDemoPostureCanvas(fsDemoCanvas, target);
+
+  $('#fsStepPills')?.classList.add('hidden');
+  $('#fsMiniThumbs').innerHTML = '';
+  $('#fsPoseBadge').textContent = `单面实时取景 · ${POSTURE_SCENES[target]?.shortName}`;
+  $('#fsBigNum').textContent = '📸';
+  $('#fsBigNum').className = 'cam-fs-big-num paused';
+  $('#fsInstructionLine').textContent = '请站入青色虚线轮廓内，点击下方橙色大快门即可拍照';
+  $('#fsProgressFill').style.width = '100%';
+  $('#fsFramingBadge').textContent = simulate ? '模拟取景就绪 · 点击中央大快门抓拍' : '请将头顶与脚底对齐青色虚线轮廓';
+  updateFsSilhouette(target, false);
+
+  while (postureState.guidedRunning && postureState.guidedCancelToken === myToken) {
+    if (postureState.fsSignal === 'snap') {
+      postureState.fsSignal = null;
+      triggerShutterFlash(true);
+      playBeep(1120, 0.14);
+      captureFsFrameToSlot(target, simulate);
+      showFsCapturedFeedback(POSTURE_SCENES[target]?.shortName || '');
+      await new Promise((r) => setTimeout(r, 650));
+      stopPostureCamera();
+      updateSlotStripUI();
+      drawSlotToMainCanvas(target);
+      toast(`📸 「${POSTURE_SCENES[target]?.shortName}」已抓拍完成！`);
+      return;
+    }
+    if (postureState.fsSignal === 'finish') {
+      postureState.fsSignal = null;
+      stopPostureCamera();
+      return;
+    }
+    await new Promise((r) => setTimeout(r, 60));
+  }
+}
+
+async function runFullscreenGuidedLoop(myToken, simulate) {
+  $('#fsStepPills')?.classList.remove('hidden');
+  const fsDemoCanvas = $('#fsDemoCanvas');
+  const bigNum = $('#fsBigNum');
+  const poseBadge = $('#fsPoseBadge');
+  const instrLine = $('#fsInstructionLine');
+  const progressFill = $('#fsProgressFill');
+  const framingBadge = $('#fsFramingBadge');
 
   const prepS = postureState.prepSeconds;
   const holdS = postureState.holdSeconds;
   const turnS = postureState.turnSeconds;
 
-  const sequence = [
+  const views = [
     {
-      kind: 'prep', target: 'front', sec: prepS,
-      badge: '准备就位 · 正面站立',
-      line: `请退后至全身入镜，自然面对镜头站直（${prepS}秒后开始保持）`,
-      voice: `准备开始全身三面扫描，请退后全身入镜，正面面对镜头`
+      id: 'front',
+      prepBadge: '准备就位 · 正面站立',
+      prepLine: `请退后至全身入镜，头顶脚底对齐虚线框（${prepS}秒后开始保持）`,
+      prepVoice: '准备开始全身三面扫描，请退后全身入镜，正面面对镜头',
+      holdBadge: '① 正面站姿 · 保持静止',
+      holdLine: `正面自然站直不动，保持 ${holdS} 秒（也可点下方快门立即拍）`,
+      holdVoice: `正面站姿，保持静止 ${holdS} 秒`,
+      prepSec: prepS
     },
     {
-      kind: 'hold', target: 'front', sec: holdS,
-      badge: '① 正面站姿 · 保持静止',
-      line: `请保持正面自然站立不动，共保持 ${holdS} 秒`,
-      voice: `正面站姿，保持静止 ${holdS} 秒`
+      id: 'side',
+      prepBadge: '向右转 90° · 侧身准备',
+      prepLine: `正面已完成！请向右转 90 度侧身对齐轮廓（${turnS}秒缓冲）`,
+      prepVoice: '正面拍摄完成，请向右转九十度，侧身站好',
+      holdBadge: '② 侧面站姿 · 保持静止',
+      holdLine: `侧身自然放松站立不动，保持 ${holdS} 秒`,
+      holdVoice: `侧面站姿，自然放松，保持静止 ${holdS} 秒`,
+      prepSec: turnS
     },
     {
-      kind: 'turn', target: 'side', sec: turnS,
-      badge: '请向右转 90° · 侧身准备',
-      line: `正面已拍好！请向右转 90 度侧身站好（${turnS}秒缓冲）`,
-      voice: `正面拍摄完成！请向右转九十度，侧身站好`
-    },
-    {
-      kind: 'hold', target: 'side', sec: holdS,
-      badge: '② 侧面站姿 · 保持静止',
-      line: `请保持侧身自然放松站立不动，共保持 ${holdS} 秒`,
-      voice: `侧面站姿，自然放松，保持静止 ${holdS} 秒`
-    },
-    {
-      kind: 'turn', target: 'back', sec: turnS,
-      badge: '请再转 90° · 背对镜头',
-      line: `侧面已拍好！请继续转 90 度背对镜头站好（${turnS}秒缓冲）`,
-      voice: `侧面拍摄完成！请继续转九十度，背对镜头`
-    },
-    {
-      kind: 'hold', target: 'back', sec: holdS,
-      badge: '③ 背面(反面) · 保持静止',
-      line: `请背对镜头双肩自然下垂，保持静止 ${holdS} 秒`,
-      voice: `背面站姿，双肩放松，保持静止 ${holdS} 秒`
+      id: 'back',
+      prepBadge: '再转 90° · 背对镜头',
+      prepLine: `侧面已完成！请继续转 90 度背对镜头（${turnS}秒缓冲）`,
+      prepVoice: '侧面拍摄完成，请继续转九十度，背对镜头',
+      holdBadge: '③ 背面(反面) · 保持静止',
+      holdLine: `背对镜头双肩放松，保持静止 ${holdS} 秒（听音完成）`,
+      holdVoice: `背面站姿，双肩放松，保持静止 ${holdS} 秒`,
+      prepSec: turnS
     }
   ];
 
-  const capturedScenes = [];
+  const capturedSet = new Set();
+  let viewIdx = 0;
 
-  for (const step of sequence) {
+  while (viewIdx < views.length) {
     if (!postureState.guidedRunning || postureState.guidedCancelToken !== myToken) return;
+    const v = views[viewIdx];
+    postureState.fsCurrentTarget = v.id;
 
-    // 模拟演练时动态切换底图示范姿态
-    if (simulateMode) {
-      const c = $('#postureCanvas');
-      if (c) renderDemoPostureCanvas(c, step.target);
+    if (simulate && fsDemoCanvas) {
+      renderDemoPostureCanvas(fsDemoCanvas, v.id);
+      if (framingBadge) {
+        framingBadge.textContent = '✓ 模拟全屏取景就绪 · 可测试下方暂停/重拍/提前抓拍按钮';
+        framingBadge.className = 'cam-fs-framing-pill ready';
+      }
     }
+    updateFsSilhouette(v.id, simulate);
+    renderFsMiniThumbs(capturedSet);
 
-    // 更新顶部步骤胶囊状态
-    $$('#guidedStepPills .g-step-pill').forEach((pill) => {
-      const st = pill.dataset.gstep;
-      pill.classList.toggle('active', st === step.target);
-      pill.classList.toggle('done', capturedScenes.includes(st));
+    $$('#fsStepPills .g-step-pill').forEach((pill) => {
+      const st = pill.dataset.fsstep;
+      pill.classList.toggle('active', st === v.id);
+      pill.classList.toggle('done', capturedSet.has(st));
     });
 
-    poseBadge.textContent = step.badge;
-    instrLine.textContent = step.line;
-    bigNum.classList.toggle('hold', step.kind === 'hold');
-    speakPostureCue(step.voice);
+    const subPhases = [
+      { kind: 'prep', sec: v.prepSec, badge: v.prepBadge, line: v.prepLine, voice: v.prepVoice },
+      { kind: 'hold', sec: holdS, badge: v.holdBadge, line: v.holdLine, voice: v.holdVoice }
+    ];
 
-    const startTs = performance.now();
-    let lastWhole = step.sec + 1;
+    let jumpToIdx = null;
+    let shouldFinishNow = false;
+    let didCaptureCurrent = false;
 
-    while (true) {
+    for (const sp of subPhases) {
       if (!postureState.guidedRunning || postureState.guidedCancelToken !== myToken) return;
-      const elapsed = (performance.now() - startTs) / 1000;
-      const remain = Math.max(0, step.sec - elapsed);
-      const pct = Math.min(100, (elapsed / step.sec) * 100);
+      poseBadge.textContent = sp.badge;
+      instrLine.textContent = sp.line;
+      bigNum.className = `cam-fs-big-num${sp.kind === 'hold' ? ' hold' : ''}`;
+      speakPostureCue(sp.voice);
 
-      const ceilSec = Math.ceil(remain);
-      bigNum.textContent = step.kind === 'hold' ? `${remain.toFixed(1)}s` : `${Math.max(1, ceilSec)}`;
-      progressFill.style.width = `${pct.toFixed(1)}%`;
+      let elapsed = 0;
+      let lastTickTs = performance.now();
+      let lastWhole = sp.sec + 1;
 
-      if (ceilSec !== lastWhole && ceilSec > 0 && ceilSec <= 3) {
-        lastWhole = ceilSec;
-        playBeep(step.kind === 'hold' ? 760 : 520, 0.07);
+      while (elapsed < sp.sec) {
+        if (!postureState.guidedRunning || postureState.guidedCancelToken !== myToken) return;
+
+        // 实时响应用户底部交互按键
+        const sig = postureState.fsSignal;
+        if (sig) {
+          postureState.fsSignal = null;
+          if (sig === 'finish') {
+            shouldFinishNow = true;
+            break;
+          }
+          if (sig === 'redo') {
+            jumpToIdx = viewIdx;
+            break;
+          }
+          if (sig === 'skip') {
+            jumpToIdx = viewIdx + 1;
+            break;
+          }
+          if (sig.startsWith('jump:')) {
+            const jId = sig.split(':')[1];
+            const found = views.findIndex((item) => item.id === jId);
+            if (found >= 0) {
+              jumpToIdx = found;
+              break;
+            }
+          }
+          if (sig === 'snap') {
+            // 用户点中央快门：直接跳过剩余倒计时立即抓拍本面！
+            didCaptureCurrent = true;
+            break;
+          }
+        }
+
+        const now = performance.now();
+        const dt = (now - lastTickTs) / 1000;
+        lastTickTs = now;
+
+        if (postureState.fsPaused) {
+          bigNum.className = 'cam-fs-big-num paused';
+          bigNum.textContent = '⏸ 已暂停';
+          instrLine.textContent = '已暂停倒计时，调整好站姿后点击下方「▶ 继续」';
+        } else {
+          elapsed += dt;
+          const remain = Math.max(0, sp.sec - elapsed);
+          const pct = Math.min(100, (elapsed / sp.sec) * 100);
+          const ceilSec = Math.ceil(remain);
+
+          bigNum.className = `cam-fs-big-num${sp.kind === 'hold' ? ' hold' : ''}`;
+          bigNum.textContent = sp.kind === 'hold' ? `${remain.toFixed(1)}s` : `${Math.max(1, ceilSec)}`;
+          instrLine.textContent = sp.line;
+          progressFill.style.width = `${pct.toFixed(1)}%`;
+
+          if (ceilSec !== lastWhole && ceilSec > 0 && ceilSec <= 3) {
+            lastWhole = ceilSec;
+            playBeep(sp.kind === 'hold' ? 760 : 520, 0.07);
+          }
+        }
+
+        await new Promise((r) => setTimeout(r, 50));
       }
 
-      if (elapsed >= step.sec) break;
-      await new Promise((r) => setTimeout(r, 50));
+      if (shouldFinishNow || jumpToIdx !== null) break;
+      if (didCaptureCurrent || sp.kind === 'hold') {
+        triggerShutterFlash(true);
+        playBeep(1120, 0.14);
+        captureFsFrameToSlot(v.id, simulate);
+        capturedSet.add(v.id);
+        renderFsMiniThumbs(capturedSet);
+        updateSlotStripUI();
+        showFsCapturedFeedback(POSTURE_SCENES[v.id].shortName);
+        if (didCaptureCurrent) {
+          await new Promise((r) => setTimeout(r, 450));
+          break;
+        }
+      }
     }
 
-    // 保持阶段结束 → 自动闪光咔嚓抓拍！
-    if (step.kind === 'hold') {
-      triggerShutterFlash();
-      playBeep(1120, 0.14);
-      const snapCanvas = document.createElement('canvas');
-      if (!simulateMode && videoEl && videoEl.videoWidth > 0) {
-        const maxW = 840;
-        const sc = Math.min(1, maxW / videoEl.videoWidth);
-        snapCanvas.width = Math.round(videoEl.videoWidth * sc);
-        snapCanvas.height = Math.round(videoEl.videoHeight * sc);
-        snapCanvas.getContext('2d').drawImage(videoEl, 0, 0, snapCanvas.width, snapCanvas.height);
-        saveCanvasToSlot(step.target, snapCanvas, getDefaultScenePoints(step.target), `实时抓拍（${POSTURE_SCENES[step.target].shortName}）`, false);
-        // 后台异步 AI 自动标点（不阻塞转身节奏）
-        runPostureAiOnCanvas(snapCanvas, step.target, true);
-      } else {
-        const pts = renderDemoPostureCanvas(snapCanvas, step.target);
-        saveCanvasToSlot(step.target, snapCanvas, pts, `演练抓拍（${POSTURE_SCENES[step.target].shortName}）`, false);
-      }
-      capturedScenes.push(step.target);
-      updateSlotStripUI();
+    if (shouldFinishNow) break;
+    if (jumpToIdx !== null) {
+      viewIdx = jumpToIdx;
+      continue;
     }
+    viewIdx += 1;
   }
 
-  // 全部三面完成！
+  // 全屏采集完成 → 收起全屏直达融合总报告
   stopPostureCamera();
-  videoEl?.classList.add('hidden');
-  $('#cameraLiveBar')?.classList.add('hidden');
-  $('#postureCanvas')?.classList.remove('hidden');
-  $('#postureOverlaySvg')?.classList.remove('hidden');
-
   postureState.reportMode = 'combined';
-  postureState.sceneId = 'side';
+  const focusView = capturedSet.has('side') ? 'side' : capturedSet.has('front') ? 'front' : 'back';
+  postureState.sceneId = focusView;
   updateSlotStripUI();
-  drawSlotToMainCanvas('side');
+  drawSlotToMainCanvas(focusView);
 
-  playBeep(988, 0.14);
-  setTimeout(() => playBeep(1318, 0.22), 160);
-  speakPostureCue('全部三面拍摄完成，全身综合体态报告已生成！');
-  toast('🎉 正面 + 侧面 + 背面三面已一次采齐！已自动生成全身综合体态报告！');
+  if (capturedSet.size > 0) {
+    playBeep(988, 0.14);
+    setTimeout(() => playBeep(1318, 0.22), 160);
+    speakPostureCue(`已完成 ${capturedSet.size} 面拍摄，全身综合体态报告已生成！`);
+    toast(`🎉 已完成 ${capturedSet.size} 面实时抓拍！全身综合体态报告已生成！`);
+  }
+}
+
+function initFullscreenCameraButtons() {
+  $('#fsCloseBtn')?.addEventListener('click', () => {
+    stopPostureCamera();
+    updateSlotStripUI();
+  });
+
+  $('#fsPauseBtn')?.addEventListener('click', (e) => {
+    postureState.fsPaused = !postureState.fsPaused;
+    e.target.textContent = postureState.fsPaused ? '▶ 继续' : '⏸ 暂停';
+    if (postureState.fsPaused) {
+      try { window.speechSynthesis?.cancel(); } catch {}
+    }
+  });
+
+  $('#fsSnapNowBtn')?.addEventListener('click', () => {
+    postureState.fsPaused = false;
+    const pBtn = $('#fsPauseBtn');
+    if (pBtn) pBtn.textContent = '⏸ 暂停';
+    postureState.fsSignal = 'snap';
+  });
+
+  $('#fsRedoBtn')?.addEventListener('click', () => {
+    postureState.fsPaused = false;
+    const pBtn = $('#fsPauseBtn');
+    if (pBtn) pBtn.textContent = '⏸ 暂停';
+    postureState.fsSignal = 'redo';
+  });
+
+  $('#fsSkipBtn')?.addEventListener('click', () => {
+    postureState.fsPaused = false;
+    const pBtn = $('#fsPauseBtn');
+    if (pBtn) pBtn.textContent = '⏸ 暂停';
+    postureState.fsSignal = 'skip';
+  });
+
+  $('#fsFinishBtn')?.addEventListener('click', () => {
+    postureState.fsSignal = 'finish';
+  });
+
+  $('#fsFlipBtn')?.addEventListener('click', async () => {
+    postureState.facingMode = postureState.facingMode === 'user' ? 'environment' : 'user';
+    const sel = $('#selFacingMode');
+    if (sel) sel.value = postureState.facingMode;
+    if (!postureState.fsSimulate && postureState.guidedRunning) {
+      try {
+        if (postureState.cameraStream) {
+          postureState.cameraStream.getTracks().forEach((t) => t.stop());
+        }
+        const stream = await requestCameraStreamProgressive(postureState.facingMode);
+        postureState.cameraStream = stream;
+        const fsVideo = $('#fsLiveVideo');
+        fsVideo.srcObject = stream;
+        fsVideo.classList.toggle('mirrored', postureState.facingMode === 'user');
+        await fsVideo.play();
+        toast(postureState.facingMode === 'user' ? '🔄 已切换为前置镜面自拍' : '🔄 已切换为后置高清镜头');
+      } catch {
+        toast('切换镜头失败，保留当前镜头。', 'warn');
+      }
+    }
+  });
+
+  $('#fsSkeletonBtn')?.addEventListener('click', (e) => {
+    postureState.showLiveSkeleton = !postureState.showLiveSkeleton;
+    e.target.classList.toggle('active', postureState.showLiveSkeleton);
+    if (!postureState.showLiveSkeleton) drawFsSkeletonOverlay(null, postureState.fsCurrentTarget, false);
+    toast(postureState.showLiveSkeleton ? '🦴 已开启实时骨骼线预览' : '已关闭实时骨骼线预览');
+  });
+
+  $('#fsVoiceBtn')?.addEventListener('click', (e) => {
+    postureState.voiceGuide = !postureState.voiceGuide;
+    e.target.classList.toggle('active', postureState.voiceGuide);
+    const mainBtn = $('#btnToggleVoiceGuide');
+    if (mainBtn) mainBtn.textContent = postureState.voiceGuide ? '🔊 语音保持提示：开' : '🔇 语音保持提示：关';
+  });
 }
 
 function bindPostureEvents() {
@@ -8759,83 +9740,19 @@ function bindPostureEvents() {
     if (postureState.voiceGuide) speakPostureCue('语音引导已开启');
   });
 
-  // 1. 打开实时摄像头（渐进申请权限 + 友好错误指引）
-  const openLiveCamera = async (autoRunGuided = false) => {
-    stopPostureCamera();
-    postureState.cameraError = null;
-    const helpMount = $('#cameraPermHelpMount');
-    if (helpMount) helpMount.innerHTML = '';
-
-    try {
-      const stream = await requestCameraStreamProgressive(postureState.facingMode);
-      postureState.cameraStream = stream;
-      videoEl.src = '';
-      videoEl.srcObject = stream;
-      await videoEl.play();
-      videoEl.classList.remove('hidden');
-      $('#postureCanvas').classList.add('hidden');
-      $('#postureOverlaySvg').classList.add('hidden');
-      $('#videoScrubberBar').classList.add('hidden');
-      $('#cameraLiveBar').classList.remove('hidden');
-      $('#cameraHintText').textContent = '📹 摄像头已就绪，请退后至全身入镜';
-
-      if (autoRunGuided) {
-        runGuidedThreeViewSequence(false);
-      }
-    } catch (err) {
-      postureState.cameraError = err;
-      if (helpMount) {
-        helpMount.innerHTML = renderCameraPermHelpHtml(err);
-        $('#btnRetryGuidedCam')?.addEventListener('click', () => openLiveCamera(true));
-        $('#btnSimGuidedDemo')?.addEventListener('click', () => {
-          helpMount.innerHTML = '';
-          runGuidedThreeViewSequence(true);
-        });
-      }
-      toast('未获取到实时摄像头权限，请查看下方开启指引或使用免权限转身视频/多图上传！', 'warn');
-    }
-  };
-
-  $('#btnStartGuidedScan').addEventListener('click', () => openLiveCamera(true));
-  $('#btnOpenLiveCam').addEventListener('click', () => openLiveCamera(false));
-  $('#btnRunGuidedInCam').addEventListener('click', () => {
-    if (postureState.cameraStream) runGuidedThreeViewSequence(false);
-    else openLiveCamera(true);
-  });
+  // 1. 全屏实时摄像头入口（一站式三面扫描 / 单面随时拍）
+  $('#btnStartGuidedScan').addEventListener('click', () => openFullscreenCameraFlow({ mode: 'guided', simulate: false }));
+  $('#btnOpenLiveCam').addEventListener('click', () => openFullscreenCameraFlow({ mode: 'single', simulate: false }));
+  $('#btnRunGuidedInCam').addEventListener('click', () => openFullscreenCameraFlow({ mode: 'guided', simulate: false }));
 
   if (postureState.cameraError) {
-    $('#btnRetryGuidedCam')?.addEventListener('click', () => openLiveCamera(true));
+    $('#btnRetryGuidedCam')?.addEventListener('click', () => openFullscreenCameraFlow({ mode: 'guided', simulate: false }));
     $('#btnSimGuidedDemo')?.addEventListener('click', () => {
       postureState.cameraError = null;
       $('#cameraPermHelpMount').innerHTML = '';
-      runGuidedThreeViewSequence(true);
+      openFullscreenCameraFlow({ mode: 'guided', simulate: true });
     });
   }
-
-  $('#btnFlipCam').addEventListener('click', () => {
-    postureState.facingMode = postureState.facingMode === 'environment' ? 'user' : 'environment';
-    $('#selFacingMode').value = postureState.facingMode;
-    openLiveCamera(false);
-  });
-
-  $('#btnSnapNow').addEventListener('click', () => {
-    if (!postureState.cameraStream || !videoEl.videoWidth) return;
-    triggerShutterFlash();
-    playBeep(920, 0.12);
-    const canvas = drawImageToSlotAndMain(
-      postureState.sceneId,
-      videoEl,
-      videoEl.videoWidth,
-      videoEl.videoHeight,
-      `实时单拍（${POSTURE_SCENES[postureState.sceneId].shortName}）`
-    );
-    stopPostureCamera();
-    videoEl.classList.add('hidden');
-    $('#cameraLiveBar').classList.add('hidden');
-    $('#postureCanvas').classList.remove('hidden');
-    $('#postureOverlaySvg').classList.remove('hidden');
-    if (canvas) runPostureAiOnCanvas(canvas, postureState.sceneId, false);
-  });
 
   $('#btnCloseCam').addEventListener('click', () => {
     stopPostureCamera();
@@ -9771,6 +10688,7 @@ function initEvents() {
 // ==================== 启动应用 ====================
 function bootstrap() {
   initThemeSystem();
+  initFullscreenCameraButtons();
   initEvents();
   syncGlobalBadges();
   renderMachineGrid();
