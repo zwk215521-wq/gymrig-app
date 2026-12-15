@@ -1914,6 +1914,205 @@ h3 {
 }
 
 /* ==========================================================================
+   拍照 / 视频体态评估与系统化矫正工作台
+   ========================================================================== */
+.posture-layout {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.posture-scene-tabs {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+
+.capture-toolbar {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 12px;
+}
+
+.posture-stage {
+  position: relative;
+  width: 100%;
+  background: #0D131F;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 360px;
+  max-height: 620px;
+  touch-action: none;
+  user-select: none;
+}
+
+.posture-stage canvas,
+.posture-stage video {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 620px;
+  object-fit: contain;
+}
+
+.posture-overlay-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+.posture-handle {
+  cursor: grab;
+  transition: r 0.12s ease;
+}
+
+.posture-handle:active {
+  cursor: grabbing;
+}
+
+.posture-ai-banner {
+  margin-top: 10px;
+  padding: 9px 12px;
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border-subtle);
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.video-scrubber-bar {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  border: 1px solid rgba(20, 216, 196, 0.3);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.camera-live-bar {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 107, 44, 0.12);
+  border: 1px solid rgba(255, 107, 44, 0.35);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.score-hero-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 18px 20px;
+  border-radius: var(--radius-lg);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-card);
+  margin-bottom: 14px;
+}
+
+.score-ring-badge {
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 4px solid var(--accent-cyan);
+  background: var(--bg-elevated);
+  flex-shrink: 0;
+}
+
+.score-ring-badge.mild { border-color: var(--accent-amber); }
+.score-ring-badge.warn { border-color: var(--accent-red); }
+
+.score-ring-badge strong {
+  font-size: 26px;
+  font-family: var(--font-mono);
+  line-height: 1;
+}
+
+.score-ring-badge span {
+  font-size: 10.5px;
+  color: var(--text-muted);
+}
+
+.metric-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.metric-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-left: 4px solid var(--accent-cyan);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+}
+
+.metric-card.mild { border-left-color: var(--accent-amber); }
+.metric-card.warn { border-left-color: var(--accent-red); }
+
+.metric-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.imbalance-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.imbalance-col {
+  background: var(--bg-elevated);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 12.5px;
+}
+
+.imbalance-col strong {
+  display: block;
+  margin-bottom: 4px;
+}
+
+@media (max-width: 980px) {
+  .posture-layout {
+    grid-template-columns: 1fr;
+  }
+  .imbalance-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
    响应式适配：平板与手机端原生 App 体验
    ========================================================================== */
 @media (max-width: 980px) {
@@ -1981,7 +2180,7 @@ h3 {
   }
   .mobile-nav {
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(6, 1fr);
     position: fixed;
     left: 0;
     right: 0;
@@ -2094,6 +2293,11 @@ h3 {
           <span class="nav-icon">🔥</span>
           <span class="nav-text">实操跟练</span>
           <span class="nav-dot hidden" id="activeWorkoutDot"></span>
+        </button>
+        <button class="nav-item" data-tab="posture">
+          <span class="nav-icon">📷</span>
+          <span class="nav-text">体态评估</span>
+          <span class="nav-pill">AI</span>
         </button>
         <button class="nav-item" data-tab="mindset">
           <span class="nav-icon">🧭</span>
@@ -2266,7 +2470,12 @@ h3 {
         <div id="workoutContainer"></div>
       </section>
 
-      <!-- 视图 5：谭指训练思想 & 上游归因工作台 -->
+      <!-- 视图 5：拍照/视频体态评估与系统化建议 -->
+      <section class="view" id="view-posture" aria-label="拍照与视频体态评估">
+        <div id="postureContainer"></div>
+      </section>
+
+      <!-- 视图 6：谭指训练思想 & 上游归因工作台 -->
       <section class="view" id="view-mindset" aria-label="谭指训练思想">
         <div class="view-hero compact">
           <div>
@@ -2287,7 +2496,7 @@ h3 {
       </section>
     </main>
 
-    <!-- 移动端原生 5 栏底部导航 -->
+    <!-- 移动端原生 6 栏底部导航 -->
     <nav class="mobile-nav" id="mobileNav" aria-label="移动端底部导航">
       <button class="m-nav-item active" data-tab="machines">
         <span class="m-icon">⚙️</span>
@@ -2304,6 +2513,10 @@ h3 {
       <button class="m-nav-item" data-tab="workout">
         <span class="m-icon">🔥</span>
         <span>跟练</span>
+      </button>
+      <button class="m-nav-item" data-tab="posture">
+        <span class="m-icon">📷</span>
+        <span>体态</span>
       </button>
       <button class="m-nav-item" data-tab="mindset">
         <span class="m-icon">🧭</span>
@@ -4864,6 +5077,7 @@ const DEFAULT_STATE = {
   activeSession: null, // 进行中的跟练草稿
   history: [],         // 已完成训练日志数组
   recoveryLogs: [],    // T5 睡眠与疲劳自评记录
+  postureLogs: [],     // 体态拍照/视频评估历史复测记录（仅存结构化角度与评分，不存原图护隐私）
   replacedExercises: {} // 用户在三分化中触发 T7 退阶替换的映射 { "template:day:origId": newId }
 };
 function loadState() {
@@ -5015,11 +5229,846 @@ function buildSampleHistory() {
   ];
 }
 
+// ===== posture_engine.js =====
+/**
+ * 铁律 · GymRig 端侧体态评估、生物力学角度解算、AI骨骼识别与系统化改善处方引擎
+ * 100% 端侧本地运行，用户照片与视频绝不上传任何第三方服务器
+ */
+const POSTURE_SCENES = {
+  side: {
+    id: 'side',
+    name: '侧面静态站姿（照片）',
+    shortName: '侧面站姿',
+    mediaType: 'image',
+    guide: '请自然放松侧身站立（穿紧身或修身衣物更准），镜头齐腰水平拍摄从头到脚全身。重点查：头前引、圆肩驼背、骨盆前后倾与膝超伸。',
+    points: [
+      { key: 'ear',      label: '耳垂',   x: 0.51, y: 0.14 },
+      { key: 'shoulder', label: '肩峰',   x: 0.49, y: 0.24 },
+      { key: 'hip',      label: '髋中心', x: 0.50, y: 0.51 },
+      { key: 'knee',     label: '膝中心', x: 0.49, y: 0.72 },
+      { key: 'ankle',    label: '外踝',   x: 0.49, y: 0.90 }
+    ],
+    bones: [
+      ['ear', 'shoulder'],
+      ['shoulder', 'hip'],
+      ['hip', 'knee'],
+      ['knee', 'ankle']
+    ]
+  },
+  front: {
+    id: 'front',
+    name: '正面静态站姿（照片）',
+    shortName: '正面站姿',
+    mediaType: 'image',
+    guide: '自然放松正对镜头站立，双脚与髋同宽、双臂自然垂于体侧，拍摄完整全身。重点查：头部侧倾、高低肩、骨盆倾斜与 X/O 型腿力线。',
+    points: [
+      { key: 'earL',   label: '左耳', x: 0.46, y: 0.14 },
+      { key: 'earR',   label: '右耳', x: 0.54, y: 0.14 },
+      { key: 'shL',    label: '左肩', x: 0.38, y: 0.24 },
+      { key: 'shR',    label: '右肩', x: 0.62, y: 0.24 },
+      { key: 'hipL',   label: '左髋', x: 0.43, y: 0.50 },
+      { key: 'hipR',   label: '右髋', x: 0.57, y: 0.50 },
+      { key: 'kneeL',  label: '左膝', x: 0.43, y: 0.72 },
+      { key: 'kneeR',  label: '右膝', x: 0.57, y: 0.72 },
+      { key: 'ankleL', label: '左踝', x: 0.44, y: 0.90 },
+      { key: 'ankleR', label: '右踝', x: 0.56, y: 0.90 }
+    ],
+    bones: [
+      ['earL', 'earR'],
+      ['shL', 'shR'],
+      ['shL', 'hipL'],
+      ['shR', 'hipR'],
+      ['hipL', 'hipR'],
+      ['hipL', 'kneeL'],
+      ['kneeL', 'ankleL'],
+      ['hipR', 'kneeR'],
+      ['kneeR', 'ankleR']
+    ]
+  },
+  squat_side: {
+    id: 'squat_side',
+    name: '侧面深蹲动态评估（视频）',
+    shortName: '侧面深蹲视频',
+    mediaType: 'video',
+    guide: '录制或上传 5~10 秒侧面徒手深蹲视频，系统将自动抓取最低蹲点（也可手动拖动时间轴定格在最低点）。重点查：深蹲深度、踝背屈、躯干过度前倾与重心前扑。',
+    points: [
+      { key: 'shoulder', label: '肩峰',   x: 0.55, y: 0.36 },
+      { key: 'hip',      label: '髋中心', x: 0.36, y: 0.60 },
+      { key: 'knee',     label: '膝中心', x: 0.62, y: 0.61 },
+      { key: 'ankle',    label: '外踝',   x: 0.51, y: 0.88 }
+    ],
+    bones: [
+      ['shoulder', 'hip'],
+      ['hip', 'knee'],
+      ['knee', 'ankle']
+    ]
+  },
+  squat_front: {
+    id: 'squat_front',
+    name: '正面深蹲动态评估（视频）',
+    shortName: '正面深蹲视频',
+    mediaType: 'video',
+    guide: '录制或上传 5~10 秒正面徒手深蹲视频，定格在下蹲最低点。重点查：动态膝盖内扣（X 型代偿）、下蹲左右重心偏移与双肩歪斜。',
+    points: [
+      { key: 'shL',    label: '左肩', x: 0.38, y: 0.34 },
+      { key: 'shR',    label: '右肩', x: 0.62, y: 0.34 },
+      { key: 'hipL',   label: '左髋', x: 0.42, y: 0.57 },
+      { key: 'hipR',   label: '右髋', x: 0.58, y: 0.57 },
+      { key: 'kneeL',  label: '左膝', x: 0.40, y: 0.64 },
+      { key: 'kneeR',  label: '右膝', x: 0.60, y: 0.64 },
+      { key: 'ankleL', label: '左踝', x: 0.40, y: 0.89 },
+      { key: 'ankleR', label: '右踝', x: 0.60, y: 0.89 }
+    ],
+    bones: [
+      ['shL', 'shR'],
+      ['shL', 'hipL'],
+      ['shR', 'hipR'],
+      ['hipL', 'hipR'],
+      ['hipL', 'kneeL'],
+      ['kneeL', 'ankleL'],
+      ['hipR', 'kneeR'],
+      ['kneeR', 'ankleR']
+    ]
+  }
+};
+
+function deg(rad) {
+  return (rad * 180) / Math.PI;
+}
+
+function angleFromVertical(a, b) {
+  // 返回线段 a->b 相对垂直线的绝对偏角（度）
+  const dx = Math.abs(b.x - a.x);
+  const dy = Math.abs(b.y - a.y) || 0.0001;
+  return deg(Math.atan2(dx, dy));
+}
+
+function angleFromHorizontal(a, b) {
+  const dx = Math.abs(b.x - a.x) || 0.0001;
+  const dy = Math.abs(b.y - a.y);
+  return deg(Math.atan2(dy, dx));
+}
+
+function threePointAngle(a, b, c) {
+  // 计算顶点在 b 的夹角 a-b-c（0~180°）
+  const v1x = a.x - b.x, v1y = a.y - b.y;
+  const v2x = c.x - b.x, v2y = c.y - b.y;
+  const dot = v1x * v2x + v1y * v2y;
+  const mag = (Math.hypot(v1x, v1y) * Math.hypot(v2x, v2y)) || 0.0001;
+  const cos = Math.max(-1, Math.min(1, dot / mag));
+  return deg(Math.acos(cos));
+}
+
+function makeMetric(id, name, valueText, rawVal, level, normalRange, desc, issueTag = null) {
+  return { id, name, valueText, rawVal, level, normalRange, desc, issueTag };
+}
+
+/**
+ * 核心体态几何解算与系统化改善建议生成器
+ * @param {string} sceneId - 'side' | 'front' | 'squat_side' | 'squat_front'
+ * @param {Record<string, {x:number, y:number}>} pts - 归一化 [0,1] 坐标字典
+ * @param {number} aspect - 画布宽高比 (width / height)，用于消除画面拉伸导致的角度误差！
+ */
+function evaluatePosture(sceneId, pts, aspect = 0.75) {
+  // 将归一化坐标投影到真实等比例空间（保证角度严格准确，不受照片长宽比影响）
+  const P = {};
+  for (const [k, v] of Object.entries(pts)) {
+    P[k] = { x: v.x * aspect, y: v.y };
+  }
+
+  const metrics = [];
+  const detectedIssues = new Set();
+
+  if (sceneId === 'side') {
+    const bodyHeight = Math.max(0.25, Math.abs(P.ankle.y - P.ear.y));
+    // 判断面朝方向（耳在肩左或右；默认以耳-肩水平差方向为主）
+    const facingDir = (P.ear.x - P.shoulder.x) >= 0 ? 1 : -1;
+
+    // 1. 头前引角（耳-肩连线与铅垂线夹角）
+    const fhpAngle = angleFromVertical(P.shoulder, P.ear);
+    let fhpLevel = 'good';
+    let fhpDesc = '耳垂基本位于肩峰正上方铅垂线附近，颈椎负荷处于理想区间。';
+    if (fhpAngle > 18) {
+      fhpLevel = 'warn';
+      fhpDesc = '明显头前引（乌龟颈倾向），颈后肌群与上斜方肌长期代偿承重，推举与划船时易耸肩颈紧。';
+      detectedIssues.add('upper_cross');
+    } else if (fhpAngle > 10) {
+      fhpLevel = 'mild';
+      fhpDesc = '轻度头前引倾向，久坐看屏幕后易加重，建议训练前加入胸椎伸展与收下巴激活。';
+      detectedIssues.add('upper_cross');
+    }
+    metrics.push(makeMetric('fhp', '头前引偏角（耳-肩）', `${fhpAngle.toFixed(1)}°`, fhpAngle, fhpLevel, '≤ 10°', fhpDesc, 'upper_cross'));
+
+    // 2. 圆肩与上躯干偏移角（肩-髋连线相对铅垂线）
+    const trunkAngle = angleFromVertical(P.hip, P.shoulder);
+    let trunkLevel = 'good';
+    let trunkDesc = '肩峰与髋关节垂直对齐良好，胸廓中立且肩胛骨处于舒适力学位。';
+    if (trunkAngle > 9.5) {
+      trunkLevel = 'warn';
+      trunkDesc = '上躯干明显前移或驼背圆肩，胸小肌偏紧、中下斜方与后束薄弱，卧推极易引发肩峰撞击。';
+      detectedIssues.add('upper_cross');
+    } else if (trunkAngle > 5.0) {
+      trunkLevel = 'mild';
+      trunkDesc = '轻度肩前移/含胸倾向，练胸前建议先松解胸小肌并用面拉激活肩外旋。';
+      detectedIssues.add('upper_cross');
+    }
+    metrics.push(makeMetric('round_shoulder', '上躯干与圆肩偏角', `${trunkAngle.toFixed(1)}°`, trunkAngle, trunkLevel, '≤ 5°', trunkDesc, 'upper_cross'));
+
+    // 3. 骨盆前后移 / 下交叉倾向（髋点相对肩-踝参考线的水平偏移占比）
+    const refHipX = P.ankle.x + (P.shoulder.x - P.ankle.x) * ((P.hip.y - P.ankle.y) / (P.shoulder.y - P.ankle.y || -0.001));
+    const hipShiftPct = (Math.abs(P.hip.x - refHipX) / bodyHeight) * 100;
+    const isForwardShift = (P.hip.x - refHipX) * facingDir > 0;
+    let pelvicLevel = 'good';
+    let pelvicDesc = '骨盆中立位稳定，腹肌与臀腿后链张力平衡，深蹲硬拉传导顺畅。';
+    if (hipShiftPct > 7.5) {
+      pelvicLevel = 'warn';
+      pelvicDesc = `骨盆明显${isForwardShift ? '前移/前倾（下交叉/挺肚子倾向）' : '后移/后倾倾向'}，竖脊肌与髂腰肌过度紧张、腹横肌与臀肌失活，大重量下肢易腰酸。`;
+      detectedIssues.add('lower_cross');
+    } else if (hipShiftPct > 4.2) {
+      pelvicLevel = 'mild';
+      pelvicDesc = `轻度骨盆${isForwardShift ? '前移前倾' : '后移'}倾向，深蹲硬拉前务必练好 360° 核心腹内压呼吸。`;
+      detectedIssues.add('lower_cross');
+    }
+    metrics.push(makeMetric('pelvic_tilt', '骨盆重心偏移度', `${hipShiftPct.toFixed(1)}%`, hipShiftPct, pelvicLevel, '≤ 4.2%', pelvicDesc, 'lower_cross'));
+
+    // 4. 膝关节超伸检测（髋-膝-踝夹角）
+    const kneeAng = threePointAngle(P.hip, P.knee, P.ankle);
+    // 判断膝盖是向后顶（超伸）还是向前微屈
+    const refKneeX = P.ankle.x + (P.hip.x - P.ankle.x) * ((P.knee.y - P.ankle.y) / (P.hip.y - P.ankle.y || -0.001));
+    const kneeBack = (P.knee.x - refKneeX) * facingDir < 0;
+    const dev = Math.abs(180 - kneeAng);
+    let kneeLevel = 'good';
+    let kneeDesc = '膝关节自然微顺直，既无向后锁死超伸，也无代偿屈膝。';
+    if (dev > 7.5 && kneeBack) {
+      kneeLevel = 'warn';
+      kneeDesc = '明显膝超伸倾向（站立习惯把膝盖往后锁死），倒蹬机与深蹲顶端严禁锁膝，需强化腘绳肌与核心控制。';
+      detectedIssues.add('knee_hyper');
+    } else if (dev > 4.5) {
+      kneeLevel = 'mild';
+      kneeDesc = kneeBack ? '轻度膝关节偏后锁死倾向，站立和腿推时记得保留 5°~10° 微屈。' : '站姿膝关节略微前屈，可检查小腿与腘绳肌紧张度。';
+      if (kneeBack) detectedIssues.add('knee_hyper');
+    }
+    metrics.push(makeMetric('knee_ext', '膝关节侧向力线角', `${kneeAng.toFixed(1)}°`, kneeAng, kneeLevel, '175°~180°', kneeDesc, 'knee_hyper'));
+  }
+
+  if (sceneId === 'front') {
+    // 1. 头部侧倾
+    const headTilt = angleFromHorizontal(P.earL, P.earR);
+    const headHighSide = P.earL.y < P.earR.y ? '左高右低' : '右高左低';
+    let hLevel = 'good';
+    let hDesc = '双耳水平对称，颈部两侧胸锁乳突肌与斜角肌张力均衡。';
+    if (headTilt > 5.0) {
+      hLevel = 'warn';
+      hDesc = `头部呈明显侧倾（${headHighSide}），常伴随高低肩或长期单侧睡姿/看屏习惯。`;
+      detectedIssues.add('asymmetry');
+    } else if (headTilt > 2.5) {
+      hLevel = 'mild';
+      hDesc = `轻度头部侧倾（${headHighSide}），训练时注意镜前自我对齐。`;
+      detectedIssues.add('asymmetry');
+    }
+    metrics.push(makeMetric('head_tilt', '头部水平侧倾角', `${headTilt.toFixed(1)}°`, headTilt, hLevel, '≤ 2.5°', hDesc, 'asymmetry'));
+
+    // 2. 高低肩
+    const shTilt = angleFromHorizontal(P.shL, P.shR);
+    const shHigh = P.shL.y < P.shR.y ? '左肩偏高' : '右肩偏高';
+    let shLevel = 'good';
+    let shDesc = '双肩峰处于同一水平面，两侧斜方肌与肩胛控制较为均衡。';
+    if (shTilt > 4.5) {
+      shLevel = 'warn';
+      shDesc = `明显高低肩（${shHigh}），高侧上斜方肌常代偿紧张，练背/卧推时建议多用单侧器械（单臂下拉/哑铃）矫正左右不平衡。`;
+      detectedIssues.add('asymmetry');
+    } else if (shTilt > 2.2) {
+      shLevel = 'mild';
+      shDesc = `轻度高低肩（${shHigh}），练前松解高侧上斜方肌并优先强化弱侧背阔。`;
+      detectedIssues.add('asymmetry');
+    }
+    metrics.push(makeMetric('shoulder_tilt', '双肩水平差（高低肩）', `${shTilt.toFixed(1)}°`, shTilt, shLevel, '≤ 2.2°', shDesc, 'asymmetry'));
+
+    // 3. 骨盆左右倾斜
+    const hipTilt = angleFromHorizontal(P.hipL, P.hipR);
+    const hipHigh = P.hipL.y < P.hipR.y ? '左侧骨盆偏高' : '右侧骨盆偏高';
+    let hipLevel = 'good';
+    let hipDesc = '骨盆左右水平稳固，下肢左右承重分配均匀。';
+    if (hipTilt > 4.5) {
+      hipLevel = 'warn';
+      hipDesc = `骨盆左右不对称（${hipHigh}），常导致深蹲重心跑偏、单侧腰眼酸痛，建议排查单侧臀中肌无力与足弓差异。`;
+      detectedIssues.add('asymmetry');
+    } else if (hipTilt > 2.2) {
+      hipLevel = 'mild';
+      hipDesc = `轻度骨盆高低不平（${hipHigh}），腿日可加入单腿辅助训练平衡左右力量。`;
+      detectedIssues.add('asymmetry');
+    }
+    metrics.push(makeMetric('hip_tilt', '骨盆水平倾斜角', `${hipTilt.toFixed(1)}°`, hipTilt, hipLevel, '≤ 2.2°', hipDesc, 'asymmetry'));
+
+    // 4. 正面下肢力线（X/O 型腿趋势）
+    const hipW = Math.max(0.06, Math.abs(P.hipR.x - P.hipL.x));
+    const kneeW = Math.abs(P.kneeR.x - P.kneeL.x);
+    const ankleW = Math.abs(P.ankleR.x - P.ankleL.x);
+    const expectedKneeW = (hipW + ankleW) / 2;
+    const ratioDiff = ((kneeW - expectedKneeW) / expectedKneeW) * 100; // 负值=膝内扣(X)，正值=膝外翻(O)
+    let legLevel = 'good';
+    let legDesc = '髋-膝-踝三点正面力线顺直，膝关节内外侧受力均匀。';
+    if (ratioDiff < -12) {
+      legLevel = 'warn';
+      legDesc = '明显 X 型膝内扣倾向！谭指 T1 上游归因：重点查足弓塌陷与臀中肌失活，深蹲时务必想象“双脚向两侧撕开地板”。';
+      detectedIssues.add('knee_valgus');
+    } else if (ratioDiff > 14) {
+      legLevel = 'warn';
+      legDesc = '明显 O 型膝外撇倾向，注意松解髂胫束并强化大腿内收肌与足底三点抓地。';
+      detectedIssues.add('knee_valgus');
+    } else if (Math.abs(ratioDiff) > 7) {
+      legLevel = 'mild';
+      legDesc = ratioDiff < 0 ? '轻度膝盖偏内收趋势，练腿前务必做弹力带螃蟹步激活臀中肌。' : '轻度膝偏外展趋势，站姿发力注意大脚球踩实。';
+      detectedIssues.add('knee_valgus');
+    }
+    const labelSign = ratioDiff < -4 ? '内扣(X)' : ratioDiff > 4 ? '外展(O)' : '顺直';
+    metrics.push(makeMetric('leg_align', '下肢正面力线（膝）', `${labelSign} ${Math.abs(ratioDiff).toFixed(1)}%`, ratioDiff, legLevel, '偏差 ≤ 7%', legDesc, 'knee_valgus'));
+  }
+
+  if (sceneId === 'squat_side') {
+    // 1. 深蹲深度（大腿相对水平夹角：髋低于膝或平行为佳）
+    const thighHoriz = angleFromHorizontal(P.hip, P.knee);
+    const hipBelowKnee = P.hip.y >= P.knee.y - 0.015;
+    let depthLevel = 'good';
+    let depthDesc = '下蹲深度达标（大腿已达到或低于水平平行线），臀腿全幅度募集充分。';
+    if (!hipBelowKnee && thighHoriz > 16) {
+      depthLevel = 'warn';
+      depthDesc = '明显浅蹲（未达平行线），往往源于踝背屈或髋关节屈曲活动度受限，切忌急着加杠铃重量。';
+      detectedIssues.add('ankle_squat');
+    } else if (!hipBelowKnee && thighHoriz > 8) {
+      depthLevel = 'mild';
+      depthDesc = '接近平行但略浅，可先通过跪姿压踝与垫薄杠铃片在脚跟下找到全幅度发力感。';
+      detectedIssues.add('ankle_squat');
+    }
+    metrics.push(makeMetric('squat_depth', '深蹲底部深度', hipBelowKnee ? `达标（平行以下）` : `差 ${thighHoriz.toFixed(1)}°`, thighHoriz, depthLevel, '平行或以下', depthDesc, 'ankle_squat'));
+
+    // 2. 躯干与小腿平行度（经典深蹲力线判据）
+    const torsoVert = angleFromVertical(P.hip, P.shoulder);
+    const shinVert = angleFromVertical(P.ankle, P.knee);
+    const parallelDiff = Math.abs(torsoVert - shinVert);
+    let parLevel = 'good';
+    let parDesc = `躯干倾角(${torsoVert.toFixed(0)}°)与小腿倾角(${shinVert.toFixed(0)}°)高度平行，重心落于足中，腰椎剪切力最小。`;
+    if (parallelDiff > 22 || torsoVert > 52) {
+      parLevel = 'warn';
+      parDesc = `躯干过度前倾（差值 ${parallelDiff.toFixed(1)}°），呈“早安式折腰深蹲”，下背极易酸痛！优先退阶至哈克深蹲/倒蹬机并练腹压与踝活动度。`;
+      detectedIssues.add('lower_cross');
+      detectedIssues.add('ankle_squat');
+    } else if (parallelDiff > 13) {
+      parLevel = 'mild';
+      parDesc = `躯干略偏前扑（差值 ${parallelDiff.toFixed(1)}°），下蹲时保持挺胸吸气撑腹压，避免屁股先猛抬。`;
+      detectedIssues.add('ankle_squat');
+    }
+    metrics.push(makeMetric('torso_shin', '躯干-小腿平行差', `${parallelDiff.toFixed(1)}°`, parallelDiff, parLevel, '≤ 13°', parDesc, 'ankle_squat'));
+
+    // 3. 踝背屈活动度（小腿前倾角）
+    let ankleLevel = 'good';
+    let ankleDesc = '踝关节背屈柔韧性良好，膝盖可自然顺畅前移，重心稳固。';
+    if (shinVert < 15) {
+      ankleLevel = 'warn';
+      ankleDesc = '小腿前倾严重不足（踝背屈受限），迫使躯干大幅前倾甚至脚跟翘起！练腿前务必滚足底+跪姿松动踝关节。';
+      detectedIssues.add('ankle_squat');
+    } else if (shinVert < 20) {
+      ankleLevel = 'mild';
+      ankleDesc = '踝背屈略偏紧，建议练腿前加入 2 组跪姿膝碰墙踝松动。';
+      detectedIssues.add('ankle_squat');
+    }
+    metrics.push(makeMetric('ankle_mob', '踝背屈（小腿前倾角）', `${shinVert.toFixed(1)}°`, shinVert, ankleLevel, '20°~36°', ankleDesc, 'ankle_squat'));
+
+    // 4. 足中重心垂线（肩相对踝水平偏移）
+    const legLen = Math.max(0.18, Math.hypot(P.hip.x - P.ankle.x, P.hip.y - P.ankle.y));
+    const cogShiftPct = (Math.abs(P.shoulder.x - P.ankle.x) / legLen) * 100;
+    let cogLevel = 'good';
+    let cogDesc = '肩部与足中/踝垂直对齐，全脚掌三点抓地发力高效。';
+    if (cogShiftPct > 28) {
+      cogLevel = 'warn';
+      cogDesc = '底部重心严重偏离足中，存在前扑压脚尖或后仰风险，建议先退阶倒蹬机或徒手高脚杯深蹲。';
+      detectedIssues.add('ankle_squat');
+    } else if (cogShiftPct > 16) {
+      cogLevel = 'mild';
+      cogDesc = '重心略偏移足中，下蹲放慢 3 秒离心去感受大脚球与脚跟同时踩实。';
+    }
+    metrics.push(makeMetric('squat_cog', '肩-足中重心偏移', `${cogShiftPct.toFixed(1)}%`, cogShiftPct, cogLevel, '≤ 16%', cogDesc, 'ankle_squat'));
+  }
+
+  if (sceneId === 'squat_front') {
+    // 1. 动态膝盖内扣（Knee Valgus）
+    const ankleW = Math.max(0.06, Math.abs(P.ankleR.x - P.ankleL.x));
+    const kneeW = Math.abs(P.kneeR.x - P.kneeL.x);
+    const valgusPct = ((ankleW - kneeW) / ankleW) * 100; // >0 表示膝距小于踝距（内扣）
+    let vLevel = 'good';
+    let vDesc = '下蹲底部双膝与脚尖方向一致，臀中肌外旋稳定控制极佳！';
+    if (valgusPct > 14) {
+      vLevel = 'warn';
+      vDesc = '明显动态膝内扣！起身时极易撕裂半月板或诱发髌骨前侧痛，必须先激活臀中肌并降重退阶。';
+      detectedIssues.add('knee_valgus');
+    } else if (valgusPct > 6) {
+      vLevel = 'mild';
+      vDesc = '轻度动态膝内扣趋势，蹲起全程主动把双膝向脚尖外侧轻推。';
+      detectedIssues.add('knee_valgus');
+    }
+    metrics.push(makeMetric('dyn_valgus', '动态膝内扣偏移', valgusPct > 0 ? `内扣 ${valgusPct.toFixed(1)}%` : `稳固外展`, valgusPct, vLevel, '≤ 6%', vDesc, 'knee_valgus'));
+
+    // 2. 下蹲左右重心跑偏（髋中点相对踝中点偏移）
+    const hipMidX = (P.hipL.x + P.hipR.x) / 2;
+    const ankleMidX = (P.ankleL.x + P.ankleR.x) / 2;
+    const shiftPct = (Math.abs(hipMidX - ankleMidX) / ankleW) * 100;
+    const shiftDir = hipMidX < ankleMidX ? '偏左' : '偏右';
+    let sLevel = 'good';
+    let sDesc = '下蹲骨盆居中稳定，左右腿发力输出对称。';
+    if (shiftPct > 14) {
+      sLevel = 'warn';
+      sDesc = `底部重心明显${shiftDir}（屁股跑偏），说明两侧髋关节活动度或臀腿力量不均，建议加入单侧腿部强化。`;
+      detectedIssues.add('asymmetry');
+    } else if (shiftPct > 7) {
+      sLevel = 'mild';
+      sDesc = `轻度重心${shiftDir}，下蹲控制慢放 3 秒有意识把重量均摊双脚。`;
+      detectedIssues.add('asymmetry');
+    }
+    metrics.push(makeMetric('squat_shift', '底部左右重心偏移', `${shiftDir} ${shiftPct.toFixed(1)}%`, shiftPct, sLevel, '≤ 7%', sDesc, 'asymmetry'));
+
+    // 3. 双肩与骨盆水平稳定
+    const shTilt = angleFromHorizontal(P.shL, P.shR);
+    const hipTilt = angleFromHorizontal(P.hipL, P.hipR);
+    const maxTilt = Math.max(shTilt, hipTilt);
+    let tLevel = maxTilt > 5 ? 'warn' : maxTilt > 2.5 ? 'mild' : 'good';
+    if (tLevel !== 'good') detectedIssues.add('asymmetry');
+    metrics.push(makeMetric('squat_tilt', '蹲底肩髋水平稳定', `${maxTilt.toFixed(1)}°`, maxTilt, tLevel, '≤ 2.5°', tLevel === 'good' ? '蹲底躯干水平保持稳固。' : '蹲底出现单侧倾斜，注意平衡左右核心支撑与杠铃居中。', 'asymmetry'));
+  }
+
+  // 计算体态综合评分（0~100）
+  let score = 100;
+  for (const m of metrics) {
+    if (m.level === 'warn') score -= 18;
+    else if (m.level === 'mild') score -= 8;
+  }
+  score = Math.max(38, Math.min(100, Math.round(score)));
+
+  // 生成系统化改善处方（整合谭指 T1 上游归因 + 拉伸 + 强化器械动画 + 三分化避坑）
+  const plan = buildSystematicPlan(Array.from(detectedIssues), score, sceneId);
+
+  return {
+    sceneId,
+    sceneName: POSTURE_SCENES[sceneId]?.name || sceneId,
+    score,
+    metrics,
+    issues: Array.from(detectedIssues),
+    plan
+  };
+}
+
+const ISSUE_PRESCRIPTIONS = {
+  upper_cross: {
+    tag: '上交叉倾向（头前引 / 圆肩驼背）',
+    tightMuscles: ['胸大肌/胸小肌', '上斜方肌/肩胛提肌', '胸锁乳突肌'],
+    weakMuscles: ['中下斜方肌/菱形肌', '三角肌后束/冈下肌', '颈深层屈肌'],
+    dailyRoutine: [
+      '门框/墙角温和拉伸胸小肌（每侧 45 秒 × 2 组）',
+      '泡沫轴胸椎段缓慢伸展打开（10 次 × 2 组，切忌用腰代偿）',
+      '靠墙收下巴 + 天使滑墙练习（12 次 × 2 组，强化深层颈屈与下斜方）'
+    ],
+    recommendedExercises: ['cable_face_pull', 'reverse_pec_deck', 'seated_cable_row'],
+    splitAdvice: '【推日避坑】暂避大重量颈后推举与过深双杠臂屈伸；卧推先 T7 退阶至「坐姿推胸机」并把把手对准乳头下沿，练前必做 2 组轻重量面拉！',
+    upstreamLink: 'shoulder_pain',
+    breathLink: 'ratio_2_4'
+  },
+  lower_cross: {
+    tag: '下交叉倾向（骨盆前倾 / 折腰风险）',
+    tightMuscles: ['髂腰肌（髋屈肌）', '下背部竖脊肌', '股直肌'],
+    weakMuscles: ['腹横肌（深层核心）', '臀大肌', '腘绳肌'],
+    dailyRoutine: [
+      '半跪姿弓箭步拉伸髂腰肌（微后倾骨盆夹臀，每侧 45 秒 × 2 组）',
+      '仰卧死虫式（Dead Bug）配合 3-2-3 腹内压呼吸（10 次 × 3 组，后腰贴死地面）',
+      '自重慢速臀桥顶峰夹臀 2 秒（15 次 × 3 组，唤醒沉睡臀大肌）'
+    ],
+    recommendedExercises: ['back_extension', 'leg_curl', 'leg_press'],
+    splitAdvice: '【蹲日避坑】深蹲和 RDL 严禁盲目冲大重量！先用「45° 罗马椅山羊挺身（垫低过髋折痕、微含胸夹臀）」与「45° 倒蹬机（绝对不翘臀）」安全强化后侧链。',
+    upstreamLink: 'lower_back',
+    breathLink: 'box_brace'
+  },
+  knee_valgus: {
+    tag: '膝内扣 / 下肢力线偏移倾向',
+    tightMuscles: ['大腿内收肌群', '阔筋膜张肌（TFL）', '腓骨肌/足底紧张'],
+    weakMuscles: ['臀中肌（髋外展/外旋）', '股内侧斜肌（VMO）', '足弓内在稳固肌'],
+    dailyRoutine: [
+      '筋膜球滚动足底 + 练习赤脚“足底三点抓地”（大脚球/小脚球/脚跟，1 分钟）',
+      '弹力带套膝外侧做横向螃蟹步（每侧 15 步 × 3 组，燃爆臀中肌）',
+      '蚌式开合慢控（每侧 15 次 × 2 组，顶峰停顿 1 秒）'
+    ],
+    recommendedExercises: ['leg_press', 'leg_extension', 'leg_curl'],
+    splitAdvice: '【蹲日避坑】自由深蹲减重 20%，或在膝盖套轻弹力带提醒膝盖主动外推对准第 2/3 脚趾；腿屈伸与腿弯举前必须侧头确认「膝轴对齐机械转轴」！',
+    upstreamLink: 'knee_pain',
+    breathLink: 'box_brace'
+  },
+  ankle_squat: {
+    tag: '踝背屈受限 / 深蹲前扑模式',
+    tightMuscles: ['比目鱼肌与腓肠肌（小腿后侧）', '足底筋膜'],
+    weakMuscles: ['胫骨前肌', '深层核心抗屈曲肌群'],
+    dailyRoutine: [
+      '泡沫轴深度滚压小腿后侧（尤其靠近跟腱的比目鱼肌，每侧 60 秒）',
+      '跪姿膝碰墙踝背屈松动（脚跟全程不离地，每侧 15 次 × 3 组）',
+      '高脚杯徒手慢速深蹲（脚跟可暂垫 1.5cm 薄片，找全幅度直立躯干感）'
+    ],
+    recommendedExercises: ['hack_squat', 'leg_press', 'leg_extension'],
+    splitAdvice: '【蹲日 T7 退阶】在踝背屈改善前，先将大重量自由深蹲退阶为「哈克深蹲机」或「45° 倒蹬机」，保证脚跟全程死贴踏板安全积累股四容量。',
+    upstreamLink: 'knee_pain',
+    breathLink: 'box_brace'
+  },
+  asymmetry: {
+    tag: '左右肌力与姿态不对称（高低肩 / 骨盆歪斜）',
+    tightMuscles: ['偏高侧上斜方肌/腰方肌', '优势侧背阔肌'],
+    weakMuscles: ['弱侧中下斜方与背阔', '弱侧臀中肌与核心侧链'],
+    dailyRoutine: [
+      '单侧松解：针对偏高侧上斜方肌温和侧屈拉伸（45 秒 × 2 组）',
+      '侧桥支撑（Side Plank）优先强化弱侧（每侧 30 秒 × 2 组）',
+      '日常避免长期单肩背重包、翘二郎腿与单侧斜靠椅子'
+    ],
+    recommendedExercises: ['single_arm_pulldown', 'incline_dumbbell_press', 'leg_press'],
+    splitAdvice: '【三分化修正】拉日必做「单臂绳索下拉」（永远先做弱侧、强侧只做与弱侧相同次数！），推日多用哑铃替代固定联杆，逐步抹平左右发力差。',
+    upstreamLink: 'back_no_feel',
+    breathLink: 'ratio_2_4'
+  },
+  knee_hyper: {
+    tag: '膝关节站立超伸习惯',
+    tightMuscles: ['股四头肌过度代偿', '小腿后侧'],
+    weakMuscles: ['腘绳肌（大腿后侧）', '核心下腹控制'],
+    dailyRoutine: [
+      '日常站立刻意练习“解锁膝盖”微屈 3°~5°，感受臀部与核心轻轻兜住重心',
+      '俯卧/坐姿孤立强化大腿后侧腘绳肌，恢复膝关节前后牵拉平衡'
+    ],
+    recommendedExercises: ['leg_curl', 'romanian_deadlift', 'back_extension'],
+    splitAdvice: '【保命提醒】使用「45° 倒蹬机」与「哈克深蹲」推至顶端时，绝对禁止打直锁死膝盖，永远保留 10° 微屈！',
+    upstreamLink: 'knee_pain',
+    breathLink: 'box_brace'
+  }
+};
+
+function buildSystematicPlan(issueKeys, score, sceneId) {
+  if (!issueKeys.length) {
+    return {
+      summaryTitle: '体态力线优秀 · 可放心推进渐进超负荷',
+      summaryBadge: '状态优秀',
+      tags: ['中立位良好', '力线对称'],
+      tightMuscles: ['保持日常练后常规泡沫轴放松即可'],
+      weakMuscles: ['按三分化均衡发展全身肌群'],
+      dailyRoutine: [
+        '每次训练严格执行谭指 T4「两段式热身（松解 2 分钟 + 动态激活 3 分钟）」',
+        '大重量复合动作前用 3-2-3 呼吸稳固核心腹内压，坚守 3 秒离心控制（T3）',
+        '每 4 周拍照复测一次体态，确保上大重量后姿态依然中立不走形'
+      ],
+      recommendedExercises: sceneId.includes('squat')
+        ? ['barbell_squat', 'leg_press', 'leg_curl']
+        : ['cable_face_pull', 'lat_pulldown', 'seated_chest_press'],
+      splitAdvice: '你当前的体态地基非常稳固！可直接执行「谭指 × 凯圣王经典推拉蹲三分化」，严格控制单次 16~20 个高质量有效组与第 4 周卸载周（T5/T6）。',
+      upstreamLink: 'shoulder_pain',
+      breathLink: 'box_brace'
+    };
+  }
+
+  const tags = [];
+  const tightSet = new Set();
+  const weakSet = new Set();
+  const routine = [];
+  const exSet = new Set();
+  const splitNotes = [];
+  let primaryUpstream = 'shoulder_pain';
+  let primaryBreath = 'ratio_2_4';
+
+  issueKeys.forEach((key, idx) => {
+    const p = ISSUE_PRESCRIPTIONS[key];
+    if (!p) return;
+    tags.push(p.tag);
+    p.tightMuscles.forEach((m) => tightSet.add(m));
+    p.weakMuscles.forEach((m) => weakSet.add(m));
+    p.dailyRoutine.forEach((r) => routine.push(r));
+    p.recommendedExercises.forEach((e) => {
+      if (EXERCISE_MAP[e]) exSet.add(e);
+    });
+    splitNotes.push(p.splitAdvice);
+    if (idx === 0) {
+      primaryUpstream = p.upstreamLink;
+      primaryBreath = p.breathLink;
+    }
+  });
+
+  return {
+    summaryTitle: score >= 78 ? '存在轻度体态偏移 · 练前微调即可快速改善' : '存在明显体态代偿 · 建议优先矫正再冲大重量',
+    summaryBadge: score >= 78 ? '轻度干预' : '重点矫正',
+    tags,
+    tightMuscles: Array.from(tightSet),
+    weakMuscles: Array.from(weakSet),
+    dailyRoutine: routine.slice(0, 6),
+    recommendedExercises: Array.from(exSet).slice(0, 5),
+    splitAdvice: splitNotes.join(' '),
+    upstreamLink: primaryUpstream,
+    breathLink: primaryBreath
+  };
+}
+
+/**
+ * 生成内置高精度「标准/典型体态示范画布」（无需用户立即拍照也能一键体验体态评估全流程）
+ */
+function renderDemoPostureCanvas(canvas, sceneId = 'side') {
+  const w = 540, h = 720;
+  canvas.width = w;
+  canvas.height = h;
+  const ctx = canvas.getContext('2d');
+
+  // 医学摄影室柔和网格背景
+  const grad = ctx.createLinearGradient(0, 0, 0, h);
+  grad.addColorStop(0, '#162033');
+  grad.addColorStop(1, '#0D131F');
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, w, h);
+
+  ctx.strokeStyle = 'rgba(255,255,255,0.05)';
+  ctx.lineWidth = 1;
+  for (let x = 0; x <= w; x += 36) {
+    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
+  }
+  for (let y = 0; y <= h; y += 36) {
+    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
+  }
+
+  // 模拟典型待矫正人体轮廓 + 返回对应的归一化关节坐标
+  ctx.strokeStyle = '#6C84A8';
+  ctx.fillStyle = '#25354E';
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+
+  const drawLimb = (ax, ay, bx, by, lw) => {
+    ctx.lineWidth = lw;
+    ctx.beginPath();
+    ctx.moveTo(ax * w, ay * h);
+    ctx.lineTo(bx * w, by * h);
+    ctx.stroke();
+  };
+
+  let pts = {};
+  if (sceneId === 'side') {
+    // 模拟典型“办公族轻微头前引 + 圆肩 + 轻骨盆前倾”案例
+    pts = {
+      ear:      { x: 0.57, y: 0.14 },
+      shoulder: { x: 0.49, y: 0.25 },
+      hip:      { x: 0.53, y: 0.51 },
+      knee:     { x: 0.48, y: 0.72 },
+      ankle:    { x: 0.49, y: 0.90 }
+    };
+    ctx.beginPath();
+    ctx.arc(pts.ear.x * w + 6, pts.ear.y * h - 4, 34, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.lineWidth = 3; ctx.stroke();
+    drawLimb(pts.ear.x - 0.02, pts.ear.y + 0.02, pts.shoulder.x, pts.shoulder.y, 26);
+    drawLimb(pts.shoulder.x, pts.shoulder.y, pts.hip.x, pts.hip.y, 52);
+    drawLimb(pts.hip.x, pts.hip.y, pts.knee.x, pts.knee.y, 38);
+    drawLimb(pts.knee.x, pts.knee.y, pts.ankle.x, pts.ankle.y, 26);
+    drawLimb(pts.ankle.x, pts.ankle.y, pts.ankle.x + 0.11, pts.ankle.y + 0.02, 20);
+  } else if (sceneId === 'front') {
+    // 模拟典型“轻微左高右低高低肩 + 轻度 X 膝内扣”案例
+    pts = {
+      earL:   { x: 0.455, y: 0.132 },
+      earR:   { x: 0.545, y: 0.144 },
+      shL:    { x: 0.365, y: 0.232 },
+      shR:    { x: 0.635, y: 0.255 },
+      hipL:   { x: 0.425, y: 0.495 },
+      hipR:   { x: 0.575, y: 0.508 },
+      kneeL:  { x: 0.452, y: 0.72 },
+      kneeR:  { x: 0.548, y: 0.72 },
+      ankleL: { x: 0.425, y: 0.90 },
+      ankleR: { x: 0.575, y: 0.90 }
+    };
+    ctx.beginPath();
+    ctx.arc(0.5 * w, 0.135 * h, 34, 0, Math.PI * 2);
+    ctx.fill(); ctx.lineWidth = 3; ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(pts.shL.x * w, pts.shL.y * h);
+    ctx.lineTo(pts.shR.x * w, pts.shR.y * h);
+    ctx.lineTo(pts.hipR.x * w, pts.hipR.y * h);
+    ctx.lineTo(pts.hipL.x * w, pts.hipL.y * h);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+    drawLimb(pts.hipL.x, pts.hipL.y, pts.kneeL.x, pts.kneeL.y, 34);
+    drawLimb(pts.kneeL.x, pts.kneeL.y, pts.ankleL.x, pts.ankleL.y, 24);
+    drawLimb(pts.hipR.x, pts.hipR.y, pts.kneeR.x, pts.kneeR.y, 34);
+    drawLimb(pts.kneeR.x, pts.kneeR.y, pts.ankleR.x, pts.ankleR.y, 24);
+  } else if (sceneId === 'squat_side') {
+    // 模拟典型“踝背屈偏紧 + 躯干明显前倾”侧面深蹲底部帧
+    pts = {
+      shoulder: { x: 0.61, y: 0.37 },
+      hip:      { x: 0.34, y: 0.57 },
+      knee:     { x: 0.59, y: 0.63 },
+      ankle:    { x: 0.50, y: 0.89 }
+    };
+    ctx.beginPath();
+    ctx.arc((pts.shoulder.x + 0.05) * w, (pts.shoulder.y - 0.07) * h, 30, 0, Math.PI * 2);
+    ctx.fill(); ctx.lineWidth = 3; ctx.stroke();
+    drawLimb(pts.shoulder.x, pts.shoulder.y, pts.hip.x, pts.hip.y, 48);
+    drawLimb(pts.hip.x, pts.hip.y, pts.knee.x, pts.knee.y, 36);
+    drawLimb(pts.knee.x, pts.knee.y, pts.ankle.x, pts.ankle.y, 26);
+    drawLimb(pts.ankle.x, pts.ankle.y, pts.ankle.x + 0.11, pts.ankle.y + 0.015, 18);
+  } else {
+    // 正面深蹲膝内扣示范
+    pts = {
+      shL:    { x: 0.37, y: 0.34 },
+      shR:    { x: 0.63, y: 0.35 },
+      hipL:   { x: 0.42, y: 0.56 },
+      hipR:   { x: 0.58, y: 0.57 },
+      kneeL:  { x: 0.445, y: 0.64 },
+      kneeR:  { x: 0.555, y: 0.64 },
+      ankleL: { x: 0.38, y: 0.89 },
+      ankleR: { x: 0.62, y: 0.89 }
+    };
+    ctx.beginPath();
+    ctx.arc(0.5 * w, 0.25 * h, 30, 0, Math.PI * 2);
+    ctx.fill(); ctx.lineWidth = 3; ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(pts.shL.x * w, pts.shL.y * h);
+    ctx.lineTo(pts.shR.x * w, pts.shR.y * h);
+    ctx.lineTo(pts.hipR.x * w, pts.hipR.y * h);
+    ctx.lineTo(pts.hipL.x * w, pts.hipL.y * h);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+    drawLimb(pts.hipL.x, pts.hipL.y, pts.kneeL.x, pts.kneeL.y, 34);
+    drawLimb(pts.kneeL.x, pts.kneeL.y, pts.ankleL.x, pts.ankleL.y, 24);
+    drawLimb(pts.hipR.x, pts.hipR.y, pts.kneeR.x, pts.kneeR.y, 34);
+    drawLimb(pts.kneeR.x, pts.kneeR.y, pts.ankleR.x, pts.ankleR.y, 24);
+  }
+
+  ctx.fillStyle = 'rgba(20, 216, 196, 0.78)';
+  ctx.font = 'bold 14px sans-serif';
+  ctx.fillText('内置示例示范模型 · 拖动任意圆点可实时重算评分', 18, 28);
+  return pts;
+}
+
+/**
+ * 端侧 MediaPipe Pose Landmarker 按需加载（100% 浏览器本地推理，照片视频不上传云端）
+ * 离线或网络受限时安全降级返回 null，无缝切入手指微调标点模式
+ */
+let _poseLandmarker = null;
+let _poseLoadAttempted = false;
+
+async function ensurePoseLandmarker() {
+  if (_poseLandmarker) return _poseLandmarker;
+  if (_poseLoadAttempted) return null;
+  _poseLoadAttempted = true;
+
+  try {
+    const mod = await Promise.race([
+      import('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/+esm'),
+      new Promise((_, rej) => setTimeout(() => rej(new Error('timeout')), 10000))
+    ]);
+    const { FilesetResolver, PoseLandmarker } = mod;
+    const vision = await FilesetResolver.forVisionTasks(
+      'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm'
+    );
+    _poseLandmarker = await PoseLandmarker.createFromOptions(vision, {
+      baseOptions: {
+        modelAssetPath:
+          'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_lite/float16/1/pose_landmarker_lite.task'
+      },
+      runningMode: 'IMAGE',
+      numPoses: 1
+    });
+    return _poseLandmarker;
+  } catch {
+    return null;
+  }
+}
+
+/** 将 MediaPipe 33 骨骼点映射为我们指定场景的精确关节字典 */
+function mapMediaPipeLandmarks(lm, sceneId) {
+  if (!lm || lm.length < 29) return null;
+  const pickSide = (lIdx, rIdx) => ((lm[lIdx].visibility || 0) >= (lm[rIdx].visibility || 0) ? lm[lIdx] : lm[rIdx]);
+  const pt = (p) => ({ x: Math.max(0.03, Math.min(0.97, p.x)), y: Math.max(0.03, Math.min(0.97, p.y)) });
+
+  if (sceneId === 'side') {
+    const useLeft = (lm[11].visibility || 0) + (lm[23].visibility || 0) >= (lm[12].visibility || 0) + (lm[24].visibility || 0);
+    return {
+      ear:      pt(useLeft ? lm[7] : lm[8]),
+      shoulder: pt(useLeft ? lm[11] : lm[12]),
+      hip:      pt(useLeft ? lm[23] : lm[24]),
+      knee:     pt(useLeft ? lm[25] : lm[26]),
+      ankle:    pt(useLeft ? lm[27] : lm[28])
+    };
+  }
+  if (sceneId === 'squat_side') {
+    const useLeft = (lm[23].visibility || 0) + (lm[25].visibility || 0) >= (lm[24].visibility || 0) + (lm[26].visibility || 0);
+    return {
+      shoulder: pt(useLeft ? lm[11] : lm[12]),
+      hip:      pt(useLeft ? lm[23] : lm[24]),
+      knee:     pt(useLeft ? lm[25] : lm[26]),
+      ankle:    pt(useLeft ? lm[27] : lm[28])
+    };
+  }
+  if (sceneId === 'front') {
+    return {
+      earL: pt(lm[7]), earR: pt(lm[8]),
+      shL: pt(lm[11]), shR: pt(lm[12]),
+      hipL: pt(lm[23]), hipR: pt(lm[24]),
+      kneeL: pt(lm[25]), kneeR: pt(lm[26]),
+      ankleL: pt(lm[27]), ankleR: pt(lm[28])
+    };
+  }
+  if (sceneId === 'squat_front') {
+    return {
+      shL: pt(lm[11]), shR: pt(lm[12]),
+      hipL: pt(lm[23]), hipR: pt(lm[24]),
+      kneeL: pt(lm[25]), kneeR: pt(lm[26]),
+      ankleL: pt(lm[27]), ankleR: pt(lm[28])
+    };
+  }
+  // 兜底单侧
+  return {
+    shoulder: pt(pickSide(11, 12)),
+    hip: pt(pickSide(23, 24)),
+    knee: pt(pickSide(25, 26)),
+    ankle: pt(pickSide(27, 28))
+  };
+}
+
+/** 对图片/Canvas 执行端侧 AI 识别，失败时优雅返回 null 交由手工微调 */
+async function detectPoseOnCanvas(canvasEl, sceneId) {
+  const detector = await ensurePoseLandmarker();
+  if (!detector) return { ok: false, reason: 'offline_or_unavailable', points: null };
+  try {
+    const result = detector.detect(canvasEl);
+    const lm = result?.landmarks?.[0];
+    if (!lm) return { ok: false, reason: 'no_person_found', points: null };
+    return { ok: true, reason: 'ai_detected', points: mapMediaPipeLandmarks(lm, sceneId) };
+  } catch {
+    return { ok: false, reason: 'detect_error', points: null };
+  }
+}
+
+/** 格式化可一键复制/导出的纯文本体态评估与矫正报告 */
+function formatPostureReportText(evalRes) {
+  const lines = [
+    `【铁律 · GymRig 体态评估报告】`,
+    `评估场景：${evalRes.sceneName}`,
+    `综合体态评分：${evalRes.score} / 100（${evalRes.plan.summaryBadge}）`,
+    `核心结论：${evalRes.plan.summaryTitle}`,
+    '',
+    '一、量化检测指标：',
+    ...evalRes.metrics.map(
+      (m) => `- ${m.name}：${m.valueText}（理想范围 ${m.normalRange}）→ ${m.level === 'good' ? '正常' : m.level === 'mild' ? '轻度偏移' : '需重点干预'}｜${m.desc}`
+    ),
+    '',
+    '二、谭指 T1 上游肌肉失衡分析：',
+    `- 偏紧短缩（需松解）：${evalRes.plan.tightMuscles.join('、')}`,
+    `- 薄弱失活（需强化）：${evalRes.plan.weakMuscles.join('、')}`,
+    '',
+    '三、每日 10 分钟矫正微流程：',
+    ...evalRes.plan.dailyRoutine.map((r, i) => `${i + 1}. ${r}`),
+    '',
+    '四、健身房三分化避坑与强化建议：',
+    evalRes.plan.splitAdvice
+  ];
+  return lines.join('\n');
+}
+
 // ===== app.js =====
 /**
  * 铁律 · GymRig 主应用控制层
  * 覆盖五大视图：器械图鉴 & 动画演播台 / 交互肌肉图 / 三分化与4周周期 / 实操跟练 / 谭指思想工作台
  */
+
 
 
 
@@ -5055,6 +6104,21 @@ let workoutTickInterval = null;
 let restInterval = null;
 let restRemaining = 0;
 let breathRafId = null;
+
+const postureState = {
+  sceneId: 'side',
+  points: {},
+  aspect: 0.75,
+  sourceLabel: '内置示范模型（可拖动圆点体验或上传你的照片/视频）',
+  aiStatus: '支持端侧 AI 自动标点与手指拖动微调，图片/视频 100% 留在本地设备',
+  cameraStream: null,
+  facingMode: 'environment',
+  recording: false,
+  mediaRecorder: null,
+  videoUrl: null,
+  videoMode: false,
+  initialized: false
+};
 
 // ==================== 工具函数 ====================
 function $(sel, root = document) {
@@ -5149,6 +6213,7 @@ function syncGlobalBadges() {
 function switchTab(tab) {
   ui.activeTab = tab;
   if (tab !== 'mindset') stopBreathing();
+  if (tab !== 'posture') stopPostureCamera();
 
   $$('.view').forEach((v) => v.classList.toggle('active', v.id === `view-${tab}`));
   $$('#desktopNav .nav-item').forEach((b) => b.classList.toggle('active', b.dataset.tab === tab));
@@ -5158,6 +6223,7 @@ function switchTab(tab) {
   if (tab === 'anatomy') renderAnatomyView();
   if (tab === 'split') renderSplitView();
   if (tab === 'workout') renderWorkoutView();
+  if (tab === 'posture') renderPostureView();
   if (tab === 'mindset') renderMindsetView();
 
   window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -6296,7 +7362,799 @@ function renderWorkoutIdleDashboard(container) {
   });
 }
 
-// ==================== 视图 5：谭指思想、上游归因、呼吸与恢复 ====================
+// ==================== 视图 5：拍照 / 视频体态评估与系统化建议 ====================
+function stopPostureCamera() {
+  if (postureState.mediaRecorder && postureState.recording) {
+    try {
+      postureState.mediaRecorder.stop();
+    } catch {}
+  }
+  postureState.recording = false;
+  if (postureState.cameraStream) {
+    postureState.cameraStream.getTracks().forEach((t) => t.stop());
+    postureState.cameraStream = null;
+  }
+}
+
+function getDefaultScenePoints(sceneId) {
+  const scene = POSTURE_SCENES[sceneId] || POSTURE_SCENES.side;
+  const pts = {};
+  scene.points.forEach((p) => {
+    pts[p.key] = { x: p.x, y: p.y };
+  });
+  return pts;
+}
+
+function renderPostureView() {
+  const container = $('#postureContainer');
+  if (!container) return;
+
+  const scene = POSTURE_SCENES[postureState.sceneId] || POSTURE_SCENES.side;
+  if (!postureState.points || !Object.keys(postureState.points).length) {
+    postureState.points = getDefaultScenePoints(scene.id);
+  }
+
+  container.innerHTML = `
+    <div class="view-hero compact">
+      <div>
+        <div class="eyebrow">100% 端侧本地处理 · 照片与视频绝不上传云端</div>
+        <h1>拍照 / 视频体态评估与系统化建议</h1>
+        <p class="hero-desc">拍摄或上传全身站姿照 / 深蹲短视频，通过端侧 AI 骨骼识别与手动微调精准量化体态偏差，一键生成联动谭指 T1 上游归因、60fps 器械动画与三分化避坑的矫正方案。</p>
+      </div>
+    </div>
+
+    <div class="posture-scene-tabs" id="postureSceneTabs">
+      ${Object.values(POSTURE_SCENES)
+        .map(
+          (s) => `<button class="pill${s.id === scene.id ? ' active' : ''}" data-posture-scene="${s.id}">
+            ${s.mediaType === 'video' ? '🎬' : '📷'} ${s.shortName}
+          </button>`
+        )
+        .join('')}
+    </div>
+
+    <div class="quick-banner" style="margin-bottom:16px;">
+      <div class="quick-banner-left">
+        <span class="tag-cyan">拍摄指引</span>
+        <span>${scene.guide}</span>
+      </div>
+      <span class="tag-green">🔒 纯端侧隐私保护</span>
+    </div>
+
+    <div class="posture-layout">
+      <!-- 左侧：采集、视频抽帧与 60fps 可拖拽骨骼标点画布 -->
+      <div class="panel">
+        <div class="capture-toolbar">
+          <label class="btn btn-sm btn-primary" style="cursor:pointer;">
+            📷 拍照 / 选照片
+            <input type="file" id="posturePhotoInput" accept="image/*" style="display:none;" />
+          </label>
+          <label class="btn btn-sm btn-cyan" style="cursor:pointer;">
+            🎬 录视频 / 选视频
+            <input type="file" id="postureVideoInput" accept="video/*" style="display:none;" />
+          </label>
+          <button class="btn btn-sm btn-ghost" id="btnOpenLiveCam">📹 实时摄像头自拍</button>
+          <button class="btn btn-sm btn-ghost" id="btnRunAiPose">🤖 AI 自动标点</button>
+          <button class="btn btn-sm btn-ghost" id="btnLoadDemoPose">🧪 示范案例</button>
+        </div>
+
+        <!-- 实时摄像头取景控制条（仅开启摄像头时显示） -->
+        <div class="camera-live-bar hidden" id="cameraLiveBar">
+          <span id="cameraHintText" style="font-size:13px;font-weight:700;">📹 实时摄像头已就绪</span>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;">
+            <button class="btn btn-sm btn-ghost" id="btnFlipCam">🔄 切镜头</button>
+            <button class="btn btn-sm btn-primary" id="btnSnapNow">📸 立即拍照</button>
+            <button class="btn btn-sm btn-cyan" id="btnTimerSnap">⏱ 3秒定时全身拍</button>
+            <button class="btn btn-sm btn-ghost" id="btnRecSquat">⏺ 录6秒深蹲</button>
+            <button class="btn btn-sm btn-danger" id="btnCloseCam">关闭</button>
+          </div>
+        </div>
+
+        <div class="posture-stage" id="postureStage">
+          <video id="postureLiveVideo" playsinline muted class="hidden"></video>
+          <canvas id="postureCanvas"></canvas>
+          <svg id="postureOverlaySvg" class="posture-overlay-svg" aria-label="骨骼关键点拖拽标注层"></svg>
+        </div>
+
+        <!-- 视频时间轴与深蹲最低点抽取器（仅加载视频时显示） -->
+        <div class="video-scrubber-bar hidden" id="videoScrubberBar">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+            <strong style="font-size:13px;color:var(--accent-cyan);">🎬 视频关键帧分析</strong>
+            <span class="mono" id="videoTimeLabel" style="font-size:12px;color:var(--text-secondary);">00:00.0 / 00:00.0</span>
+          </div>
+          <input type="range" id="postureVideoSlider" min="0" max="1000" value="0" style="width:100%;accent-color:var(--accent-cyan);" />
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn btn-sm btn-ghost" id="btnVideoPlayToggle">▶ 播放/暂停</button>
+            <button class="btn btn-sm btn-primary" id="btnFreezeFrame">📌 定格当前帧并评估</button>
+            <button class="btn btn-sm btn-cyan" id="btnAutoBottomSquat">🔍 AI 自动捕获最低蹲点</button>
+          </div>
+        </div>
+
+        <div class="posture-ai-banner">
+          <div>
+            <strong style="color:var(--text-primary);" id="postureSourceText">${postureState.sourceLabel}</strong>
+            <div id="postureAiStatus" style="margin-top:2px;">${postureState.aiStatus}</div>
+          </div>
+          <button class="btn-chip" id="btnResetPosePts">↺ 重置点位</button>
+        </div>
+      </div>
+
+      <!-- 右侧：实时体态综合评分、量化诊断与四维系统化矫正处方 -->
+      <div id="postureReportPanel"></div>
+    </div>
+
+    <!-- 本地复测对比历史 -->
+    <div class="panel" style="margin-top:18px;" id="postureHistoryPanel"></div>
+  `;
+
+  // 初始化默认示范画布（首次打开或切场景时渲染）
+  const canvas = $('#postureCanvas');
+  const demoPts = renderDemoPostureCanvas(canvas, scene.id);
+  postureState.aspect = canvas.width / canvas.height;
+  if (!postureState.initialized) {
+    postureState.points = demoPts;
+    postureState.initialized = true;
+  } else {
+    postureState.points = demoPts;
+  }
+
+  redrawPostureOverlay();
+  renderPostureReport();
+  renderPostureHistory();
+  bindPostureEvents();
+}
+
+function redrawPostureOverlay() {
+  const svg = $('#postureOverlaySvg');
+  const canvas = $('#postureCanvas');
+  if (!svg || !canvas) return;
+
+  const scene = POSTURE_SCENES[postureState.sceneId] || POSTURE_SCENES.side;
+  const pts = postureState.points;
+  const w = 1000;
+  const h = Math.round(1000 / (postureState.aspect || 0.75));
+  svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+
+  const px = (key) => (pts[key]?.x ?? 0.5) * w;
+  const py = (key) => (pts[key]?.y ?? 0.5) * h;
+
+  let refLines = '';
+  if (scene.id === 'side' && pts.ankle) {
+    // 理想人体铅垂基准线（过外踝垂直向上）
+    const ax = px('ankle');
+    refLines += `<line x1="${ax}" y1="${h * 0.05}" x2="${ax}" y2="${h * 0.96}" stroke="#14D8C4" stroke-width="2.5" stroke-dasharray="10 8" opacity="0.72"/>`;
+    refLines += `<text x="${ax + 10}" y="${h * 0.08}" fill="#14D8C4" font-size="22" font-weight="800">理想铅垂线</text>`;
+  } else if (scene.id === 'front' && pts.shL && pts.shR && pts.hipL && pts.hipR) {
+    const midX = (px('hipL') + px('hipR')) / 2;
+    refLines += `<line x1="${midX}" y1="${h * 0.05}" x2="${midX}" y2="${h * 0.96}" stroke="#14D8C4" stroke-width="2" stroke-dasharray="10 8" opacity="0.55"/>`;
+    refLines += `<line x1="${w * 0.12}" y1="${py('shL')}" x2="${w * 0.88}" y2="${py('shL')}" stroke="#14D8C4" stroke-width="1.8" stroke-dasharray="6 6" opacity="0.5"/>`;
+    refLines += `<line x1="${w * 0.12}" y1="${py('hipL')}" x2="${w * 0.88}" y2="${py('hipL')}" stroke="#14D8C4" stroke-width="1.8" stroke-dasharray="6 6" opacity="0.5"/>`;
+  } else if (scene.id === 'squat_side' && pts.knee && pts.ankle) {
+    // 平行深蹲水平参考线 + 足中重心垂线
+    refLines += `<line x1="${w * 0.1}" y1="${py('knee')}" x2="${w * 0.9}" y2="${py('knee')}" stroke="#14D8C4" stroke-width="2.2" stroke-dasharray="8 6" opacity="0.7"/>`;
+    refLines += `<text x="${w * 0.12}" y="${py('knee') - 10}" fill="#14D8C4" font-size="21" font-weight="800">膝平行基准线</text>`;
+    refLines += `<line x1="${px('ankle')}" y1="${h * 0.1}" x2="${px('ankle')}" y2="${h * 0.95}" stroke="#F5B041" stroke-width="2" stroke-dasharray="8 8" opacity="0.65"/>`;
+  } else if (scene.id === 'squat_front' && pts.ankleL && pts.ankleR) {
+    refLines += `<line x1="${px('ankleL')}" y1="${h * 0.25}" x2="${px('ankleL')}" y2="${h * 0.94}" stroke="#14D8C4" stroke-width="2" stroke-dasharray="8 6" opacity="0.65"/>`;
+    refLines += `<line x1="${px('ankleR')}" y1="${h * 0.25}" x2="${px('ankleR')}" y2="${h * 0.94}" stroke="#14D8C4" stroke-width="2" stroke-dasharray="8 6" opacity="0.65"/>`;
+  }
+
+  const boneLines = scene.bones
+    .map(
+      ([a, b]) =>
+        `<line x1="${px(a).toFixed(1)}" y1="${py(a).toFixed(1)}" x2="${px(b).toFixed(1)}" y2="${py(b).toFixed(1)}" stroke="#FF6B2C" stroke-width="5.5" stroke-linecap="round" opacity="0.92"/>`
+    )
+    .join('');
+
+  const handles = scene.points
+    .map((meta) => {
+      const cx = px(meta.key);
+      const cy = py(meta.key);
+      const labelOffsetX = cx > w * 0.72 ? -86 : 22;
+      return `
+        <g data-drag-key="${meta.key}">
+          <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="34" fill="transparent" class="posture-handle"/>
+          <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="15" fill="rgba(255,107,44,0.28)" stroke="#FFFFFF" stroke-width="3" class="posture-handle"/>
+          <circle cx="${cx.toFixed(1)}" cy="${cy.toFixed(1)}" r="6" fill="#FF6B2C" pointer-events="none"/>
+          <rect x="${(cx + labelOffsetX - 6).toFixed(1)}" y="${(cy - 16).toFixed(1)}" width="74" height="28" rx="8" fill="rgba(11,14,20,0.82)" stroke="rgba(255,255,255,0.2)" stroke-width="1.2" pointer-events="none"/>
+          <text x="${(cx + labelOffsetX + 31).toFixed(1)}" y="${(cy + 4).toFixed(1)}" text-anchor="middle" fill="#FFFFFF" font-size="18" font-weight="700" pointer-events="none">${meta.label}</text>
+        </g>
+      `;
+    })
+    .join('');
+
+  svg.innerHTML = `${refLines}${boneLines}${handles}`;
+}
+
+function renderPostureReport() {
+  const panel = $('#postureReportPanel');
+  if (!panel) return;
+  const res = evaluatePosture(postureState.sceneId, postureState.points, postureState.aspect);
+
+  const ringClass = res.score >= 85 ? '' : res.score >= 68 ? 'mild' : 'warn';
+  const badgeClass = res.score >= 85 ? 'tag-green' : res.score >= 68 ? 'tag-orange' : 'tag-red';
+
+  // 查找同场景上次评估用于进步对比
+  const prevSame = (state.postureLogs || []).find((l) => l.sceneId === res.sceneId);
+  let deltaHtml = '';
+  if (prevSame) {
+    const diff = res.score - prevSame.score;
+    const sign = diff > 0 ? `+${diff}` : `${diff}`;
+    const clr = diff >= 0 ? 'var(--accent-cyan)' : 'var(--accent-red)';
+    deltaHtml = `<span style="font-size:12px;color:${clr};font-weight:700;">较上次(${prevSame.date})：${sign} 分</span>`;
+  }
+
+  panel.innerHTML = `
+    <div class="score-hero-card">
+      <div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+          <span class="${badgeClass}">${res.plan.summaryBadge}</span>
+          ${deltaHtml}
+        </div>
+        <h2 style="font-size:18px;margin-bottom:6px;">${res.plan.summaryTitle}</h2>
+        <div style="display:flex;gap:6px;flex-wrap:wrap;">
+          ${res.plan.tags.map((t) => `<span class="tag-muted">${t}</span>`).join('')}
+        </div>
+      </div>
+      <div class="score-ring-badge ${ringClass}">
+        <strong>${res.score}</strong>
+        <span>体态评分</span>
+      </div>
+    </div>
+
+    <div class="metric-list">
+      ${res.metrics
+        .map((m) => {
+          const tCls = m.level === 'good' ? 'tag-green' : m.level === 'mild' ? 'tag-orange' : 'tag-red';
+          const tLabel = m.level === 'good' ? '正常' : m.level === 'mild' ? '轻度偏移' : '重点干预';
+          return `
+            <div class="metric-card ${m.level}">
+              <div class="metric-head">
+                <strong>${m.name}</strong>
+                <div style="display:flex;align-items:center;gap:8px;">
+                  <span class="mono" style="font-weight:800;font-size:15px;">${m.valueText}</span>
+                  <span class="${tCls}">${tLabel}</span>
+                </div>
+              </div>
+              <div style="font-size:11.5px;color:var(--text-muted);margin-bottom:4px;">理想参考：${m.normalRange}</div>
+              <div style="font-size:12.5px;color:var(--text-secondary);">${m.desc}</div>
+            </div>
+          `;
+        })
+        .join('')}
+    </div>
+
+    <div class="info-box" style="margin-bottom:14px;">
+      <div class="info-box-title">🧭 谭指 T1 上游归因：肌肉失衡解剖图谱</div>
+      <div class="imbalance-grid">
+        <div class="imbalance-col">
+          <strong style="color:var(--accent-red);">🔴 偏紧短缩（需先松解拉伸）</strong>
+          <div style="color:var(--text-secondary);">${res.plan.tightMuscles.join(' · ')}</div>
+        </div>
+        <div class="imbalance-col">
+          <strong style="color:var(--accent-cyan);">🔵 薄弱失活（需重点激活强化）</strong>
+          <div style="color:var(--text-secondary);">${res.plan.weakMuscles.join(' · ')}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="info-box" style="margin-bottom:14px;">
+      <div class="info-box-title">📋 系统化建议①：每日 10 分钟矫正微流程</div>
+      <ul class="bullet-list">
+        ${res.plan.dailyRoutine.map((r, i) => `<li><strong>步骤 ${i + 1}：</strong>${r}</li>`).join('')}
+      </ul>
+      <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-sm btn-cyan" id="btnPostureGoBreath">🫧 去练对应呼吸/腹压节拍</button>
+        <button class="btn btn-sm btn-ghost" id="btnPostureGoUpstream">🩺 查看对应上游疼痛排查</button>
+      </div>
+    </div>
+
+    <div class="info-box" style="margin-bottom:14px;">
+      <div class="info-box-title">🎯 系统化建议②：健身房针对性强化器械（直达 60fps 动画）</div>
+      <div class="link-row" style="margin-bottom:12px;">
+        ${res.plan.recommendedExercises
+          .map((id) => EXERCISE_MAP[id])
+          .filter(Boolean)
+          .map((ex) => `<button class="btn btn-sm btn-cyan" data-posture-ex="${ex.id}">🎬 ${ex.name}</button>`)
+          .join('')}
+      </div>
+      <div class="tan-callout"><strong>三分化避坑与 T7 退阶处方：</strong>${res.plan.splitAdvice}</div>
+    </div>
+
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button class="btn btn-primary" id="btnSavePostureLog">💾 保存本次评估到复测档案</button>
+      <button class="btn btn-ghost" id="btnCopyPostureReport">📋 复制文字版报告</button>
+    </div>
+  `;
+
+  $$('[data-posture-ex]', panel).forEach((b) => {
+    b.addEventListener('click', () => openExerciseModal(b.dataset.postureEx));
+  });
+
+  $('#btnPostureGoBreath').addEventListener('click', () => {
+    ui.mindsetSub = 'breathing';
+    ui.breathModeId = res.plan.breathLink || 'ratio_2_4';
+    switchTab('mindset');
+  });
+
+  $('#btnPostureGoUpstream').addEventListener('click', () => {
+    ui.mindsetSub = 'upstream';
+    ui.selectedIssueId = res.plan.upstreamLink || 'shoulder_pain';
+    switchTab('mindset');
+  });
+
+  $('#btnSavePostureLog').addEventListener('click', () => {
+    if (!state.postureLogs) state.postureLogs = [];
+    state.postureLogs.unshift({
+      id: `pos_${Date.now()}`,
+      date: new Date().toISOString().slice(0, 10),
+      time: new Date().toTimeString().slice(0, 5),
+      sceneId: res.sceneId,
+      sceneName: res.sceneName,
+      score: res.score,
+      tags: res.plan.tags,
+      metrics: res.metrics.map((m) => ({ name: m.name, valueText: m.valueText, level: m.level }))
+    });
+    state.postureLogs = state.postureLogs.slice(0, 30);
+    persist();
+    renderPostureReport();
+    renderPostureHistory();
+    toast('💾 已保存体态评估数据至本地复测档案（未存储原图，保护隐私）！');
+  });
+
+  $('#btnCopyPostureReport').addEventListener('click', async () => {
+    const txt = formatPostureReportText(res);
+    try {
+      await navigator.clipboard.writeText(txt);
+      toast('📋 完整体态评估报告已复制到剪贴板！');
+    } catch {
+      toast('复制失败，请手动选中复制。', 'warn');
+    }
+  });
+}
+
+function renderPostureHistory() {
+  const el = $('#postureHistoryPanel');
+  if (!el) return;
+  const logs = state.postureLogs || [];
+  el.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+      <div>
+        <h3>📊 历史体态复测对比档案（仅存本地结构化数据）</h3>
+        <div style="font-size:12px;color:var(--text-muted);">建议每坚持矫正 2~4 周复拍一次，直观见证头前引、圆肩、高低肩或深蹲深度的改善</div>
+      </div>
+      ${logs.length ? `<button class="btn btn-sm btn-ghost" id="btnClearPostureLogs">清空复测记录</button>` : ''}
+    </div>
+    ${
+      logs.length === 0
+        ? `<p style="margin:0;font-size:13px;color:var(--text-secondary);">暂无复测档案。拖动左侧关键点对齐你的照片/视频帧后，点击「保存本次评估到复测档案」即可建立追踪基准。</p>`
+        : `<div style="display:flex;flex-direction:column;gap:8px;">
+            ${logs
+              .slice(0, 8)
+              .map(
+                (l) => `
+                <div class="plan-ex-row">
+                  <div>
+                    <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                      <strong>${l.sceneName}</strong>
+                      <span class="tag-muted mono">${l.date} ${l.time || ''}</span>
+                      <span class="${l.score >= 85 ? 'tag-green' : l.score >= 68 ? 'tag-orange' : 'tag-red'} mono">${l.score} 分</span>
+                    </div>
+                    <div style="font-size:12px;color:var(--text-secondary);margin-top:4px;">
+                      ${l.metrics.map((m) => `${m.name}: ${m.valueText}`).join(' ｜ ')}
+                    </div>
+                  </div>
+                </div>`
+              )
+              .join('')}
+          </div>`
+    }
+  `;
+  const clearBtn = $('#btnClearPostureLogs');
+  if (clearBtn) {
+    clearBtn.addEventListener('click', () => {
+      if (!confirm('确定清空全部历史体态复测记录吗？')) return;
+      state.postureLogs = [];
+      persist();
+      renderPostureReport();
+      renderPostureHistory();
+    });
+  }
+}
+
+async function runPostureAiOnCurrentCanvas() {
+  const canvas = $('#postureCanvas');
+  const statusEl = $('#postureAiStatus');
+  if (!canvas) return;
+  if (statusEl) statusEl.textContent = '🤖 正在端侧加载并识别人体骨骼关键点（照片不离开本机）...';
+  const res = await detectPoseOnCanvas(canvas, postureState.sceneId);
+  if (res.ok && res.points) {
+    postureState.points = res.points;
+    postureState.aiStatus = '✓ 端侧 AI 已自动标出关节关键点！如有偏差可直接手指/鼠标拖动圆点微调。';
+    if (statusEl) statusEl.textContent = postureState.aiStatus;
+    redrawPostureOverlay();
+    renderPostureReport();
+    toast('🤖 端侧 AI 骨骼识别完成！可拖动任意圆点做毫米级微调。');
+  } else {
+    postureState.aiStatus =
+      res.reason === 'no_person_found'
+        ? '未检测到清晰全身轮廓，请直接拖动彩色圆点对齐关节（5 秒即可精准评估）。'
+        : '当前离线或模型加载超时，已启用纯本地「手动标点精准模式」，请拖动圆点对齐关节。';
+    if (statusEl) statusEl.textContent = postureState.aiStatus;
+    toast('已切换手动标点微调模式，直接拖动圆点对齐即可精准计算！', 'warn');
+  }
+}
+
+function drawImageToPostureCanvas(imgSource, srcWidth, srcHeight, label) {
+  const canvas = $('#postureCanvas');
+  if (!canvas) return;
+  const maxW = 900;
+  const scale = Math.min(1, maxW / Math.max(1, srcWidth));
+  canvas.width = Math.max(240, Math.round(srcWidth * scale));
+  canvas.height = Math.max(240, Math.round(srcHeight * scale));
+  const ctx = canvas.getContext('2d');
+  ctx.drawImage(imgSource, 0, 0, canvas.width, canvas.height);
+  postureState.aspect = canvas.width / canvas.height;
+  postureState.sourceLabel = label;
+  const srcEl = $('#postureSourceText');
+  if (srcEl) srcEl.textContent = label;
+  redrawPostureOverlay();
+  renderPostureReport();
+}
+
+function bindPostureEvents() {
+  // 场景切换（正面/侧面/侧面深蹲视频/正面深蹲视频）
+  $$('[data-posture-scene]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      stopPostureCamera();
+      postureState.sceneId = btn.dataset.postureScene;
+      postureState.sourceLabel = `内置示范模型（${POSTURE_SCENES[postureState.sceneId].shortName}）`;
+      postureState.videoMode = false;
+      renderPostureView();
+    });
+  });
+
+  // 1. SVG 指针 60fps 实时拖拽标点（兼容鼠标 + 手机触屏）
+  const svg = $('#postureOverlaySvg');
+  let draggingKey = null;
+
+  const updateDragPos = (evt) => {
+    if (!draggingKey || !svg) return;
+    const rect = svg.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const nx = Math.max(0.02, Math.min(0.98, (evt.clientX - rect.left) / rect.width));
+    const ny = Math.max(0.02, Math.min(0.98, (evt.clientY - rect.top) / rect.height));
+    postureState.points[draggingKey] = { x: nx, y: ny };
+    redrawPostureOverlay();
+    renderPostureReport();
+  };
+
+  svg.addEventListener('pointerdown', (e) => {
+    const group = e.target.closest('[data-drag-key]');
+    if (!group) return;
+    draggingKey = group.dataset.dragKey;
+    svg.setPointerCapture?.(e.pointerId);
+    e.preventDefault();
+    updateDragPos(e);
+  });
+
+  svg.addEventListener('pointermove', (e) => {
+    if (!draggingKey) return;
+    e.preventDefault();
+    updateDragPos(e);
+  });
+
+  const endDrag = () => {
+    draggingKey = null;
+  };
+  svg.addEventListener('pointerup', endDrag);
+  svg.addEventListener('pointercancel', endDrag);
+
+  // 2. 上传 / 手机系统相机拍照片
+  $('#posturePhotoInput').addEventListener('change', (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    stopPostureCamera();
+    $('#postureLiveVideo').classList.add('hidden');
+    $('#postureCanvas').classList.remove('hidden');
+    $('#postureOverlaySvg').classList.remove('hidden');
+    $('#videoScrubberBar').classList.add('hidden');
+
+    const img = new Image();
+    const url = URL.createObjectURL(file);
+    img.onload = () => {
+      drawImageToPostureCanvas(img, img.naturalWidth, img.naturalHeight, `已载入照片：${file.name}（本地端侧处理）`);
+      URL.revokeObjectURL(url);
+      runPostureAiOnCurrentCanvas();
+    };
+    img.src = url;
+  });
+
+  // 3. 上传 / 录制深蹲视频并进入关键帧抽取模式
+  const videoEl = $('#postureLiveVideo');
+  const videoSlider = $('#postureVideoSlider');
+  const videoTimeLabel = $('#videoTimeLabel');
+
+  const loadVideoBlobUrl = (url, label) => {
+    stopPostureCamera();
+    if (postureState.videoUrl) URL.revokeObjectURL(postureState.videoUrl);
+    postureState.videoUrl = url;
+    postureState.videoMode = true;
+
+    videoEl.srcObject = null;
+    videoEl.src = url;
+    videoEl.muted = true;
+    videoEl.controls = false;
+    videoEl.classList.remove('hidden');
+    $('#postureCanvas').classList.add('hidden');
+    $('#postureOverlaySvg').classList.add('hidden');
+    $('#cameraLiveBar').classList.add('hidden');
+    $('#videoScrubberBar').classList.remove('hidden');
+    $('#postureSourceText').textContent = label;
+
+    videoEl.onloadedmetadata = () => {
+      const dur = videoEl.duration || 1;
+      videoTimeLabel.textContent = `00:00.0 / ${formatClock(dur)}.${Math.floor((dur % 1) * 10)}`;
+      videoEl.currentTime = Math.min(dur * 0.45, Math.max(0.1, dur / 2));
+      toast('🎬 视频已载入！拖动进度条至下蹲最低点点击「定格当前帧」，或直接点「AI 自动捕获最低蹲点」。');
+    };
+    videoEl.ontimeupdate = () => {
+      const dur = videoEl.duration || 1;
+      videoSlider.value = Math.round((videoEl.currentTime / dur) * 1000);
+      videoTimeLabel.textContent = `${formatClock(videoEl.currentTime)}.${Math.floor((videoEl.currentTime % 1) * 10)} / ${formatClock(dur)}.${Math.floor((dur % 1) * 10)}`;
+    };
+  };
+
+  $('#postureVideoInput').addEventListener('change', (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (!postureState.sceneId.startsWith('squat')) {
+      postureState.sceneId = 'squat_side';
+      $$('[data-posture-scene]').forEach((b) => b.classList.toggle('active', b.dataset.postureScene === 'squat_side'));
+      postureState.points = getDefaultScenePoints('squat_side');
+    }
+    loadVideoBlobUrl(URL.createObjectURL(file), `已载入视频：${file.name}（拖动时间轴选最低点）`);
+  });
+
+  videoSlider.addEventListener('input', () => {
+    if (!videoEl.duration) return;
+    videoEl.pause();
+    videoEl.currentTime = (Number(videoSlider.value) / 1000) * videoEl.duration;
+  });
+
+  $('#btnVideoPlayToggle').addEventListener('click', () => {
+    if (!videoEl.src) return;
+    videoEl.classList.remove('hidden');
+    $('#postureCanvas').classList.add('hidden');
+    $('#postureOverlaySvg').classList.add('hidden');
+    if (videoEl.paused) videoEl.play().catch(() => {});
+    else videoEl.pause();
+  });
+
+  const freezeCurrentVideoFrame = async () => {
+    if (!videoEl.videoWidth) {
+      toast('请先载入视频文件。', 'warn');
+      return;
+    }
+    videoEl.pause();
+    videoEl.classList.add('hidden');
+    $('#postureCanvas').classList.remove('hidden');
+    $('#postureOverlaySvg').classList.remove('hidden');
+    const sec = videoEl.currentTime.toFixed(1);
+    drawImageToPostureCanvas(videoEl, videoEl.videoWidth, videoEl.videoHeight, `已定格视频关键帧（第 ${sec} 秒）`);
+    await runPostureAiOnCurrentCanvas();
+  };
+
+  $('#btnFreezeFrame').addEventListener('click', freezeCurrentVideoFrame);
+
+  // 自动均匀抽 7 帧查找深蹲最低点（髋部 Y 最大帧）
+  $('#btnAutoBottomSquat').addEventListener('click', async () => {
+    if (!videoEl.duration || !videoEl.videoWidth) {
+      toast('请先上传或录制深蹲视频。', 'warn');
+      return;
+    }
+    videoEl.pause();
+    const statusEl = $('#postureAiStatus');
+    if (statusEl) statusEl.textContent = '🔍 正在逐帧扫描视频寻找深蹲最低点...';
+
+    const dur = videoEl.duration;
+    const tempCanvas = document.createElement('canvas');
+    tempCanvas.width = Math.min(640, videoEl.videoWidth);
+    tempCanvas.height = Math.round((videoEl.videoHeight / videoEl.videoWidth) * tempCanvas.width);
+    const tctx = tempCanvas.getContext('2d');
+
+    let bestTime = dur * 0.5;
+    let maxHipY = -1;
+    let bestPoints = null;
+
+    for (let i = 1; i <= 7; i++) {
+      const targetT = (dur * i) / 8;
+      await new Promise((resolve) => {
+        const onSeeked = () => {
+          videoEl.removeEventListener('seeked', onSeeked);
+          resolve();
+        };
+        videoEl.addEventListener('seeked', onSeeked);
+        videoEl.currentTime = targetT;
+      });
+      tctx.drawImage(videoEl, 0, 0, tempCanvas.width, tempCanvas.height);
+      const det = await detectPoseOnCanvas(tempCanvas, postureState.sceneId);
+      if (det.ok && det.points) {
+        const hipY = det.points.hip ? det.points.hip.y : ((det.points.hipL?.y || 0) + (det.points.hipR?.y || 0)) / 2;
+        if (hipY > maxHipY) {
+          maxHipY = hipY;
+          bestTime = targetT;
+          bestPoints = det.points;
+        }
+      } else if (det.reason === 'offline_or_unavailable') {
+        break;
+      }
+    }
+
+    await new Promise((resolve) => {
+      const onSeeked = () => {
+        videoEl.removeEventListener('seeked', onSeeked);
+        resolve();
+      };
+      videoEl.addEventListener('seeked', onSeeked);
+      videoEl.currentTime = bestTime;
+    });
+
+    videoEl.classList.add('hidden');
+    $('#postureCanvas').classList.remove('hidden');
+    $('#postureOverlaySvg').classList.remove('hidden');
+    drawImageToPostureCanvas(videoEl, videoEl.videoWidth, videoEl.videoHeight, `已捕获深蹲最低点关键帧（第 ${bestTime.toFixed(1)} 秒）`);
+    if (bestPoints) {
+      postureState.points = bestPoints;
+      postureState.aiStatus = `✓ 已自动定位第 ${bestTime.toFixed(1)} 秒最低蹲点并标出关键点！可拖动圆点微调。`;
+      if (statusEl) statusEl.textContent = postureState.aiStatus;
+      redrawPostureOverlay();
+      renderPostureReport();
+      toast(`🎯 已自动抓取第 ${bestTime.toFixed(1)} 秒深蹲最低点并生成系统化建议！`);
+    } else {
+      postureState.aiStatus = '当前处于离线模式，已定格视频中段帧；你也可以点击「播放/暂停」手动拖到最低蹲点后拖动圆点标定。';
+      if (statusEl) statusEl.textContent = postureState.aiStatus;
+      toast('离线模式下请手动拖时间轴至最低点并拖动圆点对齐。', 'warn');
+    }
+  });
+
+  // 4. 实时摄像头自拍 & 3 秒定时全身拍 & 6 秒深蹲录像
+  const openCamera = async () => {
+    if (!navigator.mediaDevices?.getUserMedia) {
+      toast('当前浏览器不支持网页直连摄像头，请点击「📷 拍照 / 选照片」直接调用手机系统相机！', 'warn');
+      return;
+    }
+    stopPostureCamera();
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: postureState.facingMode, width: { ideal: 1080 }, height: { ideal: 1440 } },
+        audio: false
+      });
+      postureState.cameraStream = stream;
+      videoEl.src = '';
+      videoEl.srcObject = stream;
+      await videoEl.play();
+      videoEl.classList.remove('hidden');
+      $('#postureCanvas').classList.add('hidden');
+      $('#postureOverlaySvg').classList.add('hidden');
+      $('#videoScrubberBar').classList.add('hidden');
+      $('#cameraLiveBar').classList.remove('hidden');
+      $('#cameraHintText').textContent = '📹 实时取景中：请确保全身入镜';
+    } catch {
+      toast('未获取到摄像头权限，可直接点击「📷 拍照 / 选照片」调用系统相机或相册！', 'warn');
+    }
+  };
+
+  $('#btnOpenLiveCam').addEventListener('click', openCamera);
+
+  $('#btnFlipCam').addEventListener('click', () => {
+    postureState.facingMode = postureState.facingMode === 'environment' ? 'user' : 'environment';
+    openCamera();
+  });
+
+  const snapLiveFrame = () => {
+    if (!postureState.cameraStream || !videoEl.videoWidth) return;
+    drawImageToPostureCanvas(videoEl, videoEl.videoWidth, videoEl.videoHeight, '实时拍摄全身照（端侧本地）');
+    stopPostureCamera();
+    videoEl.classList.add('hidden');
+    $('#cameraLiveBar').classList.add('hidden');
+    $('#postureCanvas').classList.remove('hidden');
+    $('#postureOverlaySvg').classList.remove('hidden');
+    playBeep(880, 0.12);
+    runPostureAiOnCurrentCanvas();
+  };
+
+  $('#btnSnapNow').addEventListener('click', snapLiveFrame);
+
+  $('#btnTimerSnap').addEventListener('click', () => {
+    if (!postureState.cameraStream) return;
+    let count = 3;
+    $('#cameraHintText').textContent = `⏱ 倒计时 ${count} 秒，请退后站稳全身入镜...`;
+    playBeep(520, 0.08);
+    const iv = setInterval(() => {
+      count -= 1;
+      if (count <= 0) {
+        clearInterval(iv);
+        snapLiveFrame();
+      } else {
+        $('#cameraHintText').textContent = `⏱ 倒计时 ${count} 秒...`;
+        playBeep(620, 0.08);
+      }
+    }, 1000);
+  });
+
+  $('#btnRecSquat').addEventListener('click', () => {
+    if (!postureState.cameraStream || typeof MediaRecorder === 'undefined') {
+      toast('当前环境不支持网页录像，请点「🎬 录视频 / 选视频」调用系统原生录像！', 'warn');
+      return;
+    }
+    if (postureState.recording) return;
+    const chunks = [];
+    const mr = new MediaRecorder(postureState.cameraStream);
+    postureState.mediaRecorder = mr;
+    postureState.recording = true;
+    mr.ondataavailable = (ev) => {
+      if (ev.data.size > 0) chunks.push(ev.data);
+    };
+    mr.onstop = () => {
+      postureState.recording = false;
+      const blob = new Blob(chunks, { type: mr.mimeType || 'video/webm' });
+      if (!postureState.sceneId.startsWith('squat')) {
+        postureState.sceneId = 'squat_side';
+        $$('[data-posture-scene]').forEach((b) => b.classList.toggle('active', b.dataset.postureScene === 'squat_side'));
+        postureState.points = getDefaultScenePoints('squat_side');
+      }
+      loadVideoBlobUrl(URL.createObjectURL(blob), '已录制 6 秒深蹲视频（本地端侧）');
+    };
+    mr.start();
+    let rem = 6;
+    $('#cameraHintText').textContent = `⏺ 正在录制深蹲视频（剩余 ${rem}s）...`;
+    const iv = setInterval(() => {
+      rem -= 1;
+      if (rem <= 0 || !postureState.recording) {
+        clearInterval(iv);
+        if (mr.state === 'recording') mr.stop();
+      } else {
+        $('#cameraHintText').textContent = `⏺ 正在录制深蹲视频（剩余 ${rem}s）...`;
+      }
+    }, 1000);
+  });
+
+  $('#btnCloseCam').addEventListener('click', () => {
+    stopPostureCamera();
+    videoEl.classList.add('hidden');
+    $('#cameraLiveBar').classList.add('hidden');
+    $('#postureCanvas').classList.remove('hidden');
+    $('#postureOverlaySvg').classList.remove('hidden');
+  });
+
+  $('#btnRunAiPose').addEventListener('click', runPostureAiOnCurrentCanvas);
+
+  $('#btnLoadDemoPose').addEventListener('click', () => {
+    stopPostureCamera();
+    videoEl.classList.add('hidden');
+    $('#cameraLiveBar').classList.add('hidden');
+    $('#videoScrubberBar').classList.add('hidden');
+    $('#postureCanvas').classList.remove('hidden');
+    $('#postureOverlaySvg').classList.remove('hidden');
+    const canvas = $('#postureCanvas');
+    postureState.points = renderDemoPostureCanvas(canvas, postureState.sceneId);
+    postureState.aspect = canvas.width / canvas.height;
+    postureState.sourceLabel = `内置示范模型（${POSTURE_SCENES[postureState.sceneId].shortName}）`;
+    $('#postureSourceText').textContent = postureState.sourceLabel;
+    redrawPostureOverlay();
+    renderPostureReport();
+    toast('已载入内置示范模型，拖动任意橙色圆点即可看到实时角度与建议变化！');
+  });
+
+  $('#btnResetPosePts').addEventListener('click', () => {
+    postureState.points = getDefaultScenePoints(postureState.sceneId);
+    redrawPostureOverlay();
+    renderPostureReport();
+  });
+}
+
+// ==================== 视图 6：谭指思想、上游归因、呼吸与恢复 ====================
 function stopBreathing() {
   ui.breathRunning = false;
   if (breathRafId) {
