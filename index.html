@@ -2103,12 +2103,248 @@ h3 {
   margin-bottom: 4px;
 }
 
+/* 一站式全身三面扫描控制台、槽位条与引导 HUD */
+.guided-hero-bar {
+  background: linear-gradient(135deg, rgba(255, 107, 44, 0.13), rgba(20, 216, 196, 0.08));
+  border: 1px solid rgba(255, 107, 44, 0.3);
+  border-radius: var(--radius-lg);
+  padding: 16px 18px;
+  margin-bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.guided-hero-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.guided-config-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  align-items: center;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+
+.guided-select {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+  border-radius: 8px;
+  padding: 4px 8px;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.slot-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.slot-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  transition: all 0.16s ease;
+  text-align: left;
+}
+
+.slot-card:hover {
+  border-color: var(--border-strong);
+}
+
+.slot-card.active {
+  border-color: var(--accent-orange);
+  background: rgba(255, 107, 44, 0.1);
+}
+
+.slot-card.captured {
+  border-color: rgba(20, 216, 196, 0.45);
+}
+
+.slot-thumb {
+  width: 42px;
+  height: 54px;
+  border-radius: 8px;
+  background: #0D131F;
+  border: 1px solid var(--border-subtle);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+.slot-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.slot-info strong {
+  display: block;
+  font-size: 13px;
+}
+
+.slot-info small {
+  display: block;
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* 实时一站式引导取景 HUD 覆盖层（2.5 米外清晰可读） */
+.guided-hud-overlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 14px;
+  background: linear-gradient(180deg, rgba(8, 12, 20, 0.68) 0%, rgba(8, 12, 20, 0.08) 32%, rgba(8, 12, 20, 0.12) 66%, rgba(8, 12, 20, 0.84) 100%);
+  z-index: 6;
+}
+
+.guided-steps-pills {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.g-step-pill {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  background: rgba(15, 22, 34, 0.78);
+  color: rgba(255, 255, 255, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.g-step-pill.active {
+  background: #FF6B2C;
+  color: #fff;
+  border-color: #FF8E5C;
+}
+
+.g-step-pill.done {
+  background: rgba(20, 216, 196, 0.28);
+  color: #5CFCEB;
+  border-color: #14D8C4;
+}
+
+.guided-center-countdown {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  text-align: center;
+}
+
+.guided-big-num {
+  font-size: 74px;
+  font-weight: 900;
+  line-height: 1;
+  color: #FFFFFF;
+  font-family: var(--font-mono);
+  text-shadow: 0 4px 28px rgba(0, 0, 0, 0.85), 0 0 22px rgba(20, 216, 196, 0.65);
+}
+
+.guided-big-num.hold {
+  color: #FFB074;
+  text-shadow: 0 4px 28px rgba(0, 0, 0, 0.85), 0 0 24px rgba(255, 107, 44, 0.8);
+}
+
+.guided-pose-badge {
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: rgba(11, 14, 20, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 800;
+}
+
+.guided-bottom-progress {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.guided-instruction-line {
+  text-align: center;
+  font-size: 15px;
+  font-weight: 800;
+  color: #FFFFFF;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+}
+
+.guided-progress-track {
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  overflow: hidden;
+}
+
+.guided-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #14D8C4, #FF6B2C);
+  border-radius: 999px;
+  transition: width 0.08s linear;
+}
+
+.shutter-flash {
+  position: absolute;
+  inset: 0;
+  background: #FFFFFF;
+  opacity: 0;
+  pointer-events: none;
+  z-index: 10;
+  transition: opacity 0.24s ease-out;
+}
+
+.shutter-flash.active {
+  opacity: 0.85;
+  transition: none;
+}
+
+.camera-perm-help {
+  margin-top: 10px;
+  padding: 13px 15px;
+  border-radius: var(--radius-md);
+  background: rgba(255, 71, 87, 0.1);
+  border: 1px solid rgba(255, 71, 87, 0.35);
+  font-size: 12.5px;
+  color: var(--text-primary);
+}
+
 @media (max-width: 980px) {
   .posture-layout {
     grid-template-columns: 1fr;
   }
   .imbalance-grid {
     grid-template-columns: 1fr;
+  }
+  .slot-strip {
+    grid-template-columns: repeat(2, 1fr);
   }
 }
 
@@ -5285,6 +5521,34 @@ const POSTURE_SCENES = {
       ['kneeR', 'ankleR']
     ]
   },
+  back: {
+    id: 'back',
+    name: '背面 / 反面静态站姿（照片）',
+    shortName: '背面(反面)',
+    mediaType: 'image',
+    guide: '自然放松背对镜头站立，双臂自然垂于体侧，拍摄头至脚跟完整背面。重点查：高低肩、肩胛骨对称/翼状肩胛、脊柱中线偏移与骨盆/跟腱力线。',
+    points: [
+      { key: 'shL',    label: '左肩',   x: 0.37, y: 0.24 },
+      { key: 'shR',    label: '右肩',   x: 0.63, y: 0.24 },
+      { key: 'scapL',  label: '左肩胛', x: 0.43, y: 0.34 },
+      { key: 'scapR',  label: '右肩胛', x: 0.57, y: 0.34 },
+      { key: 'hipL',   label: '左骨盆', x: 0.43, y: 0.51 },
+      { key: 'hipR',   label: '右骨盆', x: 0.57, y: 0.51 },
+      { key: 'ankleL', label: '左跟腱', x: 0.44, y: 0.90 },
+      { key: 'ankleR', label: '右跟腱', x: 0.56, y: 0.90 }
+    ],
+    bones: [
+      ['shL', 'shR'],
+      ['shL', 'scapL'],
+      ['shR', 'scapR'],
+      ['scapL', 'scapR'],
+      ['scapL', 'hipL'],
+      ['scapR', 'hipR'],
+      ['hipL', 'hipR'],
+      ['hipL', 'ankleL'],
+      ['hipR', 'ankleR']
+    ]
+  },
   squat_side: {
     id: 'squat_side',
     name: '侧面深蹲动态评估（视频）',
@@ -5523,6 +5787,82 @@ function evaluatePosture(sceneId, pts, aspect = 0.75) {
     }
     const labelSign = ratioDiff < -4 ? '内扣(X)' : ratioDiff > 4 ? '外展(O)' : '顺直';
     metrics.push(makeMetric('leg_align', '下肢正面力线（膝）', `${labelSign} ${Math.abs(ratioDiff).toFixed(1)}%`, ratioDiff, legLevel, '偏差 ≤ 7%', legDesc, 'knee_valgus'));
+  }
+
+  if (sceneId === 'back') {
+    // 1. 背面双肩水平对称（高低肩复核）
+    const shTilt = angleFromHorizontal(P.shL, P.shR);
+    const shHigh = P.shL.y < P.shR.y ? '左肩偏高' : '右肩偏高';
+    let shLevel = 'good';
+    let shDesc = '背面双肩上缘水平对称，两侧上斜方肌张力均衡。';
+    if (shTilt > 4.5) {
+      shLevel = 'warn';
+      shDesc = `背面确认明显高低肩（${shHigh}），常伴随高侧上斜方紧张与同侧背阔发力偏弱，拉日宜加强单侧下拉。`;
+      detectedIssues.add('asymmetry');
+    } else if (shTilt > 2.2) {
+      shLevel = 'mild';
+      shDesc = `背面可见轻度高低肩（${shHigh}），练背前先做双侧肩胛下沉热身找平衡。`;
+      detectedIssues.add('asymmetry');
+    }
+    metrics.push(makeMetric('back_shoulder', '背面双肩水平差', `${shTilt.toFixed(1)}°`, shTilt, shLevel, '≤ 2.2°', shDesc, 'asymmetry'));
+
+    // 2. 左右肩胛骨下角对称度（翼状肩胛 / 圆肩排查）
+    const scapTilt = angleFromHorizontal(P.scapL, P.scapR);
+    const shW = Math.max(0.08, Math.abs(P.shR.x - P.shL.x));
+    const scapW = Math.abs(P.scapR.x - P.scapL.x);
+    const scapSpreadPct = (scapW / shW) * 100;
+    let scapLevel = 'good';
+    let scapDesc = '双侧肩胛骨下角等高且贴合胸廓，中下斜方肌与前锯肌稳定控制良好。';
+    if (scapTilt > 5.0 || scapSpreadPct > 72) {
+      scapLevel = 'warn';
+      scapDesc = scapTilt > 5.0
+        ? `左右肩胛下角明显高低错位（${scapTilt.toFixed(1)}°），卧推/下拉时单侧易耸肩借力，需强化菱形肌与单臂下拉控制。`
+        : `肩胛骨外移偏宽（占肩宽 ${scapSpreadPct.toFixed(0)}%），存在圆肩前引或翼状肩胛倾向，必练龙门架面拉与胸托划船！`;
+      detectedIssues.add('upper_cross');
+      if (scapTilt > 5.0) detectedIssues.add('asymmetry');
+    } else if (scapTilt > 2.5 || scapSpreadPct > 64) {
+      scapLevel = 'mild';
+      scapDesc = '肩胛骨轻度不对称或外展偏宽，练背起手务必先沉肩后缩稳住框架（谭指背部焚决）。';
+      detectedIssues.add('upper_cross');
+    }
+    metrics.push(makeMetric('scap_sym', '肩胛骨下角对称度', `${scapTilt.toFixed(1)}°`, scapTilt, scapLevel, '≤ 2.5°', scapDesc, 'upper_cross'));
+
+    // 3. 脊柱中线偏移度（肩中点 -> 肩胛中点 -> 骨盆中点）
+    const shMid = { x: (P.shL.x + P.shR.x) / 2, y: (P.shL.y + P.shR.y) / 2 };
+    const scapMid = { x: (P.scapL.x + P.scapR.x) / 2, y: (P.scapL.y + P.scapR.y) / 2 };
+    const hipMid = { x: (P.hipL.x + P.hipR.x) / 2, y: (P.hipL.y + P.hipR.y) / 2 };
+    const torsoH = Math.max(0.15, Math.abs(hipMid.y - shMid.y));
+    const spineShiftPct = (Math.max(Math.abs(shMid.x - hipMid.x), Math.abs(scapMid.x - hipMid.x)) / torsoH) * 100;
+    let spineLevel = 'good';
+    let spineDesc = '脊柱中线基本垂直居中，双侧竖脊肌与核心左右支撑均衡。';
+    if (spineShiftPct > 7.5) {
+      spineLevel = 'warn';
+      spineDesc = '背面脊柱中线出现明显左右侧移倾向（可能源于姿态性习惯或骨盆歪斜），建议以固定器械单侧训练稳核，必要时做专业体态/骨科筛查。';
+      detectedIssues.add('asymmetry');
+    } else if (spineShiftPct > 4.0) {
+      spineLevel = 'mild';
+      spineDesc = '脊柱中线轻度偏斜，建议加入侧桥支撑并避免日常翘二郎腿、单肩背包。';
+      detectedIssues.add('asymmetry');
+    }
+    metrics.push(makeMetric('spine_line', '脊柱中线垂直偏移', `${spineShiftPct.toFixed(1)}%`, spineShiftPct, spineLevel, '≤ 4.0%', spineDesc, 'asymmetry'));
+
+    // 4. 背面骨盆与跟腱力线
+    const hipTilt = angleFromHorizontal(P.hipL, P.hipR);
+    const ankleMidX = (P.ankleL.x + P.ankleR.x) / 2;
+    const ankleShiftPct = (Math.abs(hipMid.x - ankleMidX) / Math.max(0.08, Math.abs(P.hipR.x - P.hipL.x))) * 100;
+    let backHipLevel = 'good';
+    let backHipDesc = '背面髂后上棘水平且重心居中落于双足之间，下肢承重平衡。';
+    if (hipTilt > 4.5 || ankleShiftPct > 16) {
+      backHipLevel = 'warn';
+      backHipDesc = '背面骨盆明显歪斜或重心偏向单脚，建议检查双侧足弓高度（有无单侧扁平足）并强化弱侧臀中肌。';
+      detectedIssues.add('asymmetry');
+      detectedIssues.add('knee_valgus');
+    } else if (hipTilt > 2.2 || ankleShiftPct > 9) {
+      backHipLevel = 'mild';
+      backHipDesc = '背面骨盆轻度不平或微偏重心，深蹲与站姿训练注意双脚均匀分担体重。';
+      detectedIssues.add('asymmetry');
+    }
+    metrics.push(makeMetric('back_pelvis', '背面骨盆与跟腱对称', `${hipTilt.toFixed(1)}°`, hipTilt, backHipLevel, '≤ 2.2°', backHipDesc, 'asymmetry'));
   }
 
   if (sceneId === 'squat_side') {
@@ -5889,6 +6229,40 @@ function renderDemoPostureCanvas(canvas, sceneId = 'side') {
     drawLimb(pts.kneeL.x, pts.kneeL.y, pts.ankleL.x, pts.ankleL.y, 24);
     drawLimb(pts.hipR.x, pts.hipR.y, pts.kneeR.x, pts.kneeR.y, 34);
     drawLimb(pts.kneeR.x, pts.kneeR.y, pts.ankleR.x, pts.ankleR.y, 24);
+  } else if (sceneId === 'back') {
+    // 模拟典型“背面轻度高低肩 + 右肩胛微外移偏低”案例
+    pts = {
+      shL:    { x: 0.365, y: 0.232 },
+      shR:    { x: 0.635, y: 0.256 },
+      scapL:  { x: 0.425, y: 0.335 },
+      scapR:  { x: 0.595, y: 0.358 },
+      hipL:   { x: 0.425, y: 0.502 },
+      hipR:   { x: 0.575, y: 0.514 },
+      ankleL: { x: 0.435, y: 0.90 },
+      ankleR: { x: 0.565, y: 0.90 }
+    };
+    ctx.beginPath();
+    ctx.arc(0.5 * w, 0.135 * h, 34, 0, Math.PI * 2);
+    ctx.fill(); ctx.lineWidth = 3; ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(pts.shL.x * w, pts.shL.y * h);
+    ctx.lineTo(pts.shR.x * w, pts.shR.y * h);
+    ctx.lineTo(pts.hipR.x * w, pts.hipR.y * h);
+    ctx.lineTo(pts.hipL.x * w, pts.hipL.y * h);
+    ctx.closePath(); ctx.fill(); ctx.stroke();
+    // 背面双侧肩胛骨柔和参考轮廓 + 脊柱中线
+    ctx.strokeStyle = 'rgba(20,216,196,0.45)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(0.5 * w, 0.20 * h);
+    ctx.lineTo(0.508 * w, 0.35 * h);
+    ctx.lineTo(0.5 * w, 0.52 * h);
+    ctx.stroke();
+    ctx.strokeStyle = '#6C84A8';
+    drawLimb(pts.hipL.x, pts.hipL.y, 0.43, 0.72, 34);
+    drawLimb(0.43, 0.72, pts.ankleL.x, pts.ankleL.y, 24);
+    drawLimb(pts.hipR.x, pts.hipR.y, 0.57, 0.72, 34);
+    drawLimb(0.57, 0.72, pts.ankleR.x, pts.ankleR.y, 24);
   } else if (sceneId === 'squat_side') {
     // 模拟典型“踝背屈偏紧 + 躯干明显前倾”侧面深蹲底部帧
     pts = {
@@ -6006,6 +6380,22 @@ function mapMediaPipeLandmarks(lm, sceneId) {
       ankleL: pt(lm[27]), ankleR: pt(lm[28])
     };
   }
+  if (sceneId === 'back') {
+    // 背面镜头下左右肩/髋插值推算左右肩胛下角（可手指微调）
+    const shL = pt(lm[11]), shR = pt(lm[12]);
+    const hipL = pt(lm[23]), hipR = pt(lm[24]);
+    const lerpPt = (a, b, t) => ({ x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t });
+    const midTopX = (shL.x + shR.x) / 2;
+    const rawScapL = lerpPt(shL, hipL, 0.36);
+    const rawScapR = lerpPt(shR, hipR, 0.36);
+    return {
+      shL, shR,
+      scapL: { x: rawScapL.x + (midTopX - rawScapL.x) * 0.22, y: rawScapL.y },
+      scapR: { x: rawScapR.x + (midTopX - rawScapR.x) * 0.22, y: rawScapR.y },
+      hipL, hipR,
+      ankleL: pt(lm[27]), ankleR: pt(lm[28])
+    };
+  }
   if (sceneId === 'squat_front') {
     return {
       shL: pt(lm[11]), shR: pt(lm[12]),
@@ -6037,17 +6427,63 @@ async function detectPoseOnCanvas(canvasEl, sceneId) {
   }
 }
 
-/** 格式化可一键复制/导出的纯文本体态评估与矫正报告 */
+/**
+ * 融合正面 + 侧面 + 背面（+ 可选深蹲）多视角结果，生成一份统一的全身综合体态评估与系统化建议
+ * @param {Array<ReturnType<typeof evaluatePosture>>} results
+ */
+function evaluateCombinedPosture(results = []) {
+  const valid = results.filter(Boolean);
+  if (!valid.length) return null;
+  if (valid.length === 1) {
+    const single = valid[0];
+    return {
+      isCombined: false,
+      viewsCount: 1,
+      viewNames: [POSTURE_SCENES[single.sceneId]?.shortName || single.sceneName],
+      score: single.score,
+      perView: valid,
+      metrics: single.metrics,
+      issues: single.issues,
+      plan: single.plan
+    };
+  }
+
+  const avgScore = Math.round(valid.reduce((sum, r) => sum + r.score, 0) / valid.length);
+  const allIssues = Array.from(new Set(valid.flatMap((r) => r.issues)));
+  const allMetrics = valid.flatMap((r) =>
+    r.metrics.map((m) => ({
+      ...m,
+      viewTag: POSTURE_SCENES[r.sceneId]?.shortName || r.sceneName
+    }))
+  );
+  const plan = buildSystematicPlan(allIssues, avgScore, 'side');
+
+  return {
+    isCombined: true,
+    viewsCount: valid.length,
+    viewNames: valid.map((r) => POSTURE_SCENES[r.sceneId]?.shortName || r.sceneName),
+    score: avgScore,
+    perView: valid,
+    metrics: allMetrics,
+    issues: allIssues,
+    plan
+  };
+}
+
+/** 格式化可一键复制/导出的纯文本体态评估与矫正报告（兼容单面与全身三面融合总报告） */
 function formatPostureReportText(evalRes) {
+  const titleLine = evalRes.isCombined
+    ? `评估范围：全身一站式 ${evalRes.viewsCount} 面融合（${evalRes.viewNames.join(' + ')}）`
+    : `评估场景：${evalRes.sceneName}`;
   const lines = [
     `【铁律 · GymRig 体态评估报告】`,
-    `评估场景：${evalRes.sceneName}`,
+    titleLine,
     `综合体态评分：${evalRes.score} / 100（${evalRes.plan.summaryBadge}）`,
     `核心结论：${evalRes.plan.summaryTitle}`,
     '',
     '一、量化检测指标：',
     ...evalRes.metrics.map(
-      (m) => `- ${m.name}：${m.valueText}（理想范围 ${m.normalRange}）→ ${m.level === 'good' ? '正常' : m.level === 'mild' ? '轻度偏移' : '需重点干预'}｜${m.desc}`
+      (m) => `- ${m.viewTag ? `[${m.viewTag}] ` : ''}${m.name}：${m.valueText}（理想范围 ${m.normalRange}）→ ${m.level === 'good' ? '正常' : m.level === 'mild' ? '轻度偏移' : '需重点干预'}｜${m.desc}`
     ),
     '',
     '二、谭指 T1 上游肌肉失衡分析：',
@@ -6106,17 +6542,31 @@ let restRemaining = 0;
 let breathRafId = null;
 
 const postureState = {
-  sceneId: 'side',
+  sceneId: 'front',
+  reportMode: 'combined', // 'combined' 全身融合总报告 | 'single' 当前单面详情
   points: {},
   aspect: 0.75,
-  sourceLabel: '内置示范模型（可拖动圆点体验或上传你的照片/视频）',
-  aiStatus: '支持端侧 AI 自动标点与手指拖动微调，图片/视频 100% 留在本地设备',
+  sourceLabel: '内置三面融合示范（正面 + 侧面 + 背面）',
+  aiStatus: '支持一站式连续采集正/侧/背面，图片与视频 100% 端侧本地处理',
+  prepSeconds: 5,
+  holdSeconds: 4,
+  turnSeconds: 3,
+  voiceGuide: true,
+  facingMode: 'user', // 默认前置自拍，方便单人架手机看大字倒计时，支持一键切后置
   cameraStream: null,
-  facingMode: 'environment',
+  cameraError: null,
+  guidedRunning: false,
+  guidedCancelToken: 0,
   recording: false,
   mediaRecorder: null,
   videoUrl: null,
   videoMode: false,
+  captures: {
+    front: null,
+    side: null,
+    back: null,
+    squat_side: null
+  },
   initialized: false
 };
 
@@ -7362,8 +7812,36 @@ function renderWorkoutIdleDashboard(container) {
   });
 }
 
-// ==================== 视图 5：拍照 / 视频体态评估与系统化建议 ====================
+// ==================== 视图 5：一站式拍照 / 视频全身姿态评估与系统化建议 ====================
+function speakPostureCue(text) {
+  if (!postureState.voiceGuide) return;
+  try {
+    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'zh-CN';
+      u.rate = 1.05;
+      window.speechSynthesis.speak(u);
+    }
+  } catch {
+    // 忽略无语音引擎环境
+  }
+}
+
+function stopGuidedScan() {
+  postureState.guidedRunning = false;
+  postureState.guidedCancelToken += 1;
+  try {
+    if (typeof window !== 'undefined' && 'speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+    }
+  } catch {}
+  const hud = $('#guidedHudOverlay');
+  if (hud) hud.classList.add('hidden');
+}
+
 function stopPostureCamera() {
+  stopGuidedScan();
   if (postureState.mediaRecorder && postureState.recording) {
     try {
       postureState.mediaRecorder.stop();
@@ -7385,88 +7863,304 @@ function getDefaultScenePoints(sceneId) {
   return pts;
 }
 
+/** 生成三面完整示范缓存，让用户一进入就能体验正面+侧面+背面融合总报告 */
+function seedDemoThreeViews() {
+  const tmp = document.createElement('canvas');
+  ['front', 'side', 'back'].forEach((sid) => {
+    const pts = renderDemoPostureCanvas(tmp, sid);
+    postureState.captures[sid] = {
+      dataUrl: tmp.toDataURL('image/png'),
+      width: tmp.width,
+      height: tmp.height,
+      aspect: tmp.width / tmp.height,
+      points: pts,
+      label: `示范模型（${POSTURE_SCENES[sid].shortName}）`,
+      isDemo: true
+    };
+  });
+  postureState.captures.squat_side = null;
+}
+
+function getActiveCapture(sceneId = postureState.sceneId) {
+  return postureState.captures[sceneId] || null;
+}
+
+function saveCanvasToSlot(sceneId, canvasEl, points, label, isDemo = false) {
+  postureState.captures[sceneId] = {
+    dataUrl: canvasEl.toDataURL('image/jpeg', 0.88),
+    width: canvasEl.width,
+    height: canvasEl.height,
+    aspect: canvasEl.width / canvasEl.height,
+    points: structuredClone(points),
+    label,
+    isDemo
+  };
+}
+
+function drawSlotToMainCanvas(sceneId) {
+  const canvas = $('#postureCanvas');
+  if (!canvas) return;
+  const cap = postureState.captures[sceneId];
+  if (cap && cap.dataUrl) {
+    const img = new Image();
+    img.onload = () => {
+      canvas.width = cap.width;
+      canvas.height = cap.height;
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      postureState.aspect = cap.aspect;
+      postureState.points = cap.points;
+      postureState.sourceLabel = cap.label;
+      const srcEl = $('#postureSourceText');
+      if (srcEl) srcEl.textContent = cap.label;
+      redrawPostureOverlay();
+      renderPostureReport();
+    };
+    img.src = cap.dataUrl;
+  } else {
+    const demoPts = renderDemoPostureCanvas(canvas, sceneId);
+    postureState.aspect = canvas.width / canvas.height;
+    postureState.points = demoPts;
+    postureState.sourceLabel = `示例画布（${POSTURE_SCENES[sceneId]?.shortName || sceneId} · 点击上方采集或上传）`;
+    const srcEl = $('#postureSourceText');
+    if (srcEl) srcEl.textContent = postureState.sourceLabel;
+    redrawPostureOverlay();
+    renderPostureReport();
+  }
+}
+
+/** 渐进式多级尝试申请手机/电脑实时摄像头权限，避免因分辨率参数触发误拒 */
+async function requestCameraStreamProgressive(preferredFacing = 'user') {
+  if (!window.isSecureContext && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
+    throw Object.assign(new Error('需要 HTTPS 安全网址才能开放实时摄像头权限'), { codeName: 'InsecureContext' });
+  }
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+    throw Object.assign(new Error('当前内置浏览器未开放实时摄像头接口'), { codeName: 'Unsupported' });
+  }
+
+  const attempts = [
+    { video: { facingMode: { ideal: preferredFacing }, width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false },
+    { video: { facingMode: preferredFacing }, audio: false },
+    { video: true, audio: false }
+  ];
+
+  let lastErr = null;
+  for (const constraints of attempts) {
+    try {
+      return await navigator.mediaDevices.getUserMedia(constraints);
+    } catch (err) {
+      lastErr = err;
+      // 如果是用户明确拒绝权限，直接中断不再重复弹窗
+      if (err && (err.name === 'NotAllowedError' || err.name === 'PermissionDeniedError')) {
+        break;
+      }
+    }
+  }
+  throw lastErr || new Error('无法打开摄像头');
+}
+
+function renderCameraPermHelpHtml(err) {
+  if (!err) return '';
+  const name = err.codeName || err.name || 'PermissionError';
+  let reason = '浏览器或手机系统尚未允许本应用使用实时摄像头。';
+  if (name === 'InsecureContext') {
+    reason = '当前通过非 HTTPS 局域网地址打开，手机浏览器限制了实时摄像头；请使用你的 HTTPS 永久网址（https://zwk215521-wq.github.io/gymrig-app/）打开。';
+  } else if (name === 'NotFoundError' || name === 'DevicesNotFoundError') {
+    reason = '未检测到可用的摄像头硬件设备。';
+  } else if (name === 'NotReadableError') {
+    reason = '摄像头正被其他软件占用，请先关闭其他相机应用后重试。';
+  }
+
+  return `
+    <div class="camera-perm-help">
+      <div style="font-weight:800;color:#FF7B88;margin-bottom:6px;">🔒 未开启实时摄像头权限（${name}）</div>
+      <div style="margin-bottom:8px;">${reason}</div>
+      <div style="font-size:12px;color:var(--text-secondary);line-height:1.6;margin-bottom:10px;">
+        <strong>方式 A（开启实时摄像头）：</strong><br/>
+        • <strong>苹果 iPhone Safari</strong>：点地址栏左侧 <code>大小/图标</code> → 网站设置 → 相机 → 改为<strong>「允许」</strong>；或到 iPhone <strong>设置 → Safari 浏览器 → 相机 → 允许</strong>。<br/>
+        • <strong>安卓 / 鸿蒙 App 或浏览器</strong>：系统设置 → 应用管理 → 铁律GymRig / 浏览器 → 权限 → 开启<strong>「相机」</strong>。<br/>
+        <strong>方式 B（免实时权限也能一次完成！）：</strong>直接点下方按钮调用手机原相机拍一段 <strong>15 秒原地转身视频</strong> 或一次多选 <strong>3 张相册照片（正/侧/背）</strong>！
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button class="btn btn-sm btn-primary" id="btnRetryGuidedCam">🔄 已开启权限，重试扫描</button>
+        <button class="btn btn-sm btn-cyan" id="btnSimGuidedDemo">🧪 免摄像头体验23秒引导流程</button>
+      </div>
+    </div>
+  `;
+}
+
+function renderSlotStripHtml() {
+  const slots = [
+    { id: 'front', title: '1. 正面站姿', icon: '🧍' },
+    { id: 'side', title: '2. 侧面站姿', icon: '🚶' },
+    { id: 'back', title: '3. 背面(反面)', icon: '🔙' },
+    { id: 'squat_side', title: '4. 深蹲(可选)', icon: '🏋️' }
+  ];
+  return slots
+    .map((s) => {
+      const cap = postureState.captures[s.id];
+      const active = postureState.sceneId === s.id;
+      const evalSingle = cap ? evaluatePosture(s.id, cap.points, cap.aspect) : null;
+      const subText = cap
+        ? `${cap.isDemo ? '示范' : '✓ 已采集'} · ${evalSingle.score}分`
+        : '点击拍摄/上传';
+      return `
+        <button class="slot-card${active ? ' active' : ''}${cap && !cap.isDemo ? ' captured' : ''}" data-slot-pick="${s.id}">
+          <div class="slot-thumb">
+            ${cap?.dataUrl ? `<img src="${cap.dataUrl}" alt="${s.title}" />` : s.icon}
+          </div>
+          <div class="slot-info">
+            <strong>${s.title}</strong>
+            <small style="color:${cap && !cap.isDemo ? 'var(--accent-cyan)' : 'var(--text-muted)'};">${subText}</small>
+          </div>
+        </button>
+      `;
+    })
+    .join('');
+}
+
 function renderPostureView() {
   const container = $('#postureContainer');
   if (!container) return;
 
-  const scene = POSTURE_SCENES[postureState.sceneId] || POSTURE_SCENES.side;
-  if (!postureState.points || !Object.keys(postureState.points).length) {
-    postureState.points = getDefaultScenePoints(scene.id);
+  if (!postureState.initialized) {
+    seedDemoThreeViews();
+    postureState.initialized = true;
   }
+
+  const scene = POSTURE_SCENES[postureState.sceneId] || POSTURE_SCENES.front;
+  const totalSec = postureState.prepSeconds + postureState.holdSeconds * 3 + postureState.turnSeconds * 2;
 
   container.innerHTML = `
     <div class="view-hero compact">
       <div>
-        <div class="eyebrow">100% 端侧本地处理 · 照片与视频绝不上传云端</div>
-        <h1>拍照 / 视频体态评估与系统化建议</h1>
-        <p class="hero-desc">拍摄或上传全身站姿照 / 深蹲短视频，通过端侧 AI 骨骼识别与手动微调精准量化体态偏差，一键生成联动谭指 T1 上游归因、60fps 器械动画与三分化避坑的矫正方案。</p>
+        <div class="eyebrow">100% 端侧隐私处理 · 语音+大字保持提示 · 正/侧/背面一次全扫</div>
+        <h1>一站式全身姿态评估与系统化建议</h1>
+        <p class="hero-desc">架好手机点一次开始，全程中文语音播报 + 超大保持倒计时，自动依次拍完<strong>正面 → 侧身 → 背面（反面）</strong>并融合输出一份全身综合矫正报告；也支持免实时权限的「15 秒转身视频」与「多选 3 图」一次评估。</p>
       </div>
     </div>
 
-    <div class="posture-scene-tabs" id="postureSceneTabs">
-      ${Object.values(POSTURE_SCENES)
-        .map(
-          (s) => `<button class="pill${s.id === scene.id ? ' active' : ''}" data-posture-scene="${s.id}">
-            ${s.mediaType === 'video' ? '🎬' : '📷'} ${s.shortName}
-          </button>`
-        )
-        .join('')}
+    <!-- 一站式全身三面引导扫描主控制台 -->
+    <div class="guided-hero-bar">
+      <div class="guided-hero-top">
+        <div>
+          <span class="tag-orange">推荐 · 约 ${totalSec} 秒一次完成</span>
+          <h3 style="margin-top:5px;">🚀 一站式全身扫描（正面 → 侧身 → 背面）</h3>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-primary" id="btnStartGuidedScan">🚀 开始一站式全身扫描</button>
+          <label class="btn btn-sm btn-cyan" style="cursor:pointer;" title="用手机原相机录一段正面4s→侧身4s→背面4s视频，自动切出三面！">
+            🎬 15秒转身视频切三面
+            <input type="file" id="turnaroundVideoInput" accept="video/*" style="display:none;" />
+          </label>
+          <label class="btn btn-sm btn-ghost" style="cursor:pointer;" title="按 正面、侧面、背面 顺序一次选3张照片">
+            🖼 多选3张照片(正/侧/背)
+            <input type="file" id="multiPhotoInput" accept="image/*" multiple style="display:none;" />
+          </label>
+        </div>
+      </div>
+
+      <div class="guided-config-row">
+        <label>退后准备：
+          <select id="selPrepSec" class="guided-select">
+            <option value="5"${postureState.prepSeconds === 5 ? ' selected' : ''}>5 秒</option>
+            <option value="8"${postureState.prepSeconds === 8 ? ' selected' : ''}>8 秒</option>
+            <option value="10"${postureState.prepSeconds === 10 ? ' selected' : ''}>10 秒</option>
+          </select>
+        </label>
+        <label>每面保持提示：
+          <select id="selHoldSec" class="guided-select">
+            <option value="3"${postureState.holdSeconds === 3 ? ' selected' : ''}>保持 3 秒</option>
+            <option value="4"${postureState.holdSeconds === 4 ? ' selected' : ''}>保持 4 秒</option>
+            <option value="5"${postureState.holdSeconds === 5 ? ' selected' : ''}>保持 5 秒</option>
+          </select>
+        </label>
+        <label>镜头：
+          <select id="selFacingMode" class="guided-select">
+            <option value="user"${postureState.facingMode === 'user' ? ' selected' : ''}>前置自拍（方便看屏）</option>
+            <option value="environment"${postureState.facingMode === 'environment' ? ' selected' : ''}>后置高清（他人帮拍）</option>
+          </select>
+        </label>
+        <button class="btn-chip" id="btnToggleVoiceGuide">${postureState.voiceGuide ? '🔊 语音保持提示：开' : '🔇 语音保持提示：关'}</button>
+        <button class="btn-chip" id="btnLoadThreeDemo">🧪 载入三面示范</button>
+      </div>
     </div>
 
-    <div class="quick-banner" style="margin-bottom:16px;">
-      <div class="quick-banner-left">
-        <span class="tag-cyan">拍摄指引</span>
-        <span>${scene.guide}</span>
-      </div>
-      <span class="tag-green">🔒 纯端侧隐私保护</span>
+    <!-- 正面 / 侧面 / 背面 / 可选深蹲 4 槽位缩略卡 -->
+    <div class="slot-strip" id="postureSlotStrip">
+      ${renderSlotStripHtml()}
     </div>
 
     <div class="posture-layout">
-      <!-- 左侧：采集、视频抽帧与 60fps 可拖拽骨骼标点画布 -->
+      <!-- 左侧：引导取景舞台 + 60fps 标点拖拽画布 -->
       <div class="panel">
         <div class="capture-toolbar">
-          <label class="btn btn-sm btn-primary" style="cursor:pointer;">
-            📷 拍照 / 选照片
+          <label class="btn btn-sm btn-ghost" style="cursor:pointer;">
+            📷 单独拍/传「${scene.shortName}」
             <input type="file" id="posturePhotoInput" accept="image/*" style="display:none;" />
           </label>
-          <label class="btn btn-sm btn-cyan" style="cursor:pointer;">
-            🎬 录视频 / 选视频
+          <label class="btn btn-sm btn-ghost" style="cursor:pointer;">
+            🎬 上传深蹲视频
             <input type="file" id="postureVideoInput" accept="video/*" style="display:none;" />
           </label>
-          <button class="btn btn-sm btn-ghost" id="btnOpenLiveCam">📹 实时摄像头自拍</button>
+          <button class="btn btn-sm btn-ghost" id="btnOpenLiveCam">📹 单面实时取景</button>
           <button class="btn btn-sm btn-ghost" id="btnRunAiPose">🤖 AI 自动标点</button>
-          <button class="btn btn-sm btn-ghost" id="btnLoadDemoPose">🧪 示范案例</button>
         </div>
 
-        <!-- 实时摄像头取景控制条（仅开启摄像头时显示） -->
+        <!-- 实时摄像头操作控制条 -->
         <div class="camera-live-bar hidden" id="cameraLiveBar">
           <span id="cameraHintText" style="font-size:13px;font-weight:700;">📹 实时摄像头已就绪</span>
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
             <button class="btn btn-sm btn-ghost" id="btnFlipCam">🔄 切镜头</button>
-            <button class="btn btn-sm btn-primary" id="btnSnapNow">📸 立即拍照</button>
-            <button class="btn btn-sm btn-cyan" id="btnTimerSnap">⏱ 3秒定时全身拍</button>
-            <button class="btn btn-sm btn-ghost" id="btnRecSquat">⏺ 录6秒深蹲</button>
-            <button class="btn btn-sm btn-danger" id="btnCloseCam">关闭</button>
+            <button class="btn btn-sm btn-primary" id="btnSnapNow">📸 拍当前面</button>
+            <button class="btn btn-sm btn-cyan" id="btnRunGuidedInCam">🚀 一键连拍正/侧/背</button>
+            <button class="btn btn-sm btn-danger" id="btnCloseCam">停止/关闭</button>
           </div>
         </div>
 
         <div class="posture-stage" id="postureStage">
-          <video id="postureLiveVideo" playsinline muted class="hidden"></video>
+          <video id="postureLiveVideo" playsinline autoplay muted class="hidden"></video>
           <canvas id="postureCanvas"></canvas>
           <svg id="postureOverlaySvg" class="posture-overlay-svg" aria-label="骨骼关键点拖拽标注层"></svg>
+
+          <!-- 一站式引导超大倒计时与保持进度 HUD -->
+          <div class="guided-hud-overlay hidden" id="guidedHudOverlay">
+            <div class="guided-steps-pills" id="guidedStepPills">
+              <span class="g-step-pill" data-gstep="front">1. 正面(${postureState.holdSeconds}s)</span>
+              <span class="g-step-pill" data-gstep="side">2. 侧面(${postureState.holdSeconds}s)</span>
+              <span class="g-step-pill" data-gstep="back">3. 背面(${postureState.holdSeconds}s)</span>
+            </div>
+            <div class="guided-center-countdown">
+              <div class="guided-pose-badge" id="guidedPoseBadge">准备站位</div>
+              <div class="guided-big-num" id="guidedBigNum">5</div>
+            </div>
+            <div class="guided-bottom-progress">
+              <div class="guided-instruction-line" id="guidedInstructionLine">请退后至全身入镜，自然站直</div>
+              <div class="guided-progress-track">
+                <div class="guided-progress-fill" id="guidedProgressFill"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="shutter-flash" id="shutterFlash"></div>
         </div>
 
-        <!-- 视频时间轴与深蹲最低点抽取器（仅加载视频时显示） -->
+        <!-- 权限诊断与免权限替代提示区 -->
+        <div id="cameraPermHelpMount">${renderCameraPermHelpHtml(postureState.cameraError)}</div>
+
+        <!-- 视频时间轴与关键帧抽取器 -->
         <div class="video-scrubber-bar hidden" id="videoScrubberBar">
           <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-            <strong style="font-size:13px;color:var(--accent-cyan);">🎬 视频关键帧分析</strong>
+            <strong style="font-size:13px;color:var(--accent-cyan);">🎬 视频关键帧抽取</strong>
             <span class="mono" id="videoTimeLabel" style="font-size:12px;color:var(--text-secondary);">00:00.0 / 00:00.0</span>
           </div>
           <input type="range" id="postureVideoSlider" min="0" max="1000" value="0" style="width:100%;accent-color:var(--accent-cyan);" />
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
             <button class="btn btn-sm btn-ghost" id="btnVideoPlayToggle">▶ 播放/暂停</button>
-            <button class="btn btn-sm btn-primary" id="btnFreezeFrame">📌 定格当前帧并评估</button>
-            <button class="btn btn-sm btn-cyan" id="btnAutoBottomSquat">🔍 AI 自动捕获最低蹲点</button>
+            <button class="btn btn-sm btn-primary" id="btnFreezeFrame">📌 定格当前帧为「${scene.shortName}」</button>
+            <button class="btn btn-sm btn-cyan" id="btnAutoSliceThree">✨ 自动切出 正/侧/背 三面</button>
+            <button class="btn btn-sm btn-ghost" id="btnAutoBottomSquat">🔍 捕获深蹲最低点</button>
           </div>
         </div>
 
@@ -7475,11 +8169,11 @@ function renderPostureView() {
             <strong style="color:var(--text-primary);" id="postureSourceText">${postureState.sourceLabel}</strong>
             <div id="postureAiStatus" style="margin-top:2px;">${postureState.aiStatus}</div>
           </div>
-          <button class="btn-chip" id="btnResetPosePts">↺ 重置点位</button>
+          <button class="btn-chip" id="btnResetPosePts">↺ 重置本面点位</button>
         </div>
       </div>
 
-      <!-- 右侧：实时体态综合评分、量化诊断与四维系统化矫正处方 -->
+      <!-- 右侧：全身三面融合总报告 / 单面报告 -->
       <div id="postureReportPanel"></div>
     </div>
 
@@ -7487,19 +8181,7 @@ function renderPostureView() {
     <div class="panel" style="margin-top:18px;" id="postureHistoryPanel"></div>
   `;
 
-  // 初始化默认示范画布（首次打开或切场景时渲染）
-  const canvas = $('#postureCanvas');
-  const demoPts = renderDemoPostureCanvas(canvas, scene.id);
-  postureState.aspect = canvas.width / canvas.height;
-  if (!postureState.initialized) {
-    postureState.points = demoPts;
-    postureState.initialized = true;
-  } else {
-    postureState.points = demoPts;
-  }
-
-  redrawPostureOverlay();
-  renderPostureReport();
+  drawSlotToMainCanvas(scene.id);
   renderPostureHistory();
   bindPostureEvents();
 }
@@ -7520,7 +8202,6 @@ function redrawPostureOverlay() {
 
   let refLines = '';
   if (scene.id === 'side' && pts.ankle) {
-    // 理想人体铅垂基准线（过外踝垂直向上）
     const ax = px('ankle');
     refLines += `<line x1="${ax}" y1="${h * 0.05}" x2="${ax}" y2="${h * 0.96}" stroke="#14D8C4" stroke-width="2.5" stroke-dasharray="10 8" opacity="0.72"/>`;
     refLines += `<text x="${ax + 10}" y="${h * 0.08}" fill="#14D8C4" font-size="22" font-weight="800">理想铅垂线</text>`;
@@ -7529,8 +8210,16 @@ function redrawPostureOverlay() {
     refLines += `<line x1="${midX}" y1="${h * 0.05}" x2="${midX}" y2="${h * 0.96}" stroke="#14D8C4" stroke-width="2" stroke-dasharray="10 8" opacity="0.55"/>`;
     refLines += `<line x1="${w * 0.12}" y1="${py('shL')}" x2="${w * 0.88}" y2="${py('shL')}" stroke="#14D8C4" stroke-width="1.8" stroke-dasharray="6 6" opacity="0.5"/>`;
     refLines += `<line x1="${w * 0.12}" y1="${py('hipL')}" x2="${w * 0.88}" y2="${py('hipL')}" stroke="#14D8C4" stroke-width="1.8" stroke-dasharray="6 6" opacity="0.5"/>`;
+  } else if (scene.id === 'back' && pts.shL && pts.shR && pts.hipL && pts.hipR) {
+    const midX = (px('hipL') + px('hipR')) / 2;
+    refLines += `<line x1="${midX}" y1="${h * 0.05}" x2="${midX}" y2="${h * 0.96}" stroke="#14D8C4" stroke-width="2.2" stroke-dasharray="10 8" opacity="0.72"/>`;
+    refLines += `<text x="${midX + 10}" y="${h * 0.08}" fill="#14D8C4" font-size="21" font-weight="800">脊柱理想中线</text>`;
+    refLines += `<line x1="${w * 0.12}" y1="${py('shL')}" x2="${w * 0.88}" y2="${py('shL')}" stroke="#14D8C4" stroke-width="1.8" stroke-dasharray="6 6" opacity="0.5"/>`;
+    if (pts.scapL) {
+      refLines += `<line x1="${w * 0.18}" y1="${py('scapL')}" x2="${w * 0.82}" y2="${py('scapL')}" stroke="#F5B041" stroke-width="1.8" stroke-dasharray="6 6" opacity="0.55"/>`;
+    }
+    refLines += `<line x1="${w * 0.12}" y1="${py('hipL')}" x2="${w * 0.88}" y2="${py('hipL')}" stroke="#14D8C4" stroke-width="1.8" stroke-dasharray="6 6" opacity="0.5"/>`;
   } else if (scene.id === 'squat_side' && pts.knee && pts.ankle) {
-    // 平行深蹲水平参考线 + 足中重心垂线
     refLines += `<line x1="${w * 0.1}" y1="${py('knee')}" x2="${w * 0.9}" y2="${py('knee')}" stroke="#14D8C4" stroke-width="2.2" stroke-dasharray="8 6" opacity="0.7"/>`;
     refLines += `<text x="${w * 0.12}" y="${py('knee') - 10}" fill="#14D8C4" font-size="21" font-weight="800">膝平行基准线</text>`;
     refLines += `<line x1="${px('ankle')}" y1="${h * 0.1}" x2="${px('ankle')}" y2="${h * 0.95}" stroke="#F5B041" stroke-width="2" stroke-dasharray="8 8" opacity="0.65"/>`;
@@ -7566,16 +8255,58 @@ function redrawPostureOverlay() {
   svg.innerHTML = `${refLines}${boneLines}${handles}`;
 }
 
+function updateSlotStripUI() {
+  const strip = $('#postureSlotStrip');
+  if (!strip) return;
+  strip.innerHTML = renderSlotStripHtml();
+  $$('[data-slot-pick]', strip).forEach((btn) => {
+    btn.addEventListener('click', () => {
+      stopPostureCamera();
+      postureState.sceneId = btn.dataset.slotPick;
+      $('#postureLiveVideo')?.classList.add('hidden');
+      $('#cameraLiveBar')?.classList.add('hidden');
+      $('#videoScrubberBar')?.classList.add('hidden');
+      $('#postureCanvas')?.classList.remove('hidden');
+      $('#postureOverlaySvg')?.classList.remove('hidden');
+      updateSlotStripUI();
+      drawSlotToMainCanvas(postureState.sceneId);
+    });
+  });
+}
+
+function getAllEvaluatedViews() {
+  const order = ['front', 'side', 'back', 'squat_side'];
+  const list = [];
+  order.forEach((sid) => {
+    const cap = postureState.captures[sid];
+    if (cap) {
+      list.push(evaluatePosture(sid, cap.points, cap.aspect));
+    }
+  });
+  return list;
+}
+
 function renderPostureReport() {
   const panel = $('#postureReportPanel');
   if (!panel) return;
-  const res = evaluatePosture(postureState.sceneId, postureState.points, postureState.aspect);
+
+  // 若当前画布有实时改动，同步回对应槽位
+  const curCap = postureState.captures[postureState.sceneId];
+  if (curCap) {
+    curCap.points = postureState.points;
+    curCap.aspect = postureState.aspect;
+  }
+
+  const allViews = getAllEvaluatedViews();
+  const singleRes = evaluatePosture(postureState.sceneId, postureState.points, postureState.aspect);
+  const useCombined = postureState.reportMode === 'combined' && allViews.length >= 2;
+  const res = useCombined ? evaluateCombinedPosture(allViews) : singleRes;
 
   const ringClass = res.score >= 85 ? '' : res.score >= 68 ? 'mild' : 'warn';
   const badgeClass = res.score >= 85 ? 'tag-green' : res.score >= 68 ? 'tag-orange' : 'tag-red';
 
-  // 查找同场景上次评估用于进步对比
-  const prevSame = (state.postureLogs || []).find((l) => l.sceneId === res.sceneId);
+  const compareKey = useCombined ? 'combined_3view' : res.sceneId;
+  const prevSame = (state.postureLogs || []).find((l) => l.sceneId === compareKey);
   let deltaHtml = '';
   if (prevSame) {
     const diff = res.score - prevSame.score;
@@ -7584,21 +8315,46 @@ function renderPostureReport() {
     deltaHtml = `<span style="font-size:12px;color:${clr};font-weight:700;">较上次(${prevSame.date})：${sign} 分</span>`;
   }
 
+  const subScoresHtml = useCombined
+    ? `<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;">
+         ${res.perView
+           .map((v) => {
+             const sName = POSTURE_SCENES[v.sceneId]?.shortName || v.sceneId;
+             const cls = v.score >= 85 ? 'tag-green' : v.score >= 68 ? 'tag-orange' : 'tag-red';
+             return `<span class="${cls} mono">${sName} ${v.score}分</span>`;
+           })
+           .join('')}
+       </div>`
+    : '';
+
   panel.innerHTML = `
+    ${
+      allViews.length >= 2
+        ? `<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
+             <div class="segmented-control" id="postureReportModeToggle">
+               <button class="seg-btn${useCombined ? ' active' : ''}" data-rmode="combined">🌟 全身${allViews.length}面融合总报告</button>
+               <button class="seg-btn${!useCombined ? ' active' : ''}" data-rmode="single">🔍 仅看「${POSTURE_SCENES[postureState.sceneId]?.shortName}」</button>
+             </div>
+           </div>`
+        : ''
+    }
+
     <div class="score-hero-card">
       <div>
         <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
           <span class="${badgeClass}">${res.plan.summaryBadge}</span>
+          ${useCombined ? `<span class="tag-cyan">${res.viewsCount} 面交叉融合</span>` : ''}
           ${deltaHtml}
         </div>
         <h2 style="font-size:18px;margin-bottom:6px;">${res.plan.summaryTitle}</h2>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
           ${res.plan.tags.map((t) => `<span class="tag-muted">${t}</span>`).join('')}
         </div>
+        ${subScoresHtml}
       </div>
       <div class="score-ring-badge ${ringClass}">
         <strong>${res.score}</strong>
-        <span>体态评分</span>
+        <span>${useCombined ? '全身总分' : '单面评分'}</span>
       </div>
     </div>
 
@@ -7610,7 +8366,7 @@ function renderPostureReport() {
           return `
             <div class="metric-card ${m.level}">
               <div class="metric-head">
-                <strong>${m.name}</strong>
+                <strong>${m.viewTag ? `<span class="tag-muted" style="margin-right:5px;">${m.viewTag}</span>` : ''}${m.name}</strong>
                 <div style="display:flex;align-items:center;gap:8px;">
                   <span class="mono" style="font-weight:800;font-size:15px;">${m.valueText}</span>
                   <span class="${tCls}">${tLabel}</span>
@@ -7639,7 +8395,7 @@ function renderPostureReport() {
     </div>
 
     <div class="info-box" style="margin-bottom:14px;">
-      <div class="info-box-title">📋 系统化建议①：每日 10 分钟矫正微流程</div>
+      <div class="info-box-title">📋 系统化建议①：每日 10 分钟全身矫正微流程</div>
       <ul class="bullet-list">
         ${res.plan.dailyRoutine.map((r, i) => `<li><strong>步骤 ${i + 1}：</strong>${r}</li>`).join('')}
       </ul>
@@ -7662,10 +8418,17 @@ function renderPostureReport() {
     </div>
 
     <div style="display:flex;gap:8px;flex-wrap:wrap;">
-      <button class="btn btn-primary" id="btnSavePostureLog">💾 保存本次评估到复测档案</button>
-      <button class="btn btn-ghost" id="btnCopyPostureReport">📋 复制文字版报告</button>
+      <button class="btn btn-primary" id="btnSavePostureLog">💾 保存本次${useCombined ? '全身综合' : ''}评估到复测档案</button>
+      <button class="btn btn-ghost" id="btnCopyPostureReport">📋 复制文字版总报告</button>
     </div>
   `;
+
+  $$('#postureReportModeToggle .seg-btn', panel).forEach((b) => {
+    b.addEventListener('click', () => {
+      postureState.reportMode = b.dataset.rmode;
+      renderPostureReport();
+    });
+  });
 
   $$('[data-posture-ex]', panel).forEach((b) => {
     b.addEventListener('click', () => openExerciseModal(b.dataset.postureEx));
@@ -7689,24 +8452,24 @@ function renderPostureReport() {
       id: `pos_${Date.now()}`,
       date: new Date().toISOString().slice(0, 10),
       time: new Date().toTimeString().slice(0, 5),
-      sceneId: res.sceneId,
-      sceneName: res.sceneName,
+      sceneId: compareKey,
+      sceneName: useCombined ? `全身 ${res.viewsCount} 面融合（${res.viewNames.join('+')}）` : res.sceneName,
       score: res.score,
       tags: res.plan.tags,
-      metrics: res.metrics.map((m) => ({ name: m.name, valueText: m.valueText, level: m.level }))
+      metrics: res.metrics.slice(0, 6).map((m) => ({ name: m.name, valueText: m.valueText, level: m.level }))
     });
     state.postureLogs = state.postureLogs.slice(0, 30);
     persist();
     renderPostureReport();
     renderPostureHistory();
-    toast('💾 已保存体态评估数据至本地复测档案（未存储原图，保护隐私）！');
+    toast('💾 已保存全身评估数据至本地复测档案（未存储原图，保护隐私）！');
   });
 
   $('#btnCopyPostureReport').addEventListener('click', async () => {
     const txt = formatPostureReportText(res);
     try {
       await navigator.clipboard.writeText(txt);
-      toast('📋 完整体态评估报告已复制到剪贴板！');
+      toast('📋 完整体态评估总报告已复制到剪贴板！');
     } catch {
       toast('复制失败，请手动选中复制。', 'warn');
     }
@@ -7721,13 +8484,13 @@ function renderPostureHistory() {
     <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
       <div>
         <h3>📊 历史体态复测对比档案（仅存本地结构化数据）</h3>
-        <div style="font-size:12px;color:var(--text-muted);">建议每坚持矫正 2~4 周复拍一次，直观见证头前引、圆肩、高低肩或深蹲深度的改善</div>
+        <div style="font-size:12px;color:var(--text-muted);">建议每坚持矫正 2~4 周做一次三面复拍，直观见证头前引、圆肩、高低肩或脊柱对称的改善</div>
       </div>
       ${logs.length ? `<button class="btn btn-sm btn-ghost" id="btnClearPostureLogs">清空复测记录</button>` : ''}
     </div>
     ${
       logs.length === 0
-        ? `<p style="margin:0;font-size:13px;color:var(--text-secondary);">暂无复测档案。拖动左侧关键点对齐你的照片/视频帧后，点击「保存本次评估到复测档案」即可建立追踪基准。</p>`
+        ? `<p style="margin:0;font-size:13px;color:var(--text-secondary);">暂无复测档案。完成正/侧/背面扫描并微调圆点后，点击「保存本次评估到复测档案」即可建立追踪基准。</p>`
         : `<div style="display:flex;flex-direction:column;gap:8px;">
             ${logs
               .slice(0, 8)
@@ -7762,59 +8525,582 @@ function renderPostureHistory() {
   }
 }
 
-async function runPostureAiOnCurrentCanvas() {
-  const canvas = $('#postureCanvas');
+async function runPostureAiOnCanvas(canvasEl, sceneId, silent = false) {
   const statusEl = $('#postureAiStatus');
-  if (!canvas) return;
-  if (statusEl) statusEl.textContent = '🤖 正在端侧加载并识别人体骨骼关键点（照片不离开本机）...';
-  const res = await detectPoseOnCanvas(canvas, postureState.sceneId);
+  if (!canvasEl) return null;
+  if (!silent && statusEl) statusEl.textContent = '🤖 正在端侧识别人体骨骼关键点（照片不离开本机）...';
+  const res = await detectPoseOnCanvas(canvasEl, sceneId);
   if (res.ok && res.points) {
-    postureState.points = res.points;
-    postureState.aiStatus = '✓ 端侧 AI 已自动标出关节关键点！如有偏差可直接手指/鼠标拖动圆点微调。';
-    if (statusEl) statusEl.textContent = postureState.aiStatus;
-    redrawPostureOverlay();
+    if (postureState.captures[sceneId]) {
+      postureState.captures[sceneId].points = res.points;
+    }
+    if (postureState.sceneId === sceneId) {
+      postureState.points = res.points;
+      postureState.aiStatus = '✓ 端侧 AI 已自动标出关节关键点！可直接手指拖动圆点微调。';
+      if (statusEl) statusEl.textContent = postureState.aiStatus;
+      redrawPostureOverlay();
+    }
+    updateSlotStripUI();
     renderPostureReport();
-    toast('🤖 端侧 AI 骨骼识别完成！可拖动任意圆点做毫米级微调。');
-  } else {
-    postureState.aiStatus =
-      res.reason === 'no_person_found'
-        ? '未检测到清晰全身轮廓，请直接拖动彩色圆点对齐关节（5 秒即可精准评估）。'
-        : '当前离线或模型加载超时，已启用纯本地「手动标点精准模式」，请拖动圆点对齐关节。';
+    if (!silent) toast('🤖 端侧 AI 骨骼识别完成！可拖动圆点做毫米级微调。');
+    return res.points;
+  }
+  if (!silent) {
+    postureState.aiStatus = '已启用「手动标点精准模式」，拖动橙色圆点对齐关节即可实时重算评分。';
     if (statusEl) statusEl.textContent = postureState.aiStatus;
     toast('已切换手动标点微调模式，直接拖动圆点对齐即可精准计算！', 'warn');
   }
+  return null;
 }
 
-function drawImageToPostureCanvas(imgSource, srcWidth, srcHeight, label) {
+function drawImageToSlotAndMain(sceneId, imgSource, srcWidth, srcHeight, label) {
   const canvas = $('#postureCanvas');
-  if (!canvas) return;
-  const maxW = 900;
+  if (!canvas) return null;
+  const maxW = 840;
   const scale = Math.min(1, maxW / Math.max(1, srcWidth));
   canvas.width = Math.max(240, Math.round(srcWidth * scale));
   canvas.height = Math.max(240, Math.round(srcHeight * scale));
   const ctx = canvas.getContext('2d');
   ctx.drawImage(imgSource, 0, 0, canvas.width, canvas.height);
+
+  const pts = getDefaultScenePoints(sceneId);
+  saveCanvasToSlot(sceneId, canvas, pts, label, false);
+  postureState.sceneId = sceneId;
   postureState.aspect = canvas.width / canvas.height;
+  postureState.points = pts;
   postureState.sourceLabel = label;
   const srcEl = $('#postureSourceText');
   if (srcEl) srcEl.textContent = label;
+  updateSlotStripUI();
   redrawPostureOverlay();
   renderPostureReport();
+  return canvas;
+}
+
+function triggerShutterFlash() {
+  const flash = $('#shutterFlash');
+  if (!flash) return;
+  flash.classList.add('active');
+  setTimeout(() => flash.classList.remove('active'), 90);
+}
+
+/**
+ * 一站式连续全身扫描状态机：准备 → 正面保持 → 转身 → 侧面保持 → 转身 → 背面保持
+ * 支持真实摄像头流（simulateMode=false）与无摄像头模拟演练（simulateMode=true）
+ */
+async function runGuidedThreeViewSequence(simulateMode = false) {
+  const videoEl = $('#postureLiveVideo');
+  const hud = $('#guidedHudOverlay');
+  const bigNum = $('#guidedBigNum');
+  const poseBadge = $('#guidedPoseBadge');
+  const instrLine = $('#guidedInstructionLine');
+  const progressFill = $('#guidedProgressFill');
+  if (!hud) return;
+
+  stopGuidedScan();
+  postureState.guidedRunning = true;
+  const myToken = postureState.guidedCancelToken;
+
+  hud.classList.remove('hidden');
+  $('#postureOverlaySvg')?.classList.add('hidden');
+
+  const prepS = postureState.prepSeconds;
+  const holdS = postureState.holdSeconds;
+  const turnS = postureState.turnSeconds;
+
+  const sequence = [
+    {
+      kind: 'prep', target: 'front', sec: prepS,
+      badge: '准备就位 · 正面站立',
+      line: `请退后至全身入镜，自然面对镜头站直（${prepS}秒后开始保持）`,
+      voice: `准备开始全身三面扫描，请退后全身入镜，正面面对镜头`
+    },
+    {
+      kind: 'hold', target: 'front', sec: holdS,
+      badge: '① 正面站姿 · 保持静止',
+      line: `请保持正面自然站立不动，共保持 ${holdS} 秒`,
+      voice: `正面站姿，保持静止 ${holdS} 秒`
+    },
+    {
+      kind: 'turn', target: 'side', sec: turnS,
+      badge: '请向右转 90° · 侧身准备',
+      line: `正面已拍好！请向右转 90 度侧身站好（${turnS}秒缓冲）`,
+      voice: `正面拍摄完成！请向右转九十度，侧身站好`
+    },
+    {
+      kind: 'hold', target: 'side', sec: holdS,
+      badge: '② 侧面站姿 · 保持静止',
+      line: `请保持侧身自然放松站立不动，共保持 ${holdS} 秒`,
+      voice: `侧面站姿，自然放松，保持静止 ${holdS} 秒`
+    },
+    {
+      kind: 'turn', target: 'back', sec: turnS,
+      badge: '请再转 90° · 背对镜头',
+      line: `侧面已拍好！请继续转 90 度背对镜头站好（${turnS}秒缓冲）`,
+      voice: `侧面拍摄完成！请继续转九十度，背对镜头`
+    },
+    {
+      kind: 'hold', target: 'back', sec: holdS,
+      badge: '③ 背面(反面) · 保持静止',
+      line: `请背对镜头双肩自然下垂，保持静止 ${holdS} 秒`,
+      voice: `背面站姿，双肩放松，保持静止 ${holdS} 秒`
+    }
+  ];
+
+  const capturedScenes = [];
+
+  for (const step of sequence) {
+    if (!postureState.guidedRunning || postureState.guidedCancelToken !== myToken) return;
+
+    // 模拟演练时动态切换底图示范姿态
+    if (simulateMode) {
+      const c = $('#postureCanvas');
+      if (c) renderDemoPostureCanvas(c, step.target);
+    }
+
+    // 更新顶部步骤胶囊状态
+    $$('#guidedStepPills .g-step-pill').forEach((pill) => {
+      const st = pill.dataset.gstep;
+      pill.classList.toggle('active', st === step.target);
+      pill.classList.toggle('done', capturedScenes.includes(st));
+    });
+
+    poseBadge.textContent = step.badge;
+    instrLine.textContent = step.line;
+    bigNum.classList.toggle('hold', step.kind === 'hold');
+    speakPostureCue(step.voice);
+
+    const startTs = performance.now();
+    let lastWhole = step.sec + 1;
+
+    while (true) {
+      if (!postureState.guidedRunning || postureState.guidedCancelToken !== myToken) return;
+      const elapsed = (performance.now() - startTs) / 1000;
+      const remain = Math.max(0, step.sec - elapsed);
+      const pct = Math.min(100, (elapsed / step.sec) * 100);
+
+      const ceilSec = Math.ceil(remain);
+      bigNum.textContent = step.kind === 'hold' ? `${remain.toFixed(1)}s` : `${Math.max(1, ceilSec)}`;
+      progressFill.style.width = `${pct.toFixed(1)}%`;
+
+      if (ceilSec !== lastWhole && ceilSec > 0 && ceilSec <= 3) {
+        lastWhole = ceilSec;
+        playBeep(step.kind === 'hold' ? 760 : 520, 0.07);
+      }
+
+      if (elapsed >= step.sec) break;
+      await new Promise((r) => setTimeout(r, 50));
+    }
+
+    // 保持阶段结束 → 自动闪光咔嚓抓拍！
+    if (step.kind === 'hold') {
+      triggerShutterFlash();
+      playBeep(1120, 0.14);
+      const snapCanvas = document.createElement('canvas');
+      if (!simulateMode && videoEl && videoEl.videoWidth > 0) {
+        const maxW = 840;
+        const sc = Math.min(1, maxW / videoEl.videoWidth);
+        snapCanvas.width = Math.round(videoEl.videoWidth * sc);
+        snapCanvas.height = Math.round(videoEl.videoHeight * sc);
+        snapCanvas.getContext('2d').drawImage(videoEl, 0, 0, snapCanvas.width, snapCanvas.height);
+        saveCanvasToSlot(step.target, snapCanvas, getDefaultScenePoints(step.target), `实时抓拍（${POSTURE_SCENES[step.target].shortName}）`, false);
+        // 后台异步 AI 自动标点（不阻塞转身节奏）
+        runPostureAiOnCanvas(snapCanvas, step.target, true);
+      } else {
+        const pts = renderDemoPostureCanvas(snapCanvas, step.target);
+        saveCanvasToSlot(step.target, snapCanvas, pts, `演练抓拍（${POSTURE_SCENES[step.target].shortName}）`, false);
+      }
+      capturedScenes.push(step.target);
+      updateSlotStripUI();
+    }
+  }
+
+  // 全部三面完成！
+  stopPostureCamera();
+  videoEl?.classList.add('hidden');
+  $('#cameraLiveBar')?.classList.add('hidden');
+  $('#postureCanvas')?.classList.remove('hidden');
+  $('#postureOverlaySvg')?.classList.remove('hidden');
+
+  postureState.reportMode = 'combined';
+  postureState.sceneId = 'side';
+  updateSlotStripUI();
+  drawSlotToMainCanvas('side');
+
+  playBeep(988, 0.14);
+  setTimeout(() => playBeep(1318, 0.22), 160);
+  speakPostureCue('全部三面拍摄完成，全身综合体态报告已生成！');
+  toast('🎉 正面 + 侧面 + 背面三面已一次采齐！已自动生成全身综合体态报告！');
 }
 
 function bindPostureEvents() {
-  // 场景切换（正面/侧面/侧面深蹲视频/正面深蹲视频）
-  $$('[data-posture-scene]').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      stopPostureCamera();
-      postureState.sceneId = btn.dataset.postureScene;
-      postureState.sourceLabel = `内置示范模型（${POSTURE_SCENES[postureState.sceneId].shortName}）`;
-      postureState.videoMode = false;
-      renderPostureView();
-    });
+  const videoEl = $('#postureLiveVideo');
+  const videoSlider = $('#postureVideoSlider');
+  const videoTimeLabel = $('#videoTimeLabel');
+
+  // 槽位缩略卡绑定
+  updateSlotStripUI();
+
+  // 参数配置绑定
+  $('#selPrepSec').addEventListener('change', (e) => {
+    postureState.prepSeconds = Number(e.target.value);
+    renderPostureView();
+  });
+  $('#selHoldSec').addEventListener('change', (e) => {
+    postureState.holdSeconds = Number(e.target.value);
+    renderPostureView();
+  });
+  $('#selFacingMode').addEventListener('change', (e) => {
+    postureState.facingMode = e.target.value;
+  });
+  $('#btnToggleVoiceGuide').addEventListener('click', (e) => {
+    postureState.voiceGuide = !postureState.voiceGuide;
+    e.target.textContent = postureState.voiceGuide ? '🔊 语音保持提示：开' : '🔇 语音保持提示：关';
+    if (postureState.voiceGuide) speakPostureCue('语音引导已开启');
   });
 
-  // 1. SVG 指针 60fps 实时拖拽标点（兼容鼠标 + 手机触屏）
+  // 1. 打开实时摄像头（渐进申请权限 + 友好错误指引）
+  const openLiveCamera = async (autoRunGuided = false) => {
+    stopPostureCamera();
+    postureState.cameraError = null;
+    const helpMount = $('#cameraPermHelpMount');
+    if (helpMount) helpMount.innerHTML = '';
+
+    try {
+      const stream = await requestCameraStreamProgressive(postureState.facingMode);
+      postureState.cameraStream = stream;
+      videoEl.src = '';
+      videoEl.srcObject = stream;
+      await videoEl.play();
+      videoEl.classList.remove('hidden');
+      $('#postureCanvas').classList.add('hidden');
+      $('#postureOverlaySvg').classList.add('hidden');
+      $('#videoScrubberBar').classList.add('hidden');
+      $('#cameraLiveBar').classList.remove('hidden');
+      $('#cameraHintText').textContent = '📹 摄像头已就绪，请退后至全身入镜';
+
+      if (autoRunGuided) {
+        runGuidedThreeViewSequence(false);
+      }
+    } catch (err) {
+      postureState.cameraError = err;
+      if (helpMount) {
+        helpMount.innerHTML = renderCameraPermHelpHtml(err);
+        $('#btnRetryGuidedCam')?.addEventListener('click', () => openLiveCamera(true));
+        $('#btnSimGuidedDemo')?.addEventListener('click', () => {
+          helpMount.innerHTML = '';
+          runGuidedThreeViewSequence(true);
+        });
+      }
+      toast('未获取到实时摄像头权限，请查看下方开启指引或使用免权限转身视频/多图上传！', 'warn');
+    }
+  };
+
+  $('#btnStartGuidedScan').addEventListener('click', () => openLiveCamera(true));
+  $('#btnOpenLiveCam').addEventListener('click', () => openLiveCamera(false));
+  $('#btnRunGuidedInCam').addEventListener('click', () => {
+    if (postureState.cameraStream) runGuidedThreeViewSequence(false);
+    else openLiveCamera(true);
+  });
+
+  if (postureState.cameraError) {
+    $('#btnRetryGuidedCam')?.addEventListener('click', () => openLiveCamera(true));
+    $('#btnSimGuidedDemo')?.addEventListener('click', () => {
+      postureState.cameraError = null;
+      $('#cameraPermHelpMount').innerHTML = '';
+      runGuidedThreeViewSequence(true);
+    });
+  }
+
+  $('#btnFlipCam').addEventListener('click', () => {
+    postureState.facingMode = postureState.facingMode === 'environment' ? 'user' : 'environment';
+    $('#selFacingMode').value = postureState.facingMode;
+    openLiveCamera(false);
+  });
+
+  $('#btnSnapNow').addEventListener('click', () => {
+    if (!postureState.cameraStream || !videoEl.videoWidth) return;
+    triggerShutterFlash();
+    playBeep(920, 0.12);
+    const canvas = drawImageToSlotAndMain(
+      postureState.sceneId,
+      videoEl,
+      videoEl.videoWidth,
+      videoEl.videoHeight,
+      `实时单拍（${POSTURE_SCENES[postureState.sceneId].shortName}）`
+    );
+    stopPostureCamera();
+    videoEl.classList.add('hidden');
+    $('#cameraLiveBar').classList.add('hidden');
+    $('#postureCanvas').classList.remove('hidden');
+    $('#postureOverlaySvg').classList.remove('hidden');
+    if (canvas) runPostureAiOnCanvas(canvas, postureState.sceneId, false);
+  });
+
+  $('#btnCloseCam').addEventListener('click', () => {
+    stopPostureCamera();
+    videoEl.classList.add('hidden');
+    $('#cameraLiveBar').classList.add('hidden');
+    $('#postureCanvas').classList.remove('hidden');
+    $('#postureOverlaySvg').classList.remove('hidden');
+  });
+
+  // 2. 免实时权限神器①：多选 3 张照片一次填入 正面/侧面/背面
+  $('#multiPhotoInput').addEventListener('change', async (e) => {
+    const files = Array.from(e.target.files || []).slice(0, 3);
+    if (!files.length) return;
+    stopPostureCamera();
+    $('#postureLiveVideo').classList.add('hidden');
+    $('#cameraLiveBar').classList.add('hidden');
+    $('#videoScrubberBar').classList.add('hidden');
+    $('#postureCanvas').classList.remove('hidden');
+    $('#postureOverlaySvg').classList.remove('hidden');
+
+    const targets = ['front', 'side', 'back'];
+    for (let i = 0; i < files.length; i++) {
+      const f = files[i];
+      const sid = targets[i];
+      await new Promise((resolve) => {
+        const img = new Image();
+        const url = URL.createObjectURL(f);
+        img.onload = () => {
+          const tmp = document.createElement('canvas');
+          const sc = Math.min(1, 840 / Math.max(1, img.naturalWidth));
+          tmp.width = Math.max(240, Math.round(img.naturalWidth * sc));
+          tmp.height = Math.max(240, Math.round(img.naturalHeight * sc));
+          tmp.getContext('2d').drawImage(img, 0, 0, tmp.width, tmp.height);
+          saveCanvasToSlot(sid, tmp, getDefaultScenePoints(sid), `相册照片：${f.name}`, false);
+          URL.revokeObjectURL(url);
+          runPostureAiOnCanvas(tmp, sid, true);
+          resolve();
+        };
+        img.onerror = () => {
+          URL.revokeObjectURL(url);
+          resolve();
+        };
+        img.src = url;
+      });
+    }
+    postureState.reportMode = 'combined';
+    postureState.sceneId = targets[0];
+    updateSlotStripUI();
+    drawSlotToMainCanvas(targets[0]);
+    toast(`✓ 已一次导入 ${files.length} 张照片并生成融合评估报告！点击上方槽位可逐面微调圆点。`);
+  });
+
+  // 3. 单面照片上传
+  $('#posturePhotoInput').addEventListener('change', (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    stopPostureCamera();
+    $('#postureLiveVideo').classList.add('hidden');
+    $('#cameraLiveBar').classList.add('hidden');
+    $('#videoScrubberBar').classList.add('hidden');
+    $('#postureCanvas').classList.remove('hidden');
+    $('#postureOverlaySvg').classList.remove('hidden');
+
+    const img = new Image();
+    const url = URL.createObjectURL(file);
+    img.onload = () => {
+      const c = drawImageToSlotAndMain(postureState.sceneId, img, img.naturalWidth, img.naturalHeight, `照片：${file.name}`);
+      URL.revokeObjectURL(url);
+      if (c) runPostureAiOnCanvas(c, postureState.sceneId, false);
+    };
+    img.src = url;
+  });
+
+  // 4. 视频加载 + 15 秒转身视频自动切出 正/侧/背 三面
+  const loadVideoBlobUrl = (url, label, autoSliceThree = false) => {
+    stopPostureCamera();
+    if (postureState.videoUrl) URL.revokeObjectURL(postureState.videoUrl);
+    postureState.videoUrl = url;
+    postureState.videoMode = true;
+
+    videoEl.srcObject = null;
+    videoEl.src = url;
+    videoEl.muted = true;
+    videoEl.classList.remove('hidden');
+    $('#postureCanvas').classList.add('hidden');
+    $('#postureOverlaySvg').classList.add('hidden');
+    $('#cameraLiveBar').classList.add('hidden');
+    $('#videoScrubberBar').classList.remove('hidden');
+    $('#postureSourceText').textContent = label;
+
+    videoEl.onloadedmetadata = async () => {
+      const dur = videoEl.duration || 1;
+      videoTimeLabel.textContent = `00:00.0 / ${formatClock(dur)}.${Math.floor((dur % 1) * 10)}`;
+      if (autoSliceThree) {
+        await sliceThreeViewsFromVideo();
+      } else {
+        videoEl.currentTime = Math.min(dur * 0.45, Math.max(0.1, dur / 2));
+        toast('🎬 视频已载入！可拖时间轴点「定格当前帧」，或点「自动切出 正/侧/背 三面」。');
+      }
+    };
+    videoEl.ontimeupdate = () => {
+      const dur = videoEl.duration || 1;
+      videoSlider.value = Math.round((videoEl.currentTime / dur) * 1000);
+      videoTimeLabel.textContent = `${formatClock(videoEl.currentTime)}.${Math.floor((videoEl.currentTime % 1) * 10)} / ${formatClock(dur)}.${Math.floor((dur % 1) * 10)}`;
+    };
+  };
+
+  const sliceThreeViewsFromVideo = async () => {
+    if (!videoEl.duration || !videoEl.videoWidth) {
+      toast('请先载入转身视频。', 'warn');
+      return;
+    }
+    videoEl.pause();
+    const dur = videoEl.duration;
+    const plan = [
+      { id: 'front', ratio: 0.2 },
+      { id: 'side',  ratio: 0.52 },
+      { id: 'back',  ratio: 0.84 }
+    ];
+    for (const item of plan) {
+      const t = dur * item.ratio;
+      await new Promise((resolve) => {
+        const onSeeked = () => {
+          videoEl.removeEventListener('seeked', onSeeked);
+          resolve();
+        };
+        videoEl.addEventListener('seeked', onSeeked);
+        videoEl.currentTime = t;
+      });
+      const tmp = document.createElement('canvas');
+      const sc = Math.min(1, 840 / videoEl.videoWidth);
+      tmp.width = Math.round(videoEl.videoWidth * sc);
+      tmp.height = Math.round(videoEl.videoHeight * sc);
+      tmp.getContext('2d').drawImage(videoEl, 0, 0, tmp.width, tmp.height);
+      saveCanvasToSlot(item.id, tmp, getDefaultScenePoints(item.id), `视频切帧 ${t.toFixed(1)}s（${POSTURE_SCENES[item.id].shortName}）`, false);
+      runPostureAiOnCanvas(tmp, item.id, true);
+    }
+    videoEl.classList.add('hidden');
+    $('#postureCanvas').classList.remove('hidden');
+    $('#postureOverlaySvg').classList.remove('hidden');
+    postureState.reportMode = 'combined';
+    postureState.sceneId = 'front';
+    updateSlotStripUI();
+    drawSlotToMainCanvas('front');
+    toast('✨ 已从转身视频自动切出 正面 / 侧面 / 背面 三帧并合并生成全身总报告！');
+  };
+
+  $('#turnaroundVideoInput').addEventListener('change', (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    loadVideoBlobUrl(URL.createObjectURL(file), `转身视频：${file.name}`, true);
+  });
+
+  $('#postureVideoInput').addEventListener('change', (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    postureState.sceneId = 'squat_side';
+    updateSlotStripUI();
+    loadVideoBlobUrl(URL.createObjectURL(file), `深蹲视频：${file.name}`, false);
+  });
+
+  videoSlider.addEventListener('input', () => {
+    if (!videoEl.duration) return;
+    videoEl.pause();
+    videoEl.currentTime = (Number(videoSlider.value) / 1000) * videoEl.duration;
+  });
+
+  $('#btnVideoPlayToggle').addEventListener('click', () => {
+    if (!videoEl.src) return;
+    videoEl.classList.remove('hidden');
+    $('#postureCanvas').classList.add('hidden');
+    $('#postureOverlaySvg').classList.add('hidden');
+    if (videoEl.paused) videoEl.play().catch(() => {});
+    else videoEl.pause();
+  });
+
+  $('#btnFreezeFrame').addEventListener('click', async () => {
+    if (!videoEl.videoWidth) {
+      toast('请先载入视频文件。', 'warn');
+      return;
+    }
+    videoEl.pause();
+    videoEl.classList.add('hidden');
+    $('#postureCanvas').classList.remove('hidden');
+    $('#postureOverlaySvg').classList.remove('hidden');
+    const sec = videoEl.currentTime.toFixed(1);
+    const c = drawImageToSlotAndMain(
+      postureState.sceneId,
+      videoEl,
+      videoEl.videoWidth,
+      videoEl.videoHeight,
+      `视频定格帧 ${sec}s（${POSTURE_SCENES[postureState.sceneId].shortName}）`
+    );
+    if (c) await runPostureAiOnCanvas(c, postureState.sceneId, false);
+  });
+
+  $('#btnAutoSliceThree').addEventListener('click', sliceThreeViewsFromVideo);
+
+  $('#btnAutoBottomSquat').addEventListener('click', async () => {
+    if (!videoEl.duration || !videoEl.videoWidth) {
+      toast('请先上传深蹲视频。', 'warn');
+      return;
+    }
+    videoEl.pause();
+    postureState.sceneId = 'squat_side';
+    const dur = videoEl.duration;
+    const tempCanvas = document.createElement('canvas');
+    tempCanvas.width = Math.min(640, videoEl.videoWidth);
+    tempCanvas.height = Math.round((videoEl.videoHeight / videoEl.videoWidth) * tempCanvas.width);
+    const tctx = tempCanvas.getContext('2d');
+
+    let bestTime = dur * 0.5;
+    let maxHipY = -1;
+    let bestPoints = null;
+
+    for (let i = 1; i <= 7; i++) {
+      const targetT = (dur * i) / 8;
+      await new Promise((resolve) => {
+        const onSeeked = () => {
+          videoEl.removeEventListener('seeked', onSeeked);
+          resolve();
+        };
+        videoEl.addEventListener('seeked', onSeeked);
+        videoEl.currentTime = targetT;
+      });
+      tctx.drawImage(videoEl, 0, 0, tempCanvas.width, tempCanvas.height);
+      const det = await detectPoseOnCanvas(tempCanvas, 'squat_side');
+      if (det.ok && det.points) {
+        const hipY = det.points.hip?.y || 0;
+        if (hipY > maxHipY) {
+          maxHipY = hipY;
+          bestTime = targetT;
+          bestPoints = det.points;
+        }
+      } else if (det.reason === 'offline_or_unavailable') {
+        break;
+      }
+    }
+
+    await new Promise((resolve) => {
+      const onSeeked = () => {
+        videoEl.removeEventListener('seeked', onSeeked);
+        resolve();
+      };
+      videoEl.addEventListener('seeked', onSeeked);
+      videoEl.currentTime = bestTime;
+    });
+
+    videoEl.classList.add('hidden');
+    $('#postureCanvas').classList.remove('hidden');
+    $('#postureOverlaySvg').classList.remove('hidden');
+    drawImageToSlotAndMain('squat_side', videoEl, videoEl.videoWidth, videoEl.videoHeight, `深蹲最低点帧 ${bestTime.toFixed(1)}s`);
+    if (bestPoints) {
+      postureState.points = bestPoints;
+      postureState.captures.squat_side.points = bestPoints;
+      redrawPostureOverlay();
+      updateSlotStripUI();
+      renderPostureReport();
+      toast(`🎯 已捕获第 ${bestTime.toFixed(1)} 秒深蹲最低点！`);
+    } else {
+      toast('已定格视频中段帧，可拖动圆点精准标定。', 'warn');
+    }
+  });
+
+  // 5. SVG 60fps 实时单指/鼠标拖拽标点
   const svg = $('#postureOverlaySvg');
   let draggingKey = null;
 
@@ -7827,6 +9113,7 @@ function bindPostureEvents() {
     postureState.points[draggingKey] = { x: nx, y: ny };
     redrawPostureOverlay();
     renderPostureReport();
+    updateSlotStripUI();
   };
 
   svg.addEventListener('pointerdown', (e) => {
@@ -7850,306 +9137,28 @@ function bindPostureEvents() {
   svg.addEventListener('pointerup', endDrag);
   svg.addEventListener('pointercancel', endDrag);
 
-  // 2. 上传 / 手机系统相机拍照片
-  $('#posturePhotoInput').addEventListener('change', (e) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
+  $('#btnRunAiPose').addEventListener('click', () => {
+    const c = $('#postureCanvas');
+    if (c) runPostureAiOnCanvas(c, postureState.sceneId, false);
+  });
+
+  $('#btnLoadThreeDemo').addEventListener('click', () => {
     stopPostureCamera();
-    $('#postureLiveVideo').classList.add('hidden');
-    $('#postureCanvas').classList.remove('hidden');
-    $('#postureOverlaySvg').classList.remove('hidden');
-    $('#videoScrubberBar').classList.add('hidden');
-
-    const img = new Image();
-    const url = URL.createObjectURL(file);
-    img.onload = () => {
-      drawImageToPostureCanvas(img, img.naturalWidth, img.naturalHeight, `已载入照片：${file.name}（本地端侧处理）`);
-      URL.revokeObjectURL(url);
-      runPostureAiOnCurrentCanvas();
-    };
-    img.src = url;
-  });
-
-  // 3. 上传 / 录制深蹲视频并进入关键帧抽取模式
-  const videoEl = $('#postureLiveVideo');
-  const videoSlider = $('#postureVideoSlider');
-  const videoTimeLabel = $('#videoTimeLabel');
-
-  const loadVideoBlobUrl = (url, label) => {
-    stopPostureCamera();
-    if (postureState.videoUrl) URL.revokeObjectURL(postureState.videoUrl);
-    postureState.videoUrl = url;
-    postureState.videoMode = true;
-
-    videoEl.srcObject = null;
-    videoEl.src = url;
-    videoEl.muted = true;
-    videoEl.controls = false;
-    videoEl.classList.remove('hidden');
-    $('#postureCanvas').classList.add('hidden');
-    $('#postureOverlaySvg').classList.add('hidden');
-    $('#cameraLiveBar').classList.add('hidden');
-    $('#videoScrubberBar').classList.remove('hidden');
-    $('#postureSourceText').textContent = label;
-
-    videoEl.onloadedmetadata = () => {
-      const dur = videoEl.duration || 1;
-      videoTimeLabel.textContent = `00:00.0 / ${formatClock(dur)}.${Math.floor((dur % 1) * 10)}`;
-      videoEl.currentTime = Math.min(dur * 0.45, Math.max(0.1, dur / 2));
-      toast('🎬 视频已载入！拖动进度条至下蹲最低点点击「定格当前帧」，或直接点「AI 自动捕获最低蹲点」。');
-    };
-    videoEl.ontimeupdate = () => {
-      const dur = videoEl.duration || 1;
-      videoSlider.value = Math.round((videoEl.currentTime / dur) * 1000);
-      videoTimeLabel.textContent = `${formatClock(videoEl.currentTime)}.${Math.floor((videoEl.currentTime % 1) * 10)} / ${formatClock(dur)}.${Math.floor((dur % 1) * 10)}`;
-    };
-  };
-
-  $('#postureVideoInput').addEventListener('change', (e) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    if (!postureState.sceneId.startsWith('squat')) {
-      postureState.sceneId = 'squat_side';
-      $$('[data-posture-scene]').forEach((b) => b.classList.toggle('active', b.dataset.postureScene === 'squat_side'));
-      postureState.points = getDefaultScenePoints('squat_side');
-    }
-    loadVideoBlobUrl(URL.createObjectURL(file), `已载入视频：${file.name}（拖动时间轴选最低点）`);
-  });
-
-  videoSlider.addEventListener('input', () => {
-    if (!videoEl.duration) return;
-    videoEl.pause();
-    videoEl.currentTime = (Number(videoSlider.value) / 1000) * videoEl.duration;
-  });
-
-  $('#btnVideoPlayToggle').addEventListener('click', () => {
-    if (!videoEl.src) return;
-    videoEl.classList.remove('hidden');
-    $('#postureCanvas').classList.add('hidden');
-    $('#postureOverlaySvg').classList.add('hidden');
-    if (videoEl.paused) videoEl.play().catch(() => {});
-    else videoEl.pause();
-  });
-
-  const freezeCurrentVideoFrame = async () => {
-    if (!videoEl.videoWidth) {
-      toast('请先载入视频文件。', 'warn');
-      return;
-    }
-    videoEl.pause();
-    videoEl.classList.add('hidden');
-    $('#postureCanvas').classList.remove('hidden');
-    $('#postureOverlaySvg').classList.remove('hidden');
-    const sec = videoEl.currentTime.toFixed(1);
-    drawImageToPostureCanvas(videoEl, videoEl.videoWidth, videoEl.videoHeight, `已定格视频关键帧（第 ${sec} 秒）`);
-    await runPostureAiOnCurrentCanvas();
-  };
-
-  $('#btnFreezeFrame').addEventListener('click', freezeCurrentVideoFrame);
-
-  // 自动均匀抽 7 帧查找深蹲最低点（髋部 Y 最大帧）
-  $('#btnAutoBottomSquat').addEventListener('click', async () => {
-    if (!videoEl.duration || !videoEl.videoWidth) {
-      toast('请先上传或录制深蹲视频。', 'warn');
-      return;
-    }
-    videoEl.pause();
-    const statusEl = $('#postureAiStatus');
-    if (statusEl) statusEl.textContent = '🔍 正在逐帧扫描视频寻找深蹲最低点...';
-
-    const dur = videoEl.duration;
-    const tempCanvas = document.createElement('canvas');
-    tempCanvas.width = Math.min(640, videoEl.videoWidth);
-    tempCanvas.height = Math.round((videoEl.videoHeight / videoEl.videoWidth) * tempCanvas.width);
-    const tctx = tempCanvas.getContext('2d');
-
-    let bestTime = dur * 0.5;
-    let maxHipY = -1;
-    let bestPoints = null;
-
-    for (let i = 1; i <= 7; i++) {
-      const targetT = (dur * i) / 8;
-      await new Promise((resolve) => {
-        const onSeeked = () => {
-          videoEl.removeEventListener('seeked', onSeeked);
-          resolve();
-        };
-        videoEl.addEventListener('seeked', onSeeked);
-        videoEl.currentTime = targetT;
-      });
-      tctx.drawImage(videoEl, 0, 0, tempCanvas.width, tempCanvas.height);
-      const det = await detectPoseOnCanvas(tempCanvas, postureState.sceneId);
-      if (det.ok && det.points) {
-        const hipY = det.points.hip ? det.points.hip.y : ((det.points.hipL?.y || 0) + (det.points.hipR?.y || 0)) / 2;
-        if (hipY > maxHipY) {
-          maxHipY = hipY;
-          bestTime = targetT;
-          bestPoints = det.points;
-        }
-      } else if (det.reason === 'offline_or_unavailable') {
-        break;
-      }
-    }
-
-    await new Promise((resolve) => {
-      const onSeeked = () => {
-        videoEl.removeEventListener('seeked', onSeeked);
-        resolve();
-      };
-      videoEl.addEventListener('seeked', onSeeked);
-      videoEl.currentTime = bestTime;
-    });
-
-    videoEl.classList.add('hidden');
-    $('#postureCanvas').classList.remove('hidden');
-    $('#postureOverlaySvg').classList.remove('hidden');
-    drawImageToPostureCanvas(videoEl, videoEl.videoWidth, videoEl.videoHeight, `已捕获深蹲最低点关键帧（第 ${bestTime.toFixed(1)} 秒）`);
-    if (bestPoints) {
-      postureState.points = bestPoints;
-      postureState.aiStatus = `✓ 已自动定位第 ${bestTime.toFixed(1)} 秒最低蹲点并标出关键点！可拖动圆点微调。`;
-      if (statusEl) statusEl.textContent = postureState.aiStatus;
-      redrawPostureOverlay();
-      renderPostureReport();
-      toast(`🎯 已自动抓取第 ${bestTime.toFixed(1)} 秒深蹲最低点并生成系统化建议！`);
-    } else {
-      postureState.aiStatus = '当前处于离线模式，已定格视频中段帧；你也可以点击「播放/暂停」手动拖到最低蹲点后拖动圆点标定。';
-      if (statusEl) statusEl.textContent = postureState.aiStatus;
-      toast('离线模式下请手动拖时间轴至最低点并拖动圆点对齐。', 'warn');
-    }
-  });
-
-  // 4. 实时摄像头自拍 & 3 秒定时全身拍 & 6 秒深蹲录像
-  const openCamera = async () => {
-    if (!navigator.mediaDevices?.getUserMedia) {
-      toast('当前浏览器不支持网页直连摄像头，请点击「📷 拍照 / 选照片」直接调用手机系统相机！', 'warn');
-      return;
-    }
-    stopPostureCamera();
-    try {
-      const stream = await navigator.mediaDevices.getUserMedia({
-        video: { facingMode: postureState.facingMode, width: { ideal: 1080 }, height: { ideal: 1440 } },
-        audio: false
-      });
-      postureState.cameraStream = stream;
-      videoEl.src = '';
-      videoEl.srcObject = stream;
-      await videoEl.play();
-      videoEl.classList.remove('hidden');
-      $('#postureCanvas').classList.add('hidden');
-      $('#postureOverlaySvg').classList.add('hidden');
-      $('#videoScrubberBar').classList.add('hidden');
-      $('#cameraLiveBar').classList.remove('hidden');
-      $('#cameraHintText').textContent = '📹 实时取景中：请确保全身入镜';
-    } catch {
-      toast('未获取到摄像头权限，可直接点击「📷 拍照 / 选照片」调用系统相机或相册！', 'warn');
-    }
-  };
-
-  $('#btnOpenLiveCam').addEventListener('click', openCamera);
-
-  $('#btnFlipCam').addEventListener('click', () => {
-    postureState.facingMode = postureState.facingMode === 'environment' ? 'user' : 'environment';
-    openCamera();
-  });
-
-  const snapLiveFrame = () => {
-    if (!postureState.cameraStream || !videoEl.videoWidth) return;
-    drawImageToPostureCanvas(videoEl, videoEl.videoWidth, videoEl.videoHeight, '实时拍摄全身照（端侧本地）');
-    stopPostureCamera();
-    videoEl.classList.add('hidden');
-    $('#cameraLiveBar').classList.add('hidden');
-    $('#postureCanvas').classList.remove('hidden');
-    $('#postureOverlaySvg').classList.remove('hidden');
-    playBeep(880, 0.12);
-    runPostureAiOnCurrentCanvas();
-  };
-
-  $('#btnSnapNow').addEventListener('click', snapLiveFrame);
-
-  $('#btnTimerSnap').addEventListener('click', () => {
-    if (!postureState.cameraStream) return;
-    let count = 3;
-    $('#cameraHintText').textContent = `⏱ 倒计时 ${count} 秒，请退后站稳全身入镜...`;
-    playBeep(520, 0.08);
-    const iv = setInterval(() => {
-      count -= 1;
-      if (count <= 0) {
-        clearInterval(iv);
-        snapLiveFrame();
-      } else {
-        $('#cameraHintText').textContent = `⏱ 倒计时 ${count} 秒...`;
-        playBeep(620, 0.08);
-      }
-    }, 1000);
-  });
-
-  $('#btnRecSquat').addEventListener('click', () => {
-    if (!postureState.cameraStream || typeof MediaRecorder === 'undefined') {
-      toast('当前环境不支持网页录像，请点「🎬 录视频 / 选视频」调用系统原生录像！', 'warn');
-      return;
-    }
-    if (postureState.recording) return;
-    const chunks = [];
-    const mr = new MediaRecorder(postureState.cameraStream);
-    postureState.mediaRecorder = mr;
-    postureState.recording = true;
-    mr.ondataavailable = (ev) => {
-      if (ev.data.size > 0) chunks.push(ev.data);
-    };
-    mr.onstop = () => {
-      postureState.recording = false;
-      const blob = new Blob(chunks, { type: mr.mimeType || 'video/webm' });
-      if (!postureState.sceneId.startsWith('squat')) {
-        postureState.sceneId = 'squat_side';
-        $$('[data-posture-scene]').forEach((b) => b.classList.toggle('active', b.dataset.postureScene === 'squat_side'));
-        postureState.points = getDefaultScenePoints('squat_side');
-      }
-      loadVideoBlobUrl(URL.createObjectURL(blob), '已录制 6 秒深蹲视频（本地端侧）');
-    };
-    mr.start();
-    let rem = 6;
-    $('#cameraHintText').textContent = `⏺ 正在录制深蹲视频（剩余 ${rem}s）...`;
-    const iv = setInterval(() => {
-      rem -= 1;
-      if (rem <= 0 || !postureState.recording) {
-        clearInterval(iv);
-        if (mr.state === 'recording') mr.stop();
-      } else {
-        $('#cameraHintText').textContent = `⏺ 正在录制深蹲视频（剩余 ${rem}s）...`;
-      }
-    }, 1000);
-  });
-
-  $('#btnCloseCam').addEventListener('click', () => {
-    stopPostureCamera();
-    videoEl.classList.add('hidden');
-    $('#cameraLiveBar').classList.add('hidden');
-    $('#postureCanvas').classList.remove('hidden');
-    $('#postureOverlaySvg').classList.remove('hidden');
-  });
-
-  $('#btnRunAiPose').addEventListener('click', runPostureAiOnCurrentCanvas);
-
-  $('#btnLoadDemoPose').addEventListener('click', () => {
-    stopPostureCamera();
-    videoEl.classList.add('hidden');
-    $('#cameraLiveBar').classList.add('hidden');
-    $('#videoScrubberBar').classList.add('hidden');
-    $('#postureCanvas').classList.remove('hidden');
-    $('#postureOverlaySvg').classList.remove('hidden');
-    const canvas = $('#postureCanvas');
-    postureState.points = renderDemoPostureCanvas(canvas, postureState.sceneId);
-    postureState.aspect = canvas.width / canvas.height;
-    postureState.sourceLabel = `内置示范模型（${POSTURE_SCENES[postureState.sceneId].shortName}）`;
-    $('#postureSourceText').textContent = postureState.sourceLabel;
-    redrawPostureOverlay();
-    renderPostureReport();
-    toast('已载入内置示范模型，拖动任意橙色圆点即可看到实时角度与建议变化！');
+    postureState.cameraError = null;
+    seedDemoThreeViews();
+    postureState.reportMode = 'combined';
+    postureState.sceneId = 'front';
+    renderPostureView();
+    toast('🧪 已载入正面 + 侧面 + 背面三面融合示范，点击槽位可切面微调！');
   });
 
   $('#btnResetPosePts').addEventListener('click', () => {
     postureState.points = getDefaultScenePoints(postureState.sceneId);
+    if (postureState.captures[postureState.sceneId]) {
+      postureState.captures[postureState.sceneId].points = postureState.points;
+    }
     redrawPostureOverlay();
+    updateSlotStripUI();
     renderPostureReport();
   });
 }
